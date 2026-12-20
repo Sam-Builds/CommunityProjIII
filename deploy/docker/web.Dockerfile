@@ -1,4 +1,6 @@
-# Container 2 of 3: the Flutter web portal. Flutter is installed inside this build.
+# Container 2 of 3: the Flutter web portal.
+# The browser uses /portal/ (base href). The route in front of this container strips /portal,
+# so the container serves the files from its root.
 FROM ubuntu:24.04 AS flutter
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git curl unzip xz-utils ca-certificates \
@@ -16,7 +18,7 @@ ARG API_BASE_URL
 RUN flutter pub get \
  && flutter analyze --no-fatal-infos \
  && flutter test \
- && flutter build web --release --base-href / --dart-define=API_BASE_URL=${API_BASE_URL}
+ && flutter build web --release --base-href /portal/ --dart-define=API_BASE_URL=${API_BASE_URL}
 
 FROM nginx:1.27-alpine
 COPY deploy/docker/nginx/web.conf /etc/nginx/conf.d/default.conf
