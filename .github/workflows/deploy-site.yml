@@ -1,4 +1,3 @@
-# Publishes the showcase site to comproj.samstack.site
 name: Deploy showcase site
 
 on:
@@ -20,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Publish
+      - name: Copy into the shoppos-site volume (Caddy serves it)
         run: |
-          rm -rf /var/www/shoppos-site/*
-          cp -r site/. /var/www/shoppos-site/
+          docker run --rm \
+            -v shoppos-site:/dst \
+            -v "$PWD/site:/src:ro" \
+            alpine sh -c 'rm -rf /dst/* && cp -a /src/. /dst/'

@@ -1,4 +1,3 @@
-# Builds the Flutter web portal and publishes it to app.comproj.samstack.site
 name: Deploy web app
 
 on:
@@ -33,11 +32,13 @@ jobs:
           flutter analyze
           flutter test
 
-      - name: Build
+      - name: Build web
         working-directory: frontend/web
         run: flutter build web --release --base-href / --dart-define=API_BASE_URL=https://api.comproj.samstack.site
 
-      - name: Publish
+      - name: Copy into the shoppos-app volume (Caddy serves it)
         run: |
-          rm -rf /var/www/shoppos-app/*
-          cp -r frontend/web/build/web/. /var/www/shoppos-app/
+          docker run --rm \
+            -v shoppos-app:/dst \
+            -v "$PWD/frontend/web/build/web:/src:ro" \
+            alpine sh -c 'rm -rf /dst/* && cp -a /src/. /dst/'

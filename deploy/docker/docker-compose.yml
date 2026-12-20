@@ -1,0 +1,44 @@
+# Runs everything on one server. Only Caddy publishes ports (80 and 443).
+# The API listens on the internal Docker network only.
+name: shoppos
+
+services:
+  api:
+    image: shoppos-api:latest
+    env_file: /etc/shoppos/api.env
+    volumes:
+      - shoppos-data:/data
+    networks: [internal]
+    expose: ["5000"]
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - shoppos-app:/srv/app:ro
+      - shoppos-site:/srv/site:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [internal]
+    depends_on: [api]
+    restart: unless-stopped
+
+networks:
+  internal:
+    name: shoppos_internal
+
+volumes:
+  shoppos-data:
+    name: shoppos-data
+  shoppos-app:
+    name: shoppos-app
+  shoppos-site:
+    name: shoppos-site
+  caddy-data:
+    name: shoppos-caddy-data
+  caddy-config:
+    name: shoppos-caddy-config

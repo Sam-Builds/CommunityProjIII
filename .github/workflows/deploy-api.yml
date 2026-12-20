@@ -1,4 +1,3 @@
-# Deploys the ASP.NET Core API to api.comproj.samstack.site
 name: Deploy API
 
 on:
@@ -6,7 +5,7 @@ on:
     branches: [main]
     paths:
       - 'backend/**'
-      - 'deploy/server/shoppos-api.service'
+      - 'deploy/docker/**'
       - '.github/workflows/deploy-api.yml'
   workflow_dispatch:
 
@@ -21,29 +20,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
+      - name: Test (inside the .NET SDK container)
+        run: docker run --rm -v "$PWD/backend:/src" -w /src mcr.microsoft.com/dotnet/sdk:10.0 dotnet test ShopPos.slnx -c Release
 
-      - name: Test
-        run: dotnet test backend/ShopPos.slnx --configuration Release
+      - name: Build API image
+        run: docker build -f backend/api/Dockerfile -t shoppos-api:latest backend
 
-      - name: Publish
-        run: dotnet publish backend/api/ShopPos.Api.csproj -c Release -o "$RUNNER_TEMP/api-publish"
+      - name: Restart API container
+        run: docker compose -f deploy/docker/docker-compose.yml up -d --force-recreate --no-deps api
 
-      - name: Install and restart
-        run: |
-          sudo systemctl stop shoppos-api || true
-          rm -rf /opt/shoppos/api/*
-          cp -r "$RUNNER_TEMP/api-publish/." /opt/shoppos/api/
-          sudo systemctl start shoppos-api
-
-      - name: Health check
+      - name: Health check (from inside the Docker network)
         run: |
           for i in $(seq 1 30); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:5000/health || true)
-            if [ "$code" = "200" ]; then echo "API is healthy"; exit 0; fi
+            if docker run --rm --network shoppos_internal curlimages/curl:8.10.1 -fsS http://api:5000/health; then
+              echo "API is healthy"; exit 0
+            fi
             sleep 2
           done
-          sudo journalctl -u shoppos-api -n 80 --no-pager
+          docker compose -f deploy/docker/docker-compose.yml logs --tail=80 api
           exit 1
