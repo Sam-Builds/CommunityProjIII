@@ -39,3 +39,4 @@ secrets/
 
 # Copies of build output served by the server
 backend/api/wwwroot/
+!deploy/docker/.env
