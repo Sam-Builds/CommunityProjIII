@@ -1,0 +1,41 @@
+# .NET
+**/bin/
+**/obj/
+**/TestResults/
+publish/
+*.user
+*.suo
+.vs/
+
+# SQLite databases (live data never goes in git)
+*.db
+*.db-shm
+*.db-wal
+
+# Flutter / Dart
+**/.dart_tool/
+**/build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+
+# Android signing and local files
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
+**/*.jks
+**/*.keystore
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Secrets and env files (keep .env.example if you add one)
+*.env
+.env*
+!.env.example
+secrets/
+
+# Copies of build output served by the server
+backend/api/wwwroot/

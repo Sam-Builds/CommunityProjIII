@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop POS — Inventory, Billing & Sales for Small Shops</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Shop POS</div>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#demo">Live Demo</a>
+        <a href="#impact">Field Survey</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <span class="pill">Course Societal Project</span>
+        <h1>Fast counter billing, stock tracking, and audit trails for small shops.</h1>
+        <p class="muted">
+          Shop POS pairs a local ASP.NET Core &amp; SQLite server with a full-screen counter kiosk,
+          a role-aware web portal, and a mobile stock &amp; price-check app.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#demo">Try Read-Only Demo</a>
+          <a class="btn btn-outlined" href="#features">Explore Screens</a>
+        </div>
+      </div>
+      <div class="card">
+        <img class="screenshot" src="assets/web-dashboard.png" alt="Shop POS Web Portal Dashboard">
+      </div>
+    </section>
+
+    <section id="features" class="container">
+      <h2>Built for every role in the shop</h2>
+      <p class="muted">One shared Material 3 design system across counter kiosk, web portal, and mobile.</p>
+      <div class="grid-4" style="margin-top: 20px;">
+        <div class="card">
+          <h3>Counter Kiosk</h3>
+          <p class="muted">USB barcode scanning, hold/resume bills, manager-PIN discount guard, shift cash drawer reconciliation, and Cash/Card/UPI/Other payments.</p>
+          <img class="screenshot" src="assets/kiosk-sale.png" alt="Kiosk Sale Screen">
+        </div>
+        <div class="card">
+          <h3>Mobile Inventory</h3>
+          <p class="muted">Camera barcode scanning, instant stock-in with offline caching, low-stock alerts, and cashier price check.</p>
+          <img class="screenshot" src="assets/mobile-home.png" alt="Mobile Inventory Home">
+        </div>
+        <div class="card">
+          <h3>Web Portal</h3>
+          <p class="muted">Manage products, categories, stock adjustments, user roles, shop settings, and full audit logs.</p>
+          <img class="screenshot" src="assets/web-products.png" alt="Web Portal Products">
+        </div>
+        <div class="card">
+          <h3>Sales &amp; Reports</h3>
+          <p class="muted">Daily revenue charts, top products, stock valuation, and Cash vs Card/UPI/Other breakdowns.</p>
+          <img class="screenshot" src="assets/web-sales.png" alt="Web Portal Sales">
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="container">
+      <h2>Interactive Web Portal Demo</h2>
+      <div class="demo-banner">
+        Read-Only Demo (Mock Data) — This preview runs entirely in your browser and is not connected to a live Shop POS server.
+      </div>
+      <div class="card">
+        <div class="demo-controls">
+          <input id="demo-search" class="input" type="search" placeholder="Search by product name or SKU">
+          <button class="chip active" data-category="All">All</button>
+          <button class="chip" data-category="Grocery">Grocery</button>
+          <button class="chip" data-category="Beverages">Beverages</button>
+          <button class="chip" data-category="Dairy">Dairy</button>
+          <button class="chip" data-category="Electronics">Electronics</button>
+        </div>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>SKU</th>
+                <th>Category</th>
+                <th>Cost</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="demo-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact" class="container">
+      <h2>How it helps small shops</h2>
+      <div class="grid-2" style="margin-top: 16px;">
+        <div class="card">
+          <h3>Who it is for</h3>
+          <p class="muted">Neighborhood kirana stores, mini-marts, and small electronics/general shops that need fast counter billing on affordable Linux/Windows hardware without monthly SaaS lock-in.</p>
+        </div>
+        <div class="card">
+          <h3>Field Survey Results</h3>
+          <p class="muted">
+            [PLACEHOLDER: Insert number of shops surveyed, key pain points observed (e.g. manual stock counts, billing delays, price lookup errors), and post-demo feedback from shopkeepers.]
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <h2>About the Project</h2>
+      <div class="card">
+        <p><strong>Course:</strong> [PLACEHOLDER: Course Name — 3rd Semester Community / Societal Project]</p>
+        <p><strong>Team Members:</strong> [PLACEHOLDER: Add team member names and roles]</p>
+        <p><strong>Repository:</strong> <a href="https://github.com/OWNER/communityproj3rdsem">https://github.com/OWNER/communityproj3rdsem</a></p>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <h2>Contact &amp; Feedback</h2>
+      <div class="card">
+        <p class="muted" style="margin-top: 0;">
+          To activate this form on GitHub Pages, create a free form at <a href="https://formspree.io">formspree.io</a>
+          and replace <code>[PLACEHOLDER: FORMSPREE_FORM_ID]</code> in the form <code>action</code> URL below with your Formspree ID.
+        </p>
+        <form class="form-grid" action="https://formspree.io/f/[PLACEHOLDER: FORMSPREE_FORM_ID]" method="POST">
+          <input class="input" type="text" name="name" placeholder="Your name" required>
+          <input class="input" type="email" name="email" placeholder="Your email" required>
+          <textarea class="input" name="message" placeholder="Feedback or shop inquiry" required></textarea>
+          <button class="btn btn-primary" type="submit">Send feedback</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Shop POS · Built with ASP.NET Core, SQLite, and Flutter
+  </footer>
+  <script src="demo.js"></script>
+</body>
+</html>

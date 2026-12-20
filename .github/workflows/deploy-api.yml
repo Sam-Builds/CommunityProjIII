@@ -1,0 +1,49 @@
+# Deploys the ASP.NET Core API to api.comproj.samstack.site
+name: Deploy API
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - 'deploy/server/shoppos-api.service'
+      - '.github/workflows/deploy-api.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-api
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, linux, shoppos]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Test
+        run: dotnet test backend/ShopPos.slnx --configuration Release
+
+      - name: Publish
+        run: dotnet publish backend/api/ShopPos.Api.csproj -c Release -o "$RUNNER_TEMP/api-publish"
+
+      - name: Install and restart
+        run: |
+          sudo systemctl stop shoppos-api || true
+          rm -rf /opt/shoppos/api/*
+          cp -r "$RUNNER_TEMP/api-publish/." /opt/shoppos/api/
+          sudo systemctl start shoppos-api
+
+      - name: Health check
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:5000/health || true)
+            if [ "$code" = "200" ]; then echo "API is healthy"; exit 0; fi
+            sleep 2
+          done
+          sudo journalctl -u shoppos-api -n 80 --no-pager
+          exit 1

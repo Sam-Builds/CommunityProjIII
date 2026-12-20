@@ -1,0 +1,24 @@
+# Caddy serves all three sites and gets HTTPS certificates automatically.
+# Ports: 80 and 443 are public. Nothing else is exposed.
+# Replace the email with one you control (used for certificate expiry notices).
+{
+    email you@example.com
+}
+
+api.comproj.samstack.site {
+    encode gzip
+    reverse_proxy 127.0.0.1:5000
+}
+
+app.comproj.samstack.site {
+    root * /var/www/shoppos-app
+    encode gzip
+    try_files {path} /index.html
+    file_server
+}
+
+comproj.samstack.site {
+    root * /var/www/shoppos-site
+    encode gzip
+    file_server
+}

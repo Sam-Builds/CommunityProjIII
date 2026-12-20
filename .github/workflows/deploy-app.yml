@@ -1,0 +1,43 @@
+# Builds the Flutter web portal and publishes it to app.comproj.samstack.site
+name: Deploy web app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/web/**'
+      - 'frontend/shared/**'
+      - '.github/workflows/deploy-app.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-app
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, linux, shoppos]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Analyze and test
+        working-directory: frontend/web
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+
+      - name: Build
+        working-directory: frontend/web
+        run: flutter build web --release --base-href / --dart-define=API_BASE_URL=https://api.comproj.samstack.site
+
+      - name: Publish
+        run: |
+          rm -rf /var/www/shoppos-app/*
+          cp -r frontend/web/build/web/. /var/www/shoppos-app/

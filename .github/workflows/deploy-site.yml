@@ -1,0 +1,26 @@
+# Publishes the showcase site to comproj.samstack.site
+name: Deploy showcase site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/deploy-site.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, linux, shoppos]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish
+        run: |
+          rm -rf /var/www/shoppos-site/*
+          cp -r site/. /var/www/shoppos-site/
