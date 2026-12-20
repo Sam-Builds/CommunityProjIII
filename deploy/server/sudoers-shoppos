@@ -1,2 +1,0 @@
-# Lets the GitHub runner restart only the ShopPos API. Nothing else.
-__RUNNER_USER__ ALL=(root) NOPASSWD: /usr/bin/systemctl restart shoppos-api, /usr/bin/systemctl stop shoppos-api, /usr/bin/systemctl start shoppos-api

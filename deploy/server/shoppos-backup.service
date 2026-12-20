@@ -1,8 +1,0 @@
-[Unit]
-Description=Daily Shop POS SQLite Backup
-
-[Service]
-Type=oneshot
-User=shoppos
-Group=shoppos
-ExecStart=/opt/shoppos/deploy/backup-sqlite.sh /var/lib/shoppos/shoppos.db /var/backups/shoppos 14

@@ -1,9 +1,0 @@
-[Unit]
-Description=Run Shop POS SQLite Backup Daily
-
-[Timer]
-OnCalendar=*-*-* 02:00:00
-Persistent=true
-
-[Install]
-WantedBy=timers.target
