@@ -25,7 +25,7 @@ void main(List<String> args) {
 
   const baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://localhost:5000',
+    defaultValue: 'https://api.comproj.samstack.site',
   );
 
   late final KioskController controller;

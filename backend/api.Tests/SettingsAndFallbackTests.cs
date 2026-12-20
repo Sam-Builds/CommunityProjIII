@@ -37,16 +37,61 @@ public class SettingsAndFallbackTests(ShopPosApiFactory factory) : IClassFixture
     }
 
     [Fact]
-    public async Task UnknownApiRouteReturns404_WebRouteReturnsIndexHtml()
+    public async Task UnknownApiRoute_Returns404Json()
     {
         HttpClient client = factory.CreateClient();
 
-        HttpResponseMessage apiMiss = await client.GetAsync("/api/does-not-exist");
+        HttpResponseMessage apiMiss = await client.GetAsync("/api/unknown");
         Assert.Equal(HttpStatusCode.NotFound, apiMiss.StatusCode);
         Assert.Equal("application/json", apiMiss.Content.Headers.ContentType?.MediaType);
+    }
 
-        HttpResponseMessage webRoute = await client.GetAsync("/products");
-        Assert.Equal(HttpStatusCode.OK, webRoute.StatusCode);
-        Assert.Equal("text/html", webRoute.Content.Headers.ContentType?.MediaType);
+    [Fact]
+    public async Task Health_Returns200Json_WithoutToken()
+    {
+        HttpClient client = factory.CreateClient();
+
+        HttpResponseMessage response = await client.GetAsync("/health");
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        string body = await response.Content.ReadAsStringAsync();
+        Assert.Contains("\"status\":\"ok\"", body);
+    }
+
+    [Fact]
+    public async Task CorsPolicy_AllowsPortalOrigin_AndRejectsOtherOrigin()
+    {
+        HttpClient client = factory.CreateClient();
+
+        using var allowedReq = new HttpRequestMessage(HttpMethod.Get, "/health");
+        allowedReq.Headers.Add("Origin", "https://app.comproj.samstack.site");
+        HttpResponseMessage allowedResp = await client.SendAsync(allowedReq);
+        Assert.Equal(
+            "https://app.comproj.samstack.site",
+            allowedResp.Headers.GetValues("Access-Control-Allow-Origin").Single());
+
+        using var disallowedReq = new HttpRequestMessage(HttpMethod.Get, "/health");
+        disallowedReq.Headers.Add("Origin", "https://evil.example.com");
+        HttpResponseMessage disallowedResp = await client.SendAsync(disallowedReq);
+        Assert.False(disallowedResp.Headers.Contains("Access-Control-Allow-Origin"));
+    }
+
+    [Fact]
+    public async Task Login_EleventhFailedAttempt_Returns429TooManyRequests()
+    {
+        HttpClient client = factory.CreateClient();
+        const string targetUser = "ratelimit_user";
+
+        for (int i = 0; i < 10; i++)
+        {
+            HttpResponseMessage resp = await client.PostAsJsonAsync(
+                "/api/auth/login",
+                new AuthController.LoginRequest(targetUser, "wrongpass", null));
+            Assert.Equal(HttpStatusCode.Unauthorized, resp.StatusCode);
+        }
+
+        HttpResponseMessage eleventh = await client.PostAsJsonAsync(
+            "/api/auth/login",
+            new AuthController.LoginRequest(targetUser, "wrongpass", null));
+        Assert.Equal(HttpStatusCode.TooManyRequests, eleventh.StatusCode);
     }
 }

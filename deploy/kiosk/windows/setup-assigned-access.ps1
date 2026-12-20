@@ -3,7 +3,7 @@
 # Note: Menu names in Windows Settings vary slightly across 22H2/23H2/24H2 builds.
 
 $KioskUser = "CashierKiosk"
-$PortalUrl = "https://192.168.1.50"
+$PortalUrl = "https://app.comproj.samstack.site"
 
 # 1. Create a local standard user account for the kiosk (if not already created)
 if (-not (Get-LocalUser -Name $KioskUser -ErrorAction SilentlyContinue)) {

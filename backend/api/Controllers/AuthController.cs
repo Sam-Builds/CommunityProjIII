@@ -9,7 +9,10 @@ namespace ShopPos.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class AuthController(AppDbContext db, JwtTokenService jwtTokenService) : ControllerBase
+public class AuthController(
+    AppDbContext db,
+    JwtTokenService jwtTokenService,
+    LoginRateLimiter rateLimiter) : ControllerBase
 {
     public record LoginRequest(string Username, string? Password, string? Pin);
 
@@ -32,12 +35,20 @@ public class AuthController(AppDbContext db, JwtTokenService jwtTokenService) : 
         }
 
         string username = request.Username.Trim();
+        if (rateLimiter.IsRateLimited(username))
+        {
+            return StatusCode(
+                StatusCodes.Status429TooManyRequests,
+                "Too many failed login attempts. Try again in 15 minutes.");
+        }
+
         User? user = await db.Users
             .AsNoTracking()
             .FirstOrDefaultAsync(u => u.Username == username, cancellationToken);
 
         if (user is null || !user.IsActive)
         {
+            rateLimiter.RecordFailure(username);
             return Unauthorized("Invalid credentials.");
         }
 
@@ -47,9 +58,11 @@ public class AuthController(AppDbContext db, JwtTokenService jwtTokenService) : 
 
         if (!valid)
         {
+            rateLimiter.RecordFailure(username);
             return Unauthorized("Invalid credentials.");
         }
 
+        rateLimiter.Reset(username);
         (string token, DateTime expiresAt) = jwtTokenService.GenerateToken(user);
         return Ok(new LoginResponse(
             token,

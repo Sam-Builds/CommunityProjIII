@@ -1,23 +1,20 @@
-# Caddy serves all three sites and gets HTTPS certificates automatically.
-# Ports: 80 and 443 are public. Nothing else is exposed.
-# Replace the email with one you control (used for certificate expiry notices).
+# Caddy serves the two static frontends on localhost HTTP (:8080) behind Cloudflare Tunnel.
+# Cloudflare Tunnel handles public HTTPS and routes:
+#   api.comproj.samstack.site -> http://127.0.0.1:5000 (ASP.NET Core API)
+#   app.comproj.samstack.site -> http://127.0.0.1:8080 (this Caddy instance)
+#   comproj.samstack.site     -> http://127.0.0.1:8080 (this Caddy instance)
 {
-    email you@example.com
+    auto_https off
 }
 
-api.comproj.samstack.site {
-    encode gzip
-    reverse_proxy 127.0.0.1:5000
-}
-
-app.comproj.samstack.site {
+http://app.comproj.samstack.site:8080 {
     root * /var/www/shoppos-app
     encode gzip
     try_files {path} /index.html
     file_server
 }
 
-comproj.samstack.site {
+http://comproj.samstack.site:8080 {
     root * /var/www/shoppos-site
     encode gzip
     file_server

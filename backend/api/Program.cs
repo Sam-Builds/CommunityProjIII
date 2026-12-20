@@ -36,13 +36,30 @@ builder.Services.AddControllers()
 
 builder.Services.AddOpenApi();
 
-string connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? "Data Source=shoppos.db";
+string? configuredDbPath = builder.Configuration["ShopPos:DatabasePath"];
+string connectionString = !string.IsNullOrWhiteSpace(configuredDbPath)
+    ? $"Data Source={configuredDbPath}"
+    : builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=shoppos.db";
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(connectionString));
 
 builder.Services.AddSingleton<JwtTokenService>();
+builder.Services.AddSingleton<LoginRateLimiter>();
+
+string[] allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Portal", policy =>
+    {
+        if (allowedOrigins.Length > 0)
+        {
+            policy.WithOrigins(allowedOrigins)
+                .WithHeaders("Authorization", "Content-Type")
+                .WithMethods("GET", "POST", "PUT", "DELETE");
+        }
+    });
+});
 
 string jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "ShopPos.Api";
 string jwtAudience = builder.Configuration["Jwt:Audience"] ?? "ShopPos.Clients";
@@ -106,7 +123,7 @@ else
     {
         app.Logger.LogWarning(
             "Shop POS API is running in {Environment} without HTTPS or a configured reverse proxy (ReverseProxy:Enabled=true). " +
-            "Place Caddy in front of 127.0.0.1:5000 so logins and JWT tokens are encrypted.",
+            "Place Cloudflare Tunnel or Caddy in front of 127.0.0.1:5000 so logins and JWT tokens are encrypted.",
             app.Environment.EnvironmentName);
     }
 }
@@ -116,15 +133,13 @@ if (!string.IsNullOrWhiteSpace(builder.Configuration["ASPNETCORE_HTTPS_PORT"]))
     app.UseHttpsRedirection();
 }
 
-app.UseDefaultFiles();
-app.UseStaticFiles();
+app.UseCors("Portal");
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+app.MapGet("/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
 app.MapControllers();
 app.MapFallback("/api/{**catchall}", () => Results.NotFound(new { error = "API endpoint not found." }));
-app.MapFallbackToFile("index.html");
 
 app.Run();
 

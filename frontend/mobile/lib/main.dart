@@ -18,7 +18,7 @@ Future<void> main() async {
 
   const defaultBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://10.0.2.2:5000',
+    defaultValue: 'https://api.comproj.samstack.site',
   );
 
   late final MobileController controller;

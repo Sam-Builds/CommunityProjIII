@@ -17,8 +17,10 @@ import 'src/widgets/portal_shell.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // When served from the same origin as the API, empty baseUrl resolves relative /api routes.
-  const baseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: '');
+  const baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'https://api.comproj.samstack.site',
+  );
 
   late final WebPortalController controller;
   final apiClient = ApiClient(
