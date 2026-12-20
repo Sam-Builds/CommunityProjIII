@@ -1,0 +1,10 @@
+.git
+**/build
+**/.dart_tool
+backend
+frontend/mobile
+frontend/kiosk
+**/bin
+**/obj
+**/*.db
+treerep.txt

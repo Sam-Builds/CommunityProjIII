@@ -1,33 +1,41 @@
-# Nothing is published to the host or the network.
-# Cloudflare Tunnel (the "tunnel" service) makes an outbound connection to Cloudflare
-# and forwards the three public hostnames to the internal names below.
+# Three containers, three public ports. Values come from deploy/docker/.env.
 name: shoppos
 
 services:
   api:
+    build:
+      context: ../../backend
+      dockerfile: api/Dockerfile
     image: shoppos-api:latest
     env_file: /etc/shoppos/api.env
+    ports:
+      - "${API_PORT}:5071"
     volumes:
       - shoppos-data:/data
     networks: [internal]
     restart: unless-stopped
 
   web:
-    # Serves the portal (port 8471) and the showcase site (port 8472) from volumes.
-    image: nginx:1.27-alpine
-    volumes:
-      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-      - shoppos-app:/usr/share/nginx/app:ro
-      - shoppos-site:/usr/share/nginx/site:ro
+    build:
+      context: ../..
+      dockerfile: deploy/docker/web.Dockerfile
+      args:
+        API_BASE_URL: http://${SERVER_HOST}:${API_PORT}
+    image: shoppos-web:latest
+    ports:
+      - "${WEB_PORT}:80"
     networks: [internal]
+    depends_on: [api]
     restart: unless-stopped
 
-  tunnel:
-    image: cloudflare/cloudflared:2025.4.0
-    command: tunnel --no-autoupdate run
-    env_file: /etc/shoppos/cloudflared.env
+  site:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/site.Dockerfile
+    image: shoppos-site:latest
+    ports:
+      - "${SITE_PORT}:80"
     networks: [internal]
-    depends_on: [api, web]
     restart: unless-stopped
 
 networks:
@@ -37,7 +45,3 @@ networks:
 volumes:
   shoppos-data:
     name: shoppos-data
-  shoppos-app:
-    name: shoppos-app
-  shoppos-site:
-    name: shoppos-site
