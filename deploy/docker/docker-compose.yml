@@ -1,5 +1,6 @@
-# Runs everything on one server. Only Caddy publishes ports (80 and 443).
-# The API listens on the internal Docker network only.
+# Nothing is published to the host or the network.
+# Cloudflare Tunnel (the "tunnel" service) makes an outbound connection to Cloudflare
+# and forwards the three public hostnames to the internal names below.
 name: shoppos
 
 services:
@@ -9,22 +10,24 @@ services:
     volumes:
       - shoppos-data:/data
     networks: [internal]
-    expose: ["5000"]
     restart: unless-stopped
 
-  caddy:
-    image: caddy:2-alpine
-    ports:
-      - "80:80"
-      - "443:443"
+  web:
+    # Serves the portal (port 8471) and the showcase site (port 8472) from volumes.
+    image: nginx:1.27-alpine
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - shoppos-app:/srv/app:ro
-      - shoppos-site:/srv/site:ro
-      - caddy-data:/data
-      - caddy-config:/config
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - shoppos-app:/usr/share/nginx/app:ro
+      - shoppos-site:/usr/share/nginx/site:ro
     networks: [internal]
-    depends_on: [api]
+    restart: unless-stopped
+
+  tunnel:
+    image: cloudflare/cloudflared:2025.4.0
+    command: tunnel --no-autoupdate run
+    env_file: /etc/shoppos/cloudflared.env
+    networks: [internal]
+    depends_on: [api, web]
     restart: unless-stopped
 
 networks:
@@ -38,7 +41,3 @@ volumes:
     name: shoppos-app
   shoppos-site:
     name: shoppos-site
-  caddy-data:
-    name: shoppos-caddy-data
-  caddy-config:
-    name: shoppos-caddy-config

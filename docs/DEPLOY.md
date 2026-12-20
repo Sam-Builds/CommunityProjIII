@@ -1,47 +1,51 @@
-# Deploying ShopPos (Docker)
+# Deploying ShopPos (Docker + Cloudflare Tunnel)
 
-One repo, three sites, one server. Everything runs in Docker containers, except the GitHub runner, which runs on the host so it can use Docker.
+Everything runs in containers on one server, on your LAN. Nothing is open to the internet.
+Cloudflare Tunnel is the only way in: a small container makes an outbound connection to Cloudflare, and Cloudflare forwards the three public addresses through it.
 
-| Address | Served by | Deploy workflow |
+| Address | Container | Source |
 |---|---|---|
-| https://api.comproj.samstack.site | `api` container (ASP.NET Core), proxied by Caddy | `deploy-api.yml` |
-| https://app.comproj.samstack.site | static files in the `shoppos-app` volume, served by Caddy | `deploy-app.yml` |
-| https://comproj.samstack.site | static files in the `shoppos-site` volume, served by Caddy | `deploy-site.yml` |
-
-The kiosk and the Android app are not hosted. They are installed on devices.
+| https://api.comproj.samstack.site | `api` | `backend/` (deploy-api.yml) |
+| https://app.comproj.samstack.site | `web` (port 8471) | Flutter build, in the `shoppos-app` volume (deploy-app.yml) |
+| https://comproj.samstack.site | `web` (port 8472) | `site/`, in the `shoppos-site` volume (deploy-site.yml) |
 
 ## Ports
 
-| Port | Used by | Public? |
+| Port | Where | Reachable from |
 |---|---|---|
-| 22 | SSH | Yes (consider restricting to your IP) |
-| 80 | Caddy: redirect and certificate checks | Yes |
-| 443 | Caddy: all three sites | Yes |
-| 5000 | API inside the Docker network | No. The container doesn't publish it. |
+| none published | host | nothing outside the server |
+| 5071 | `api` container | the Docker network only |
+| 8471 | `web` container (portal) | the Docker network only |
+| 8472 | `web` container (site) | the Docker network only |
+| 22 (SSH) | host | your LAN only (firewall) |
 
-Docker writes its own firewall rules, so `ufw` can't block a port that a container publishes. Only Caddy publishes ports, so that's the only exposure. Don't add `ports:` to the API.
+Nothing is published to the host, so Docker opens no ports on your machine. The firewall denies all inbound traffic and allows SSH from the LAN only.
 
-## 1. DNS and router
+## 1. Cloudflare account (once)
 
-Create three A records on `samstack.site` pointing to the server's public IP: `api.comproj`, `app.comproj`, and `comproj`.
+1. Create a free Cloudflare account and add `samstack.site`.
+2. At your domain registrar, replace the nameservers with the two Cloudflare gives you. This can take a few hours.
+3. Delete any existing A or CNAME records for `api.comproj`, `app.comproj`, and `comproj`. The tunnel creates them for you.
+4. In Cloudflare: **Zero Trust → Networks → Tunnels → Create a tunnel → Cloudflared**. Name it `shoppos`. Copy the token it shows.
+5. Under **Public hostnames**, add three rows:
 
-If the server is behind a home router, forward ports 80 and 443 to it. Caddy needs both reachable from the internet to get certificates.
+| Subdomain | Domain | Service type | URL |
+|---|---|---|---|
+| api.comproj | samstack.site | HTTP | `api:5071` |
+| app.comproj | samstack.site | HTTP | `web:8471` |
+| comproj | samstack.site | HTTP | `web:8472` |
+
+The URLs use container names, which work because the tunnel runs on the same Docker network.
 
 ## 2. Dev machine: push the repo
 
-Make sure the repo on GitHub has the latest code before the server clones it:
-
 ```bash
 cd ~/shop-pos
-git add -A && git commit -m "Docker deploy" 
+git add -A && git commit -m "Cloudflare Tunnel deploy, no public ports"
 git push origin main
 ```
 
-The deploy workflows will queue until the runner is online. That's expected.
-
 ## 3. Server: clone the repo
-
-Git is needed; Docker is installed by the setup script.
 
 ```bash
 sudo apt update && sudo apt install -y git curl openssl ufw
@@ -52,84 +56,74 @@ cd CommunityProjIII
 
 ## 4. Server: register the GitHub runner
 
-On GitHub: repo → **Settings → Actions → Runners → New self-hosted runner → Linux x64**. Copy the download and token commands it shows.
+On GitHub: **Settings → Actions → Runners → New self-hosted runner → Linux x64**. Use the commands it shows:
 
 ```bash
 mkdir -p ~/actions-runner-shoppos && cd ~/actions-runner-shoppos
 # paste the download and tar commands from GitHub
 ./config.sh --url https://github.com/Sam-Builds/CommunityProjIII \
-  --token <TOKEN_FROM_GITHUB> \
-  --name shoppos-server \
-  --labels shoppos \
-  --unattended --replace
+  --token <TOKEN_FROM_GITHUB> --name shoppos-server --labels shoppos --unattended --replace
 sudo ./svc.sh install "$(whoami)"
 sudo ./svc.sh start
 ```
 
-The runner has the `shoppos` label, so only ShopPos jobs run on it.
-
 ## 5. Server: one-time setup
+
+If your LAN isn't `192.168.x.x`, set your range first (for example `LAN_CIDR=10.0.0.0/8`).
 
 ```bash
 cd ~/projects/CommunityProjIII/deploy/docker
 sudo ./server-setup.sh "$(whoami)"
 ```
 
-This installs Docker, adds the runner user to the `docker` group, creates `/etc/shoppos/api.env` with a new JWT key, starts Caddy, and opens ports 80, 443, and SSH.
-
-Then restart the runner so it picks up the new group:
+The script stops and asks for the tunnel token the first time. Add it, then run the script again:
 
 ```bash
+sudo nano /etc/shoppos/cloudflared.env       # paste TUNNEL_TOKEN=...
+sudo ./server-setup.sh "$(whoami)"
 cd ~/actions-runner-shoppos && sudo ./svc.sh restart
 ```
 
 ## 6. Deploy
 
-The queued workflows start once the runner is online. Watch them in the **Actions** tab. Or run them by hand:
+Push to `main`, or run the workflows from the **Actions** tab. The API, portal, and site deploy as described above.
 
-```bash
-gh workflow run deploy-api.yml
-gh workflow run deploy-app.yml
-gh workflow run deploy-site.yml
-```
+## 7. Check
 
-## 7. Check it
+On the server:
 
 ```bash
 docker compose -f ~/projects/CommunityProjIII/deploy/docker/docker-compose.yml ps
+docker compose -f ~/projects/CommunityProjIII/deploy/docker/docker-compose.yml logs --tail=20 tunnel
+sudo ss -tlnp | grep -E ':(80|443|5071|8471|8472)\b' || echo "nothing listening on public ports: good"
+```
+
+The `tunnel` log should show "Registered tunnel connection". The `ss` check should print the "good" line.
+
+From any network, including your phone on mobile data:
+
+```bash
 curl -s https://api.comproj.samstack.site/health
 curl -sI https://app.comproj.samstack.site | head -1
 curl -sI https://comproj.samstack.site | head -1
 ```
 
-Sign in to the portal with the admin account set up in phase 6, not the development logins.
-
 ## Day to day
 
-- Update the API, portal, or site: push to `main`. Only the workflow for the folder you changed runs.
-- Change the Caddy config (`deploy/docker/Caddyfile`): on the server, run `docker compose -f ~/projects/CommunityProjIII/deploy/docker/docker-compose.yml restart caddy`. The deploy workflows don't reload Caddy.
-- Change the API settings (`/etc/shoppos/api.env`): edit the file, then `docker compose -f .../docker-compose.yml up -d --force-recreate api`.
-- Logs: `docker compose -f .../docker-compose.yml logs -f api`
+- Deploy: push to `main`.
+- Restart the tunnel: `docker compose -f ... restart tunnel`
+- Change API settings: edit `/etc/shoppos/api.env`, then `docker compose -f ... up -d --force-recreate api`
+- Logs: `docker compose -f ... logs -f api`
 
 ## Backups
-
-The API data lives in the `shoppos-data` volume. Back it up daily, keep 14 days:
 
 ```bash
 mkdir -p ~/shoppos-backups
 (crontab -l 2>/dev/null; echo '0 2 * * * docker run --rm -v shoppos-data:/data:ro -v $HOME/shoppos-backups:/backup alpine sh -c "tar czf /backup/shoppos-\$(date +\%F).tar.gz -C /data ." && find $HOME/shoppos-backups -name "shoppos-*.tar.gz" -mtime +14 -delete') | crontab -
 ```
 
-Restore (stops the API, replaces the data, starts it again):
-
-```bash
-docker compose -f ~/projects/CommunityProjIII/deploy/docker/docker-compose.yml stop api
-docker run --rm -v shoppos-data:/data -v $HOME/shoppos-backups:/backup alpine sh -c "rm -rf /data/* && tar xzf /backup/shoppos-YYYY-MM-DD.tar.gz -C /data"
-docker compose -f ~/projects/CommunityProjIII/deploy/docker/docker-compose.yml up -d api
-```
-
 ## Security notes
 
-- The runner user is in the `docker` group. That's effectively root on the server, so only give that account to the runner.
-- Keep the repo private. The runner runs whatever is pushed to `main`.
-- The API is public. Change the default admin password and PIN first, and keep the login rate limit in the code.
+- Only the tunnel reaches the internet, and only for the three hostnames above.
+- Change the admin password and PIN before you share the addresses.
+- The runner user is in the `docker` group, which is effectively root. Keep the repo private.

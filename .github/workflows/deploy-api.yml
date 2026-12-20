@@ -20,8 +20,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Test (inside the .NET SDK container)
-        run: docker run --rm -v "$PWD/backend:/src" -w /src mcr.microsoft.com/dotnet/sdk:10.0 dotnet test ShopPos.slnx -c Release
+      - name: Test (NuGet packages kept on the server between runs)
+        run: |
+          mkdir -p "$HOME/.cache/shoppos/nuget"
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp -e DOTNET_CLI_HOME=/tmp -e NUGET_PACKAGES=/nuget \
+            -v "$PWD/backend:/src" \
+            -v "$HOME/.cache/shoppos/nuget:/nuget" \
+            -w /src mcr.microsoft.com/dotnet/sdk:10.0 \
+            dotnet test ShopPos.slnx -c Release
 
       - name: Build API image
         run: docker build -f backend/api/Dockerfile -t shoppos-api:latest backend
@@ -29,13 +36,17 @@ jobs:
       - name: Restart API container
         run: docker compose -f deploy/docker/docker-compose.yml up -d --force-recreate --no-deps api
 
-      - name: Health check (from inside the Docker network)
+      - name: Health check (inside the Docker network)
         run: |
           for i in $(seq 1 30); do
-            if docker run --rm --network shoppos_internal curlimages/curl:8.10.1 -fsS http://api:5000/health; then
+            if docker run --rm --network shoppos_internal curlimages/curl:8.10.1 -fsS http://api:5071/health; then
               echo "API is healthy"; exit 0
             fi
             sleep 2
           done
           docker compose -f deploy/docker/docker-compose.yml logs --tail=80 api
           exit 1
+
+      - name: Remove old unused images
+        if: always()
+        run: docker image prune -f

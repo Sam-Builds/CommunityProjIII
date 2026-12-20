@@ -20,21 +20,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
+      # Flutter is installed once on the server (docs/DEPLOY.md, step 4a).
+      # It is not downloaded on every run.
       - name: Analyze and test
         working-directory: frontend/web
         run: |
+          export PATH="$HOME/flutter/bin:$PATH"
           flutter pub get
           flutter analyze
           flutter test
 
       - name: Build web
         working-directory: frontend/web
-        run: flutter build web --release --base-href / --dart-define=API_BASE_URL=https://api.comproj.samstack.site
+        run: |
+          export PATH="$HOME/flutter/bin:$PATH"
+          flutter build web --release --base-href / --dart-define=API_BASE_URL=https://api.comproj.samstack.site
 
       - name: Copy into the shoppos-app volume (Caddy serves it)
         run: |
