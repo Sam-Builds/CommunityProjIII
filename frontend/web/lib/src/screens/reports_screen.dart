@@ -127,14 +127,14 @@ class _ReportsScreenState extends State<ReportsScreen> {
                     Text(l10n.webDailySales, style: theme.textTheme.titleMedium),
                     const SizedBox(height: 4),
                     Text(
-                      l10n.webLast14Days,
+                      l10n.webLast30Days,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
                     ),
                     const SizedBox(height: 20),
                     SizedBox(
-                      height: 220,
+                      height: 240,
                       child: _DailySalesBarChart(
                         dailySales: ctrl.dailySales,
                         scheme: scheme,
@@ -314,8 +314,8 @@ class _DailySalesBarChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final days = dailySales.take(14).toList().reversed.toList();
-    final barCount = days.isEmpty ? 14 : days.length;
+    final days = dailySales.take(30).toList().reversed.toList();
+    final barCount = days.isEmpty ? 30 : days.length;
     final maxPaise = days.fold<int>(
       0,
       (max, d) => d.revenuePaise > max ? d.revenuePaise : max,
@@ -351,6 +351,9 @@ class _DailySalesBarChart extends StatelessWidget {
               getTitlesWidget: (value, meta) {
                 final idx = value.toInt();
                 if (idx < 0 || idx >= barCount) return const SizedBox.shrink();
+                if (barCount > 15 && idx % 3 != 0 && idx != barCount - 1) {
+                  return const SizedBox.shrink();
+                }
                 final label = days.isEmpty
                     ? 'D${idx + 1}'
                     : '${days[idx].date.day}/${days[idx].date.month}';
@@ -359,7 +362,7 @@ class _DailySalesBarChart extends StatelessWidget {
                   child: Text(
                     label,
                     style: textTheme.bodyMedium?.copyWith(
-                      fontSize: 12,
+                      fontSize: 11,
                       color: scheme.onSurfaceVariant,
                     ),
                   ),
@@ -389,7 +392,7 @@ class _DailySalesBarChart extends StatelessWidget {
               BarChartRodData(
                 toY: y,
                 color: scheme.primary,
-                width: 24,
+                width: barCount > 20 ? 14 : 24,
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(6),
                 ),

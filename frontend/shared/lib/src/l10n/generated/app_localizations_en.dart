@@ -1448,4 +1448,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String timeHoursAgo(int hours) {
     return '$hours hr ago';
   }
+
+  @override
+  String get webSalesTrend30Days => '30-day sales trend';
+
+  @override
+  String get webDailyRevenue30Days => 'Daily revenue, last 30 days';
+
+  @override
+  String get webStockHealth => 'Stock health';
+
+  @override
+  String get webOverallCatalog => 'Overall catalog status';
+
+  @override
+  String get webPaymentMix => 'Payment mix';
+
+  @override
+  String get webLast30Days => 'Last 30 days';
+
+  @override
+  String get webTopProductsChart => 'Top products by revenue';
+
+  @override
+  String get webStockByCategory => 'Stock value by category';
 }

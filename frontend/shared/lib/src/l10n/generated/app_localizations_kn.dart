@@ -1455,4 +1455,28 @@ class AppLocalizationsKn extends AppLocalizations {
   String timeHoursAgo(int hours) {
     return '$hours ಗಂಟೆ ಹಿಂದೆ';
   }
+
+  @override
+  String get webSalesTrend30Days => '30 ದಿನಗಳ ಮಾರಾಟ ಪ್ರವೃತ್ತಿ';
+
+  @override
+  String get webDailyRevenue30Days => 'ದೈನಂದಿನ ಆದಾಯ, ಕಳೆದ 30 ದಿನಗಳು';
+
+  @override
+  String get webStockHealth => 'ಸ್ಟಾಕ್ ಸ್ಥಿತಿ';
+
+  @override
+  String get webOverallCatalog => 'ಒಟ್ಟಾರೆ ಉತ್ಪನ್ನಗಳ ಸ್ಥಿತಿ';
+
+  @override
+  String get webPaymentMix => 'ಪಾವತಿ ವಿಧಾನಗಳ ಹಂಚಿಕೆ';
+
+  @override
+  String get webLast30Days => 'ಕಳೆದ 30 ದಿನಗಳು';
+
+  @override
+  String get webTopProductsChart => 'ಆದಾಯದ ಪ್ರಕಾರ ಟಾಪ್ ಉತ್ಪನ್ನಗಳು';
+
+  @override
+  String get webStockByCategory => 'ವರ್ಗದ ಪ್ರಕಾರ ಸ್ಟಾಕ್ ಮೌಲ್ಯ';
 }

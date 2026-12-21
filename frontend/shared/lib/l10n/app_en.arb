@@ -714,5 +714,13 @@
     "placeholders": {
       "hours": { "type": "int" }
     }
-  }
+  },
+  "webSalesTrend30Days": "30-day sales trend",
+  "webDailyRevenue30Days": "Daily revenue, last 30 days",
+  "webStockHealth": "Stock health",
+  "webOverallCatalog": "Overall catalog status",
+  "webPaymentMix": "Payment mix",
+  "webLast30Days": "Last 30 days",
+  "webTopProductsChart": "Top products by revenue",
+  "webStockByCategory": "Stock value by category"
 }

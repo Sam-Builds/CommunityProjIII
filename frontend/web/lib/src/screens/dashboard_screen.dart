@@ -19,7 +19,7 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  int _rangeDays = 1;
+  int _rangeDays = 30;
 
   @override
   Widget build(BuildContext context) {
@@ -155,6 +155,113 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   value: '${lowStockProducts.length}',
                   subtitle: l10n.webReorderSoon,
                   subtitleColor: extra.warning,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 2,
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.webSalesTrend30Days,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          l10n.webDailyRevenue30Days,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        SizedBox(
+                          height: 230,
+                          child: _ThirtyDayTrendChart(
+                            dailySales: ctrl.dailySales,
+                            scheme: scheme,
+                            textTheme: theme.textTheme,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.webPaymentMix,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          l10n.webSalesByPaymentMethod,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        SizedBox(
+                          height: 230,
+                          child: _PaymentMixDonut(
+                            sales: completedSales,
+                            scheme: scheme,
+                            extra: extra,
+                            l10n: l10n,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.webStockHealth,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          l10n.webOverallCatalog,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        SizedBox(
+                          height: 230,
+                          child: _StockHealthDonut(
+                            products: ctrl.products,
+                            scheme: scheme,
+                            extra: extra,
+                            l10n: l10n,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -556,17 +663,307 @@ class _WeeklySalesLineChart extends StatelessWidget {
         lineBarsData: [
           LineChartBarData(
             spots: spots,
-            isCurved: false,
+            isCurved: true,
+            preventCurveOverShooting: true,
             color: scheme.primary,
-            barWidth: 2.5,
+            barWidth: 3,
             dotData: const FlDotData(show: true),
             belowBarData: BarAreaData(
               show: true,
-              color: scheme.primaryContainer.withValues(alpha: 0.45),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  scheme.primary.withValues(alpha: 0.35),
+                  scheme.primaryContainer.withValues(alpha: 0.05),
+                ],
+              ),
             ),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _ThirtyDayTrendChart extends StatelessWidget {
+  const _ThirtyDayTrendChart({
+    required this.dailySales,
+    required this.scheme,
+    required this.textTheme,
+  });
+
+  final List<DailySalesReport> dailySales;
+  final ColorScheme scheme;
+  final TextTheme textTheme;
+
+  @override
+  Widget build(BuildContext context) {
+    final days = dailySales.take(30).toList().reversed.toList();
+    final count = days.isEmpty ? 30 : days.length;
+    final spots = List<FlSpot>.generate(
+      count,
+      (i) => FlSpot(
+        i.toDouble(),
+        days.isEmpty ? 0.0 : days[i].revenuePaise.toDouble(),
+      ),
+    );
+    final maxPaise = days.fold<int>(
+      0,
+      (max, d) => d.revenuePaise > max ? d.revenuePaise : max,
+    );
+    final maxY = maxPaise <= 0 ? 1000.0 : maxPaise * 1.25;
+
+    return LineChart(
+      LineChartData(
+        minX: 0,
+        maxX: (count - 1).clamp(1, 30).toDouble(),
+        minY: 0,
+        maxY: maxY,
+        gridData: FlGridData(
+          show: true,
+          drawVerticalLine: false,
+          getDrawingHorizontalLine: (_) => FlLine(
+            color: scheme.outline,
+            strokeWidth: 1,
+          ),
+        ),
+        borderData: FlBorderData(show: false),
+        titlesData: FlTitlesData(
+          topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          rightTitles:
+              const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          bottomTitles: AxisTitles(
+            sideTitles: SideTitles(
+              showTitles: true,
+              interval: (count / 6).ceilToDouble().clamp(1, 10),
+              getTitlesWidget: (value, meta) {
+                final idx = value.toInt();
+                if (idx < 0 || idx >= count) return const SizedBox.shrink();
+                final label = days.isEmpty
+                    ? '${idx + 1}'
+                    : '${days[idx].date.day}/${days[idx].date.month}';
+                return Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    label,
+                    style: textTheme.bodyMedium?.copyWith(
+                      fontSize: 11,
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+        lineTouchData: LineTouchData(
+          touchTooltipData: LineTouchTooltipData(
+            getTooltipItems: (touchedSpots) => touchedSpots.map((spot) {
+              final idx = spot.x.toInt();
+              final dateLabel = (days.isNotEmpty && idx >= 0 && idx < days.length)
+                  ? '${days[idx].date.day}/${days[idx].date.month}: '
+                  : '';
+              return LineTooltipItem(
+                '$dateLabel${MoneyFormatter.formatPaise(spot.y.round())}',
+                TextStyle(
+                  color: scheme.onPrimary,
+                  fontWeight: FontWeight.w500,
+                ),
+              );
+            }).toList(),
+          ),
+        ),
+        lineBarsData: [
+          LineChartBarData(
+            spots: spots,
+            isCurved: true,
+            preventCurveOverShooting: true,
+            color: scheme.primary,
+            barWidth: 3,
+            dotData: FlDotData(show: count <= 14),
+            belowBarData: BarAreaData(
+              show: true,
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  scheme.primary.withValues(alpha: 0.35),
+                  scheme.primaryContainer.withValues(alpha: 0.05),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PaymentMixDonut extends StatelessWidget {
+  const _PaymentMixDonut({
+    required this.sales,
+    required this.scheme,
+    required this.extra,
+    required this.l10n,
+  });
+
+  final List<Sale> sales;
+  final ColorScheme scheme;
+  final ShopPosColors extra;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final breakdown = WebPortalController.paymentBreakdown(sales)
+        .where((b) => b.totalPaise > 0)
+        .toList();
+    if (breakdown.isEmpty) {
+      return EmptyState(title: l10n.webNoSalesYet, icon: Symbols.pie_chart);
+    }
+
+    Color colorFor(PaymentMethod m) => switch (m) {
+          PaymentMethod.cash => extra.success,
+          PaymentMethod.card => scheme.primary,
+          PaymentMethod.upi => extra.warning,
+          PaymentMethod.other => scheme.onSurfaceVariant,
+        };
+
+    final total = breakdown.fold<int>(0, (s, b) => s + b.totalPaise);
+    return Column(
+      children: [
+        Expanded(
+          child: PieChart(
+            PieChartData(
+              centerSpaceRadius: 34,
+              sectionsSpace: 2,
+              sections: [
+                for (final b in breakdown)
+                  PieChartSectionData(
+                    value: b.totalPaise.toDouble(),
+                    color: colorFor(b.method),
+                    radius: 36,
+                    title: '${((b.totalPaise * 100) / total).round()}%',
+                    titleStyle: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 12,
+          runSpacing: 4,
+          alignment: WrapAlignment.center,
+          children: [
+            for (final b in breakdown)
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: colorFor(b.method),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    b.method.localizedLabel(l10n),
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ],
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _StockHealthDonut extends StatelessWidget {
+  const _StockHealthDonut({
+    required this.products,
+    required this.scheme,
+    required this.extra,
+    required this.l10n,
+  });
+
+  final List<Product> products;
+  final ColorScheme scheme;
+  final ShopPosColors extra;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    if (products.isEmpty) {
+      return EmptyState(title: l10n.webNoMatchingProducts, icon: Symbols.pie_chart);
+    }
+    final inStock = products.where((p) => p.status == StockStatus.inStock).length;
+    final low = products.where((p) => p.status == StockStatus.lowStock).length;
+    final out = products.where((p) => p.status == StockStatus.outOfStock).length;
+
+    final items = [
+      (l10n.statusInStock, inStock, extra.success),
+      (l10n.statusLowStock, low, extra.warning),
+      (l10n.statusOutOfStock, out, scheme.error),
+    ].where((e) => e.$2 > 0).toList();
+
+    return Column(
+      children: [
+        Expanded(
+          child: PieChart(
+            PieChartData(
+              centerSpaceRadius: 34,
+              sectionsSpace: 2,
+              sections: [
+                for (final e in items)
+                  PieChartSectionData(
+                    value: e.$2.toDouble(),
+                    color: e.$3,
+                    radius: 36,
+                    title: '${e.$2}',
+                    titleStyle: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 12,
+          runSpacing: 4,
+          alignment: WrapAlignment.center,
+          children: [
+            for (final e in items)
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: e.$3,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Text(e.$1, style: Theme.of(context).textTheme.bodyMedium),
+                ],
+              ),
+          ],
+        ),
+      ],
     );
   }
 }

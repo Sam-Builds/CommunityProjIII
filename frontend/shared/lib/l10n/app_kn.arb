@@ -714,5 +714,13 @@
     "placeholders": {
       "hours": { "type": "int" }
     }
-  }
+  },
+  "webSalesTrend30Days": "30 ದಿನಗಳ ಮಾರಾಟ ಪ್ರವೃತ್ತಿ",
+  "webDailyRevenue30Days": "ದೈನಂದಿನ ಆದಾಯ, ಕಳೆದ 30 ದಿನಗಳು",
+  "webStockHealth": "ಸ್ಟಾಕ್ ಸ್ಥಿತಿ",
+  "webOverallCatalog": "ಒಟ್ಟಾರೆ ಉತ್ಪನ್ನಗಳ ಸ್ಥಿತಿ",
+  "webPaymentMix": "ಪಾವತಿ ವಿಧಾನಗಳ ಹಂಚಿಕೆ",
+  "webLast30Days": "ಕಳೆದ 30 ದಿನಗಳು",
+  "webTopProductsChart": "ಆದಾಯದ ಪ್ರಕಾರ ಟಾಪ್ ಉತ್ಪನ್ನಗಳು",
+  "webStockByCategory": "ವರ್ಗದ ಪ್ರಕಾರ ಸ್ಟಾಕ್ ಮೌಲ್ಯ"
 }

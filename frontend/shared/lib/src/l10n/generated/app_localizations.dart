@@ -2689,6 +2689,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{hours} hr ago'**
   String timeHoursAgo(int hours);
+
+  /// No description provided for @webSalesTrend30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'30-day sales trend'**
+  String get webSalesTrend30Days;
+
+  /// No description provided for @webDailyRevenue30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily revenue, last 30 days'**
+  String get webDailyRevenue30Days;
+
+  /// No description provided for @webStockHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock health'**
+  String get webStockHealth;
+
+  /// No description provided for @webOverallCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall catalog status'**
+  String get webOverallCatalog;
+
+  /// No description provided for @webPaymentMix.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment mix'**
+  String get webPaymentMix;
+
+  /// No description provided for @webLast30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get webLast30Days;
+
+  /// No description provided for @webTopProductsChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Top products by revenue'**
+  String get webTopProductsChart;
+
+  /// No description provided for @webStockByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock value by category'**
+  String get webStockByCategory;
 }
 
 class _AppLocalizationsDelegate
