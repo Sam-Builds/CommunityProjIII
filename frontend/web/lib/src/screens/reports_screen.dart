@@ -15,20 +15,35 @@ class ReportsScreen extends StatefulWidget {
   State<ReportsScreen> createState() => _ReportsScreenState();
 }
 
+enum _ReportTab { sales, profit, productPerformance, stockValuation }
+
 class _ReportsScreenState extends State<ReportsScreen> {
-  String _selectedTab = 'Sales';
+  _ReportTab _selectedTab = _ReportTab.sales;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final extra = context.shopColors;
+    final l10n = context.l10n;
     final ctrl = widget.controller;
     final isStockKeeper = ctrl.role == UserRole.stockKeeper;
 
     final tabs = isStockKeeper
-        ? const ['Stock valuation']
-        : const ['Sales', 'Profit', 'Product performance', 'Stock valuation'];
+        ? const [_ReportTab.stockValuation]
+        : const [
+            _ReportTab.sales,
+            _ReportTab.profit,
+            _ReportTab.productPerformance,
+            _ReportTab.stockValuation,
+          ];
+
+    String tabLabel(_ReportTab tab) => switch (tab) {
+          _ReportTab.sales => l10n.webTabSales,
+          _ReportTab.profit => l10n.webTabProfit,
+          _ReportTab.productPerformance => l10n.webTabProductPerformance,
+          _ReportTab.stockValuation => l10n.webTabStockValuation,
+        };
 
     final activeTab = tabs.contains(_selectedTab) ? _selectedTab : tabs.first;
     final breakdown = WebPortalController.paymentBreakdown(ctrl.sales);
@@ -47,12 +62,12 @@ class _ReportsScreenState extends State<ReportsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Reports', style: theme.textTheme.headlineMedium),
+          Text(l10n.navReports, style: theme.textTheme.headlineMedium),
           const SizedBox(height: 2),
           Text(
             isStockKeeper
-                ? 'Stock valuation and unit counts'
-                : 'Sales, profit and stock reports',
+                ? l10n.webReportsSubtitleStock
+                : l10n.webReportsSubtitleAdmin,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: scheme.onSurfaceVariant,
             ),
@@ -60,42 +75,43 @@ class _ReportsScreenState extends State<ReportsScreen> {
           const SizedBox(height: 16),
           Wrap(
             spacing: 8,
+            runSpacing: 8,
             children: [
               for (final tab in tabs)
                 CategoryChip(
-                  label: tab,
+                  label: tabLabel(tab),
                   selected: activeTab == tab,
                   onSelected: () => setState(() => _selectedTab = tab),
                 ),
             ],
           ),
           const SizedBox(height: 20),
-          if (activeTab == 'Sales') ...[
+          if (activeTab == _ReportTab.sales) ...[
             Row(
               children: [
                 Expanded(
                   child: KpiCard(
-                    title: 'Revenue, 30 days',
+                    title: l10n.webRevenue30Days,
                     value: MoneyFormatter.formatPaise(totalRevenue),
-                    subtitle: '${ctrl.dailySales.length} active days',
+                    subtitle: l10n.webActiveDaysCount(ctrl.dailySales.length),
                     subtitleColor: extra.success,
                   ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: KpiCard(
-                    title: 'Cash sales only',
+                    title: l10n.webCashSalesOnly,
                     value: MoneyFormatter.formatPaise(cashOnlyPaise),
-                    subtitle: 'Excludes Card, UPI & Other',
+                    subtitle: l10n.webExcludesOtherMethods,
                     subtitleColor: extra.success,
                   ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: KpiCard(
-                    title: 'Units sold',
+                    title: l10n.webUnitsSold,
                     value: '$totalUnitsSold',
-                    subtitle: 'Across all products',
+                    subtitle: l10n.webAcrossAllItems,
                     subtitleColor: extra.success,
                   ),
                 ),
@@ -108,10 +124,10 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Daily sales', style: theme.textTheme.titleMedium),
+                    Text(l10n.webDailySales, style: theme.textTheme.titleMedium),
                     const SizedBox(height: 4),
                     Text(
-                      'Last 14 days',
+                      l10n.webLast14Days,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
@@ -137,35 +153,38 @@ class _ReportsScreenState extends State<ReportsScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Sales by payment method',
+                      l10n.webSalesByPaymentMethod,
                       style: theme.textTheme.titleMedium,
                     ),
                     const SizedBox(height: 12),
-                    DataTable(
-                      columns: const [
-                        DataColumn(label: Text('Payment method')),
-                        DataColumn(label: Text('Bills')),
-                        DataColumn(label: Text('Total')),
-                      ],
-                      rows: [
-                        for (final row in breakdown)
-                          DataRow(
-                            cells: [
-                              DataCell(Text(row.method.label)),
-                              DataCell(Text('${row.billCount}')),
-                              DataCell(
-                                Text(MoneyFormatter.formatPaise(row.totalPaise)),
-                              ),
-                            ],
-                          ),
-                      ],
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: DataTable(
+                        columns: [
+                          DataColumn(label: Text(l10n.webColPaymentMethod)),
+                          DataColumn(label: Text(l10n.webColBills)),
+                          DataColumn(label: Text(l10n.webColTotal)),
+                        ],
+                        rows: [
+                          for (final row in breakdown)
+                            DataRow(
+                              cells: [
+                                DataCell(Text(row.method.localizedLabel(l10n))),
+                                DataCell(Text('${row.billCount}')),
+                                DataCell(
+                                  Text(MoneyFormatter.formatPaise(row.totalPaise)),
+                                ),
+                              ],
+                            ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
               ),
             ),
-          ] else if (activeTab == 'Profit' ||
-              activeTab == 'Product performance') ...[
+          ] else if (activeTab == _ReportTab.profit ||
+              activeTab == _ReportTab.productPerformance) ...[
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(20),
@@ -173,35 +192,38 @@ class _ReportsScreenState extends State<ReportsScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Product performance',
+                      l10n.webTabProductPerformance,
                       style: theme.textTheme.titleMedium,
                     ),
                     const SizedBox(height: 12),
                     if (ctrl.productPerformance.isEmpty)
-                      const EmptyState(title: 'No product sales yet')
+                      EmptyState(title: l10n.webNoProductSalesYet)
                     else
-                      DataTable(
-                        columns: const [
-                          DataColumn(label: Text('Product')),
-                          DataColumn(label: Text('SKU')),
-                          DataColumn(label: Text('Units sold')),
-                          DataColumn(label: Text('Revenue')),
-                        ],
-                        rows: [
-                          for (final p in ctrl.productPerformance)
-                            DataRow(
-                              cells: [
-                                DataCell(Text(p.productName)),
-                                DataCell(Text(p.sku)),
-                                DataCell(Text('${p.unitsSold}')),
-                                DataCell(
-                                  Text(
-                                    MoneyFormatter.formatPaise(p.revenuePaise),
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: DataTable(
+                          columns: [
+                            DataColumn(label: Text(l10n.webColProduct)),
+                            DataColumn(label: Text(l10n.webSku)),
+                            DataColumn(label: Text(l10n.webColUnitsSold)),
+                            DataColumn(label: Text(l10n.webColRevenue)),
+                          ],
+                          rows: [
+                            for (final p in ctrl.productPerformance)
+                              DataRow(
+                                cells: [
+                                  DataCell(Text(p.productName)),
+                                  DataCell(Text(p.sku)),
+                                  DataCell(Text('${p.unitsSold}')),
+                                  DataCell(
+                                    Text(
+                                      MoneyFormatter.formatPaise(p.revenuePaise),
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
-                        ],
+                                ],
+                              ),
+                          ],
+                        ),
                       ),
                   ],
                 ),
@@ -214,53 +236,59 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Stock valuation', style: theme.textTheme.titleMedium),
+                    Text(
+                      l10n.webTabStockValuation,
+                      style: theme.textTheme.titleMedium,
+                    ),
                     const SizedBox(height: 12),
                     if (ctrl.stockValuation == null)
-                      const EmptyState(title: 'No stock valuation available')
+                      EmptyState(title: l10n.webNoStockValuation)
                     else
-                      DataTable(
-                        columns: [
-                          const DataColumn(label: Text('Product')),
-                          const DataColumn(label: Text('Category')),
-                          const DataColumn(label: Text('Stock')),
-                          const DataColumn(label: Text('Status')),
-                          if (!isStockKeeper) ...[
-                            const DataColumn(label: Text('Cost value')),
-                            const DataColumn(label: Text('Retail value')),
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: DataTable(
+                          columns: [
+                            DataColumn(label: Text(l10n.webColProduct)),
+                            DataColumn(label: Text(l10n.webCategory)),
+                            DataColumn(label: Text(l10n.webColStock)),
+                            DataColumn(label: Text(l10n.webColStatus)),
+                            if (!isStockKeeper) ...[
+                              DataColumn(label: Text(l10n.webColCostValue)),
+                              DataColumn(label: Text(l10n.webColRetailValue)),
+                            ],
                           ],
-                        ],
-                        rows: [
-                          for (final item in ctrl.stockValuation!.items)
-                            DataRow(
-                              cells: [
-                                DataCell(Text(item.productName)),
-                                DataCell(Text(item.categoryName)),
-                                DataCell(Text('${item.stockQuantity}')),
-                                DataCell(StatusChip(status: item.status)),
-                                if (!isStockKeeper) ...[
-                                  DataCell(
-                                    Text(
-                                      item.costValuePaise != null
-                                          ? MoneyFormatter.formatPaise(
-                                              item.costValuePaise!,
-                                            )
-                                          : '—',
+                          rows: [
+                            for (final item in ctrl.stockValuation!.items)
+                              DataRow(
+                                cells: [
+                                  DataCell(Text(item.productName)),
+                                  DataCell(Text(item.categoryName)),
+                                  DataCell(Text('${item.stockQuantity}')),
+                                  DataCell(StatusChip(status: item.status)),
+                                  if (!isStockKeeper) ...[
+                                    DataCell(
+                                      Text(
+                                        item.costValuePaise != null
+                                            ? MoneyFormatter.formatPaise(
+                                                item.costValuePaise!,
+                                              )
+                                            : '—',
+                                      ),
                                     ),
-                                  ),
-                                  DataCell(
-                                    Text(
-                                      item.retailValuePaise != null
-                                          ? MoneyFormatter.formatPaise(
-                                              item.retailValuePaise!,
-                                            )
-                                          : '—',
+                                    DataCell(
+                                      Text(
+                                        item.retailValuePaise != null
+                                            ? MoneyFormatter.formatPaise(
+                                                item.retailValuePaise!,
+                                              )
+                                            : '—',
+                                      ),
                                     ),
-                                  ),
+                                  ],
                                 ],
-                              ],
-                            ),
-                        ],
+                              ),
+                          ],
+                        ),
                       ),
                   ],
                 ),

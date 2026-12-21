@@ -8,10 +8,12 @@ class HeldSalesScreen extends StatefulWidget {
   const HeldSalesScreen({
     super.key,
     required this.controller,
+    this.localeController,
     required this.onBackToSale,
   });
 
   final KioskController controller;
+  final LocaleController? localeController;
   final VoidCallback onBackToSale;
 
   @override
@@ -25,6 +27,7 @@ class _HeldSalesScreenState extends State<HeldSalesScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final heldList = widget.controller.heldSales;
 
     final HeldSale? selected = heldList.isEmpty
@@ -39,7 +42,8 @@ class _HeldSalesScreenState extends State<HeldSalesScreen> {
         children: [
           KioskTopBar(
             controller: widget.controller,
-            breadcrumb: 'Held sales',
+            localeController: widget.localeController,
+            breadcrumb: l10n.kioskHeldSalesTitle,
             onBack: widget.onBackToSale,
           ),
           Expanded(
@@ -53,10 +57,10 @@ class _HeldSalesScreenState extends State<HeldSalesScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Held sales', style: theme.textTheme.titleLarge),
+                        Text(l10n.kioskHeldSalesTitle, style: theme.textTheme.titleLarge),
                         const SizedBox(height: 4),
                         Text(
-                          'Resume a held bill on this counter, or discard it',
+                          l10n.kioskHeldSalesSubtitle,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: scheme.onSurfaceVariant,
                           ),
@@ -64,10 +68,9 @@ class _HeldSalesScreenState extends State<HeldSalesScreen> {
                         const SizedBox(height: 16),
                         Expanded(
                           child: heldList.isEmpty
-                              ? const EmptyState(
-                                  title: 'No held sales',
-                                  subtitle:
-                                      'Use "Hold sale" on the main screen to park a bill.',
+                              ? EmptyState(
+                                  title: l10n.kioskNoHeldSales,
+                                  subtitle: l10n.kioskNoHeldSalesSubtitle,
                                   icon: Symbols.pause_circle,
                                 )
                               : ListView.separated(
@@ -98,7 +101,12 @@ class _HeldSalesScreenState extends State<HeldSalesScreen> {
                                                       CrossAxisAlignment.start,
                                                   children: [
                                                     Text(
-                                                      'Held $hh:$mm · ${held.itemCount} items',
+                                                      l10n.kioskHeldAt(
+                                                        '$hh:$mm',
+                                                        l10n.commonItemCount(
+                                                          held.itemCount,
+                                                        ),
+                                                      ),
                                                       style: theme
                                                           .textTheme.titleMedium,
                                                     ),
@@ -129,14 +137,14 @@ class _HeldSalesScreenState extends State<HeldSalesScreen> {
                                                       .resumeHeldSale(held);
                                                   widget.onBackToSale();
                                                 },
-                                                child: const Text('Resume'),
+                                                child: Text(l10n.kioskResume),
                                               ),
                                               const SizedBox(width: 8),
                                               OutlinedButton(
                                                 onPressed: () => widget
                                                     .controller
                                                     .discardHeldSale(held.id),
-                                                child: const Text('Discard'),
+                                                child: Text(l10n.kioskDiscard),
                                               ),
                                             ],
                                           ),
@@ -156,15 +164,17 @@ class _HeldSalesScreenState extends State<HeldSalesScreen> {
                       child: Padding(
                         padding: const EdgeInsets.all(20),
                         child: selected == null
-                            ? const EmptyState(
-                                title: 'Select a held bill',
+                            ? EmptyState(
+                                title: l10n.kioskSelectHeldBill,
                                 icon: Symbols.receipt_long,
                               )
                             : Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Preview · ${selected.itemCount} items',
+                                    l10n.kioskPreview(
+                                      l10n.commonItemCount(selected.itemCount),
+                                    ),
                                     style: theme.textTheme.titleMedium,
                                   ),
                                   const SizedBox(height: 12),
@@ -208,7 +218,7 @@ class _HeldSalesScreenState extends State<HeldSalesScreen> {
                                             .resumeHeldSale(selected);
                                         widget.onBackToSale();
                                       },
-                                      child: const Text('Resume this bill'),
+                                      child: Text(l10n.kioskResumeThisBill),
                                     ),
                                   ),
                                 ],

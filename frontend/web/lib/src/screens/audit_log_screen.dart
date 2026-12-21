@@ -22,6 +22,7 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final logs = widget.controller.auditLogs.where((l) {
       if (_filter == null) return true;
       return l.category == _filter;
@@ -32,10 +33,10 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Audit log', style: theme.textTheme.headlineMedium),
+          Text(l10n.navAuditLog, style: theme.textTheme.headlineMedium),
           const SizedBox(height: 2),
           Text(
-            'Every price, stock and voided-sale change, with who made it',
+            l10n.webAuditSubtitle,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: scheme.onSurfaceVariant,
             ),
@@ -43,30 +44,31 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
           const SizedBox(height: 16),
           Wrap(
             spacing: 8,
+            runSpacing: 8,
             children: [
               CategoryChip(
-                label: 'All',
+                label: l10n.commonAll,
                 selected: _filter == null,
                 onSelected: () => setState(() => _filter = null),
               ),
               CategoryChip(
-                label: 'Prices',
+                label: l10n.webFilterPrices,
                 selected: _filter == AuditCategory.prices,
                 onSelected: () => setState(() => _filter = AuditCategory.prices),
               ),
               CategoryChip(
-                label: 'Stock',
+                label: l10n.webFilterStock,
                 selected: _filter == AuditCategory.stock,
                 onSelected: () => setState(() => _filter = AuditCategory.stock),
               ),
               CategoryChip(
-                label: 'Voided sales',
+                label: l10n.webFilterVoidedSales,
                 selected: _filter == AuditCategory.voidedSales,
                 onSelected: () =>
                     setState(() => _filter = AuditCategory.voidedSales),
               ),
               CategoryChip(
-                label: 'Users',
+                label: l10n.webFilterUsers,
                 selected: _filter == AuditCategory.users,
                 onSelected: () => setState(() => _filter = AuditCategory.users),
               ),
@@ -79,36 +81,39 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Activity', style: theme.textTheme.titleMedium),
+                  Text(l10n.webActivity, style: theme.textTheme.titleMedium),
                   const SizedBox(height: 12),
                   if (logs.isEmpty)
-                    const EmptyState(
-                      title: 'No audit events',
+                    EmptyState(
+                      title: l10n.webNoAuditEvents,
                       icon: Symbols.history,
                     )
                   else
-                    DataTable(
-                      columns: const [
-                        DataColumn(label: Text('Time')),
-                        DataColumn(label: Text('User')),
-                        DataColumn(label: Text('Action')),
-                        DataColumn(label: Text('Detail')),
-                      ],
-                      rows: [
-                        for (final log in logs)
-                          DataRow(
-                            cells: [
-                              DataCell(
-                                Text(
-                                  '${log.createdAt.toLocal().hour.toString().padLeft(2, '0')}:${log.createdAt.toLocal().minute.toString().padLeft(2, '0')}',
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: DataTable(
+                        columns: [
+                          DataColumn(label: Text(l10n.webColTime)),
+                          DataColumn(label: Text(l10n.webColUser)),
+                          DataColumn(label: Text(l10n.webColAction)),
+                          DataColumn(label: Text(l10n.webColDetail)),
+                        ],
+                        rows: [
+                          for (final log in logs)
+                            DataRow(
+                              cells: [
+                                DataCell(
+                                  Text(
+                                    '${log.createdAt.toLocal().hour.toString().padLeft(2, '0')}:${log.createdAt.toLocal().minute.toString().padLeft(2, '0')}',
+                                  ),
                                 ),
-                              ),
-                              DataCell(Text(log.userName)),
-                              DataCell(Text(log.action)),
-                              DataCell(Text(log.detail)),
-                            ],
-                          ),
-                      ],
+                                DataCell(Text(log.userName)),
+                                DataCell(Text(log.action)),
+                                DataCell(Text(log.detail)),
+                              ],
+                            ),
+                        ],
+                      ),
                     ),
                 ],
               ),

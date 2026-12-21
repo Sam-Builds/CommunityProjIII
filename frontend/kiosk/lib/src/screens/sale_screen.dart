@@ -9,6 +9,7 @@ class SaleScreen extends StatefulWidget {
   const SaleScreen({
     super.key,
     required this.controller,
+    this.localeController,
     required this.onCheckout,
     required this.onOpenHeldSales,
     required this.onOpenShift,
@@ -16,6 +17,7 @@ class SaleScreen extends StatefulWidget {
   });
 
   final KioskController controller;
+  final LocaleController? localeController;
   final VoidCallback onCheckout;
   final VoidCallback onOpenHeldSales;
   final VoidCallback onOpenShift;
@@ -48,13 +50,16 @@ class _SaleScreenState extends State<SaleScreen> {
   Future<void> _tryAddProduct(Product product) async {
     final outcome = widget.controller.addProductToCart(product);
     if (outcome == AddToCartOutcome.needsStockOverride && mounted) {
+      final l10n = context.l10n;
       final override = await ConfirmDialog.show(
         context,
-        title: 'Insufficient stock',
-        message:
-            '${product.name} only has ${product.stockQuantity} in stock. Add anyway?',
-        confirmLabel: 'Override',
-        cancelLabel: 'Cancel',
+        title: l10n.kioskInsufficientStockTitle,
+        message: l10n.kioskInsufficientStockMessage(
+          product.name,
+          product.stockQuantity,
+        ),
+        confirmLabel: l10n.kioskOverride,
+        cancelLabel: l10n.commonCancel,
         isDestructive: true,
       );
       if (override) {
@@ -84,7 +89,7 @@ class _SaleScreenState extends State<SaleScreen> {
 
     if (matches.isEmpty && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('No product found for "$code".')),
+        SnackBar(content: Text(context.l10n.kioskNoProductFound(code))),
       );
       _scanController.clear();
       setState(() => _searchQuery = '');
@@ -94,11 +99,12 @@ class _SaleScreenState extends State<SaleScreen> {
 
   Future<void> _confirmClearSale() async {
     if (widget.controller.cart.isEmpty) return;
+    final l10n = context.l10n;
     final confirmed = await ConfirmDialog.show(
       context,
-      title: 'Clear sale?',
-      message: 'Remove all items from the current cart?',
-      confirmLabel: 'Clear sale',
+      title: l10n.kioskClearSaleTitle,
+      message: l10n.kioskClearSaleMessage,
+      confirmLabel: l10n.kioskClearSale,
       isDestructive: true,
     );
     if (confirmed) {
@@ -124,6 +130,7 @@ class _SaleScreenState extends State<SaleScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final ctrl = widget.controller;
     final matches = ctrl.searchProducts(_searchQuery);
     final canCheckout =
@@ -134,6 +141,7 @@ class _SaleScreenState extends State<SaleScreen> {
         children: [
           KioskTopBar(
             controller: ctrl,
+            localeController: widget.localeController,
             onOpenHeldSales: widget.onOpenHeldSales,
             onOpenShift: widget.onOpenShift,
             onOpenSettings: widget.onOpenSettings,
@@ -150,8 +158,8 @@ class _SaleScreenState extends State<SaleScreen> {
                   Expanded(
                     child: Text(
                       !ctrl.isConnected
-                          ? 'Offline: server unreachable. New sales are blocked until connection is restored.'
-                          : 'No shift is open. Open a shift before completing sales.',
+                          ? l10n.kioskOfflineBanner
+                          : l10n.kioskNoShiftBanner,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: scheme.error,
                         fontWeight: FontWeight.w500,
@@ -161,7 +169,7 @@ class _SaleScreenState extends State<SaleScreen> {
                   if (!ctrl.shift.isOpen)
                     TextButton(
                       onPressed: widget.onOpenShift,
-                      child: const Text('Open shift'),
+                      child: Text(l10n.kioskOpenShift),
                     ),
                 ],
               ),
@@ -174,7 +182,7 @@ class _SaleScreenState extends State<SaleScreen> {
                   ScanField(
                     controller: _scanController,
                     focusNode: _scanFocusNode,
-                    hintText: 'Scan barcode or type SKU',
+                    hintText: l10n.kioskScanFieldHint,
                     onChanged: (v) => setState(() => _searchQuery = v),
                     onSubmitted: _handleScanSubmitted,
                   ),
@@ -229,7 +237,11 @@ class _SaleScreenState extends State<SaleScreen> {
                                                 ),
                                                 const SizedBox(width: 8),
                                                 Text(
-                                                  'Cart · ${ctrl.totalItemCount} items',
+                                                  l10n.kioskCartTitle(
+                                                    l10n.commonItemCount(
+                                                      ctrl.totalItemCount,
+                                                    ),
+                                                  ),
                                                   style: theme
                                                       .textTheme.titleMedium,
                                                 ),
@@ -238,10 +250,11 @@ class _SaleScreenState extends State<SaleScreen> {
                                             const SizedBox(height: 12),
                                             Expanded(
                                               child: ctrl.cart.isEmpty
-                                                  ? const EmptyState(
-                                                      title: 'Cart is empty',
-                                                      subtitle:
-                                                          'Scan a barcode or search by name/SKU above.',
+                                                  ? EmptyState(
+                                                      title: l10n
+                                                          .kioskCartEmptyTitle,
+                                                      subtitle: l10n
+                                                          .kioskCartEmptySubtitle,
                                                       icon: Symbols
                                                           .barcode_scanner,
                                                     )
@@ -271,12 +284,17 @@ class _SaleScreenState extends State<SaleScreen> {
                                                                   await ConfirmDialog
                                                                       .show(
                                                                 context,
-                                                                title:
-                                                                    'Insufficient stock',
-                                                                message:
-                                                                    '${line.product.name} only has ${line.product.stockQuantity} in stock. Add anyway?',
+                                                                title: l10n
+                                                                    .kioskInsufficientStockTitle,
+                                                                message: l10n
+                                                                    .kioskInsufficientStockMessage(
+                                                                  line.product
+                                                                      .name,
+                                                                  line.product
+                                                                      .stockQuantity,
+                                                                ),
                                                                 confirmLabel:
-                                                                    'Override',
+                                                                    l10n.kioskOverride,
                                                                 isDestructive:
                                                                     true,
                                                               );
@@ -316,8 +334,9 @@ class _SaleScreenState extends State<SaleScreen> {
                                                   onPressed: ctrl.cart.isEmpty
                                                       ? null
                                                       : _confirmClearSale,
-                                                  child:
-                                                      const Text('Clear sale'),
+                                                  child: Text(
+                                                    l10n.kioskClearSale,
+                                                  ),
                                                 ),
                                                 FilledButton.tonal(
                                                   onPressed: ctrl.cart.isEmpty
@@ -326,14 +345,17 @@ class _SaleScreenState extends State<SaleScreen> {
                                                           ctrl.holdCurrentSale();
                                                           _refocusScanner();
                                                         },
-                                                  child:
-                                                      const Text('Hold sale'),
+                                                  child: Text(
+                                                    l10n.kioskHoldSale,
+                                                  ),
                                                 ),
                                                 FilledButton.tonal(
                                                   onPressed: ctrl.cart.isEmpty
                                                       ? null
                                                       : _openDiscount,
-                                                  child: const Text('Discount'),
+                                                  child: Text(
+                                                    l10n.kioskDiscount,
+                                                  ),
                                                 ),
                                               ],
                                             ),
@@ -356,31 +378,31 @@ class _SaleScreenState extends State<SaleScreen> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Summary',
+                                        l10n.kioskSummary,
                                         style: theme.textTheme.titleLarge,
                                       ),
                                       const SizedBox(height: 16),
                                       _SummaryRow(
-                                        label: 'Items',
+                                        label: l10n.kioskItemsLabel,
                                         value: '${ctrl.totalItemCount}',
                                       ),
                                       const SizedBox(height: 8),
                                       _SummaryRow(
-                                        label: 'Subtotal',
+                                        label: l10n.kioskSubtotal,
                                         value: MoneyFormatter.formatPaise(
                                           ctrl.subtotalPaise,
                                         ),
                                       ),
                                       const SizedBox(height: 8),
                                       _SummaryRow(
-                                        label: 'Discount',
+                                        label: l10n.kioskDiscount,
                                         value: MoneyFormatter.formatPaise(
                                           ctrl.discountPaise,
                                         ),
                                       ),
                                       const SizedBox(height: 8),
                                       _SummaryRow(
-                                        label: 'Tax',
+                                        label: l10n.kioskTax,
                                         value: MoneyFormatter.formatPaise(
                                           ctrl.taxTotalPaise,
                                         ),
@@ -392,7 +414,7 @@ class _SaleScreenState extends State<SaleScreen> {
                                         child: Divider(),
                                       ),
                                       Text(
-                                        'Total due',
+                                        l10n.kioskTotalDue,
                                         style: theme.textTheme.bodyMedium
                                             ?.copyWith(
                                           color: scheme.onSurfaceVariant,
@@ -418,7 +440,7 @@ class _SaleScreenState extends State<SaleScreen> {
                                           onPressed: canCheckout
                                               ? widget.onCheckout
                                               : null,
-                                          child: const Text('Checkout'),
+                                          child: Text(l10n.kioskCheckout),
                                         ),
                                       ),
                                     ],

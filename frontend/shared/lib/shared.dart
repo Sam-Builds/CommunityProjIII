@@ -27,11 +27,17 @@ export 'src/api/token_storage.dart';
 // Utils
 export 'src/utils/money_formatter.dart';
 
+// Localization
+export 'src/l10n/generated/app_localizations.dart';
+export 'src/l10n/l10n_extensions.dart';
+export 'src/l10n/locale_controller.dart';
+
 // Widgets
 export 'src/widgets/category_chip.dart';
 export 'src/widgets/confirm_dialog.dart';
 export 'src/widgets/empty_state.dart';
 export 'src/widgets/kpi_card.dart';
+export 'src/widgets/language_switch_button.dart';
 export 'src/widgets/product_row.dart';
 export 'src/widgets/sale_line_row.dart';
 export 'src/widgets/scan_field.dart';

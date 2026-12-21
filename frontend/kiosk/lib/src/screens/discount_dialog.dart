@@ -71,16 +71,17 @@ class _DiscountDialogState extends State<DiscountDialog> {
       );
 
   Future<void> _apply() async {
+    final l10n = context.l10n;
     final reason = _reasonController.text.trim();
     if (reason.isEmpty) {
-      setState(() => _error = 'Please enter a discount reason.');
+      setState(() => _error = l10n.kioskDiscountReasonRequired);
       return;
     }
 
     final pin = _pinController.text.trim();
     if (_needsPin) {
       if (pin.length < 4) {
-        setState(() => _error = 'Manager PIN (4 digits) is required above 10%.');
+        setState(() => _error = l10n.kioskManagerPinRequired);
         return;
       }
 
@@ -95,7 +96,7 @@ class _DiscountDialogState extends State<DiscountDialog> {
           _pinController.clear();
           setState(() {
             _verifying = false;
-            _error = 'Incorrect manager PIN.';
+            _error = l10n.kioskIncorrectManagerPin;
           });
           return;
         }
@@ -117,6 +118,7 @@ class _DiscountDialogState extends State<DiscountDialog> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final extra = context.shopColors;
+    final l10n = context.l10n;
 
     return Dialog(
       child: ConstrainedBox(
@@ -128,10 +130,10 @@ class _DiscountDialogState extends State<DiscountDialog> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Apply discount', style: theme.textTheme.titleLarge),
+                Text(l10n.kioskApplyDiscount, style: theme.textTheme.titleLarge),
                 const SizedBox(height: 4),
                 Text(
-                  'Subtotal: ${MoneyFormatter.formatPaise(widget.subtotalPaise)}',
+                  '${l10n.kioskSubtotal}: ${MoneyFormatter.formatPaise(widget.subtotalPaise)}',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),
@@ -140,7 +142,7 @@ class _DiscountDialogState extends State<DiscountDialog> {
                 Row(
                   children: [
                     CategoryChip(
-                      label: 'Percent',
+                      label: l10n.kioskDiscountPercent,
                       selected: _mode == DiscountMode.percent,
                       onSelected: () => setState(() {
                         _mode = DiscountMode.percent;
@@ -150,7 +152,7 @@ class _DiscountDialogState extends State<DiscountDialog> {
                     ),
                     const SizedBox(width: 8),
                     CategoryChip(
-                      label: 'Amount',
+                      label: l10n.kioskDiscountAmount,
                       selected: _mode == DiscountMode.amount,
                       onSelected: () => setState(() {
                         _mode = DiscountMode.amount;
@@ -186,7 +188,7 @@ class _DiscountDialogState extends State<DiscountDialog> {
                   ),
                 ],
                 const SizedBox(height: 16),
-                Text('Discount value', style: theme.textTheme.bodyMedium),
+                Text(l10n.kioskDiscountValue, style: theme.textTheme.bodyMedium),
                 const SizedBox(height: 6),
                 TextField(
                   controller: _valueController,
@@ -198,12 +200,12 @@ class _DiscountDialogState extends State<DiscountDialog> {
                   onChanged: (_) => setState(() => _error = null),
                 ),
                 const SizedBox(height: 16),
-                Text('Reason', style: theme.textTheme.bodyMedium),
+                Text(l10n.kioskDiscountReason, style: theme.textTheme.bodyMedium),
                 const SizedBox(height: 6),
                 TextField(
                   controller: _reasonController,
-                  decoration: const InputDecoration(
-                    hintText: 'Loyalty customer',
+                  decoration: InputDecoration(
+                    hintText: l10n.kioskDiscountReasonHint,
                   ),
                 ),
                 if (_needsPin) ...[
@@ -219,7 +221,7 @@ class _DiscountDialogState extends State<DiscountDialog> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Manager PIN needed above 10%',
+                          l10n.kioskManagerPinNeededTitle,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: extra.warning,
                             fontWeight: FontWeight.w500,
@@ -227,7 +229,7 @@ class _DiscountDialogState extends State<DiscountDialog> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          'Ask a manager to enter their PIN',
+                          l10n.kioskManagerPinNeededSubtitle,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: extra.warning,
                           ),
@@ -241,8 +243,8 @@ class _DiscountDialogState extends State<DiscountDialog> {
                     obscureText: true,
                     keyboardType: TextInputType.number,
                     maxLength: 4,
-                    decoration: const InputDecoration(
-                      hintText: 'Manager 4-digit PIN',
+                    decoration: InputDecoration(
+                      hintText: l10n.kioskManagerPinHint,
                       counterText: '',
                     ),
                   ),
@@ -261,14 +263,18 @@ class _DiscountDialogState extends State<DiscountDialog> {
                   children: [
                     OutlinedButton(
                       onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('Cancel'),
+                      child: Text(l10n.commonCancel),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: FilledButton(
                         style: ShopPosButtonStyles.kiosk(scheme),
                         onPressed: _verifying ? null : _apply,
-                        child: Text(_verifying ? 'Verifying...' : 'Apply discount'),
+                        child: Text(
+                          _verifying
+                              ? l10n.kioskVerifying
+                              : l10n.kioskApplyDiscount,
+                        ),
                       ),
                     ),
                   ],

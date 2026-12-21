@@ -74,6 +74,8 @@ void main() {
     for (final theme in [ShopPosTheme.light(), ShopPosTheme.dark()]) {
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           theme: theme,
           home: Scaffold(body: ProductsScreen(controller: ctrl)),
         ),

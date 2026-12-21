@@ -40,13 +40,6 @@ class _StockInScreenState extends State<StockInScreen> {
     super.dispose();
   }
 
-  String _reasonLabel(StockMovementReason r) => switch (r) {
-        StockMovementReason.stockIn => 'Received from supplier',
-        StockMovementReason.adjustment => 'Stock count adjustment',
-        StockMovementReason.refundReturn => 'Customer return',
-        _ => r.apiValue,
-      };
-
   Future<void> _save() async {
     setState(() {
       _saving = true;
@@ -65,7 +58,7 @@ class _StockInScreenState extends State<StockInScreen> {
       }
     } on ApiException catch (e) {
       if (mounted) {
-        setState(() => _error = e.message);
+        setState(() => _error = ApiErrorLocalizer.localize(context.l10n, e));
       }
     } finally {
       if (mounted) {
@@ -79,6 +72,7 @@ class _StockInScreenState extends State<StockInScreen> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final extra = context.shopColors;
+    final l10n = context.l10n;
     final isOffline = widget.controller.isOffline;
     final currentStock = _newBalance ?? widget.product.stockQuantity;
 
@@ -86,10 +80,10 @@ class _StockInScreenState extends State<StockInScreen> {
       appBar: AppBar(
         leading: IconButton(
           onPressed: widget.onBack,
-          tooltip: 'Back',
+          tooltip: l10n.commonBack,
           icon: const Icon(Symbols.arrow_back, size: 24),
         ),
-        title: const Text('Stock in'),
+        title: Text(l10n.mobileStockInTitle),
       ),
       body: Padding(
         padding: const EdgeInsets.all(20),
@@ -106,7 +100,7 @@ class _StockInScreenState extends State<StockInScreen> {
                     Text(widget.product.name, style: theme.textTheme.titleMedium),
                     const SizedBox(height: 2),
                     Text(
-                      '$currentStock in stock now',
+                      l10n.mobileInStockNow(currentStock),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
@@ -116,7 +110,7 @@ class _StockInScreenState extends State<StockInScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            Text('Quantity', style: theme.textTheme.bodyMedium),
+            Text(l10n.webQuantity, style: theme.textTheme.bodyMedium),
             const SizedBox(height: 12),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -154,25 +148,28 @@ class _StockInScreenState extends State<StockInScreen> {
               ],
             ),
             const SizedBox(height: 20),
-            Text('Reason', style: theme.textTheme.bodyMedium),
+            Text(l10n.kioskDiscountReason, style: theme.textTheme.bodyMedium),
             const SizedBox(height: 6),
             DropdownButtonFormField<StockMovementReason>(
               isExpanded: true,
               initialValue: _reason,
               items: [
                 for (final r in _acceptedReasons)
-                  DropdownMenuItem(value: r, child: Text(_reasonLabel(r))),
+                  DropdownMenuItem(
+                    value: r,
+                    child: Text(r.localizedLabel(l10n)),
+                  ),
               ],
               onChanged: (v) {
                 if (v != null) setState(() => _reason = v);
               },
             ),
             const SizedBox(height: 16),
-            Text('Note (optional)', style: theme.textTheme.bodyMedium),
+            Text(l10n.mobileNoteOptional, style: theme.textTheme.bodyMedium),
             const SizedBox(height: 6),
             TextField(
               controller: _noteCtrl,
-              decoration: const InputDecoration(hintText: 'Add a note'),
+              decoration: InputDecoration(hintText: l10n.mobileAddNoteHint),
             ),
             if (_newBalance != null) ...[
               const SizedBox(height: 14),
@@ -184,7 +181,7 @@ class _StockInScreenState extends State<StockInScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  'Saved! New stock count: $_newBalance',
+                  l10n.mobileStockInSaved(_newBalance!),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: extra.success,
                     fontWeight: FontWeight.w500,
@@ -195,8 +192,7 @@ class _StockInScreenState extends State<StockInScreen> {
             if (_error != null || isOffline) ...[
               const SizedBox(height: 12),
               Text(
-                _error ??
-                    'No connection. Stock changes need to be saved when you are back online.',
+                _error ?? l10n.mobileOfflineStockBlocked,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: scheme.error,
                 ),
@@ -207,7 +203,9 @@ class _StockInScreenState extends State<StockInScreen> {
               width: double.infinity,
               child: FilledButton(
                 onPressed: (_saving || isOffline) ? null : _save,
-                child: Text(_saving ? 'Saving...' : 'Save stock in'),
+                child: Text(
+                  _saving ? l10n.commonSaving : l10n.mobileSaveStockIn,
+                ),
               ),
             ),
           ],

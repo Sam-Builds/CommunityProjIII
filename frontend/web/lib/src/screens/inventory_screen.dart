@@ -16,6 +16,7 @@ class InventoryScreen extends StatelessWidget {
     Product product,
     StockMovementType initialType,
   ) async {
+    final l10n = context.l10n;
     StockMovementType type = initialType;
     final qtyCtrl = TextEditingController(text: '10');
     final noteCtrl = TextEditingController();
@@ -24,7 +25,7 @@ class InventoryScreen extends StatelessWidget {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDlgState) => AlertDialog(
-          title: Text('Adjust stock · ${product.name}'),
+          title: Text(l10n.webAdjustStockTitle(product.name)),
           content: SizedBox(
             width: 380,
             child: Column(
@@ -32,10 +33,13 @@ class InventoryScreen extends StatelessWidget {
               children: [
                 DropdownButtonFormField<StockMovementType>(
                   initialValue: type,
-                  decoration: const InputDecoration(labelText: 'Movement type'),
+                  decoration: InputDecoration(labelText: l10n.webMovementType),
                   items: [
                     for (final t in StockMovementType.values)
-                      DropdownMenuItem(value: t, child: Text(t.label)),
+                      DropdownMenuItem(
+                        value: t,
+                        child: Text(t.localizedLabel(l10n)),
+                      ),
                   ],
                   onChanged: (v) {
                     if (v != null) setDlgState(() => type = v);
@@ -47,16 +51,16 @@ class InventoryScreen extends StatelessWidget {
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
                     labelText: type == StockMovementType.adjust
-                        ? 'New stock count'
-                        : 'Quantity',
+                        ? l10n.webNewStockCount
+                        : l10n.webQuantity,
                   ),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: noteCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Reason / note',
-                    hintText: 'Supplier delivery or stock count',
+                  decoration: InputDecoration(
+                    labelText: l10n.webReasonOrNote,
+                    hintText: l10n.webReasonOrNoteHint,
                   ),
                 ),
               ],
@@ -65,7 +69,7 @@ class InventoryScreen extends StatelessWidget {
           actions: [
             OutlinedButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: const Text('Cancel'),
+              child: Text(l10n.commonCancel),
             ),
             FilledButton(
               onPressed: () async {
@@ -85,7 +89,7 @@ class InventoryScreen extends StatelessWidget {
                 );
                 if (ctx.mounted) Navigator.of(ctx).pop();
               },
-              child: const Text('Save'),
+              child: Text(l10n.commonSave),
             ),
           ],
         ),
@@ -98,6 +102,7 @@ class InventoryScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final extra = context.shopColors;
+    final l10n = context.l10n;
     final valuation = controller.stockValuation;
     final products = controller.products;
     final outCount =
@@ -111,12 +116,14 @@ class InventoryScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            controller.role == UserRole.stockKeeper ? 'Stock' : 'Inventory',
+            controller.role == UserRole.stockKeeper
+                ? l10n.webStock
+                : l10n.navInventory,
             style: theme.textTheme.headlineMedium,
           ),
           const SizedBox(height: 2),
           Text(
-            'Stock on hand, thresholds and movements',
+            l10n.webInventorySubtitle,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: scheme.onSurfaceVariant,
             ),
@@ -127,11 +134,11 @@ class InventoryScreen extends StatelessWidget {
               if (valuation?.totalCostValuePaise != null) ...[
                 Expanded(
                   child: KpiCard(
-                    title: 'Stock value',
+                    title: l10n.webStockValue,
                     value: MoneyFormatter.formatPaise(
                       valuation!.totalCostValuePaise!,
                     ),
-                    subtitle: 'Across ${products.length} products',
+                    subtitle: l10n.webAcrossProductsCount(products.length),
                     subtitleColor: extra.success,
                   ),
                 ),
@@ -139,27 +146,27 @@ class InventoryScreen extends StatelessWidget {
               ],
               Expanded(
                 child: KpiCard(
-                  title: 'Out of stock',
+                  title: l10n.statusOutOfStock,
                   value: '$outCount',
-                  subtitle: 'Needs reorder',
+                  subtitle: l10n.webNeedsReorder,
                   subtitleColor: scheme.error,
                 ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: KpiCard(
-                  title: 'Low stock',
+                  title: l10n.statusLowStock,
                   value: '$lowCount',
-                  subtitle: 'At or below threshold',
+                  subtitle: l10n.webAtOrBelowThreshold,
                   subtitleColor: extra.warning,
                 ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: KpiCard(
-                  title: 'Total units',
+                  title: l10n.webTotalUnits,
                   value: '${valuation?.totalUnits ?? 0}',
-                  subtitle: 'Across all items',
+                  subtitle: l10n.webAcrossAllItems,
                   subtitleColor: extra.success,
                 ),
               ),
@@ -172,7 +179,7 @@ class InventoryScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Stock levels', style: theme.textTheme.titleMedium),
+                  Text(l10n.webStockLevels, style: theme.textTheme.titleMedium),
                   const SizedBox(height: 12),
                   for (final p in products) ...[
                     Padding(
@@ -194,7 +201,7 @@ class InventoryScreen extends StatelessWidget {
                           ),
                           Expanded(
                             child: Text(
-                              'Min ${p.lowStockThreshold}',
+                              l10n.commonMinThreshold(p.lowStockThreshold),
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: scheme.onSurfaceVariant,
                               ),
@@ -209,7 +216,7 @@ class InventoryScreen extends StatelessWidget {
                               StockMovementType.inMovement,
                             ),
                             icon: const Icon(Symbols.add, size: 18),
-                            label: const Text('Stock in'),
+                            label: Text(l10n.reasonStockIn),
                           ),
                           const SizedBox(width: 8),
                           OutlinedButton(
@@ -218,7 +225,7 @@ class InventoryScreen extends StatelessWidget {
                               p,
                               StockMovementType.adjust,
                             ),
-                            child: const Text('Adjust'),
+                            child: Text(l10n.movementAdjust),
                           ),
                         ],
                       ),

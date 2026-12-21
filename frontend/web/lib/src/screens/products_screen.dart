@@ -65,10 +65,11 @@ class _ProductsScreenState extends State<ProductsScreen> {
             ? widget.controller.categories.first.id
             : 1);
 
+    final l10n = context.l10n;
     await showGeneralDialog<void>(
       context: context,
       barrierDismissible: true,
-      barrierLabel: 'Product drawer',
+      barrierLabel: l10n.webAddProduct,
       pageBuilder: (dialogContext, _, _) {
         return Align(
           alignment: Alignment.centerRight,
@@ -87,10 +88,10 @@ class _ProductsScreenState extends State<ProductsScreen> {
                       children: [
                         Text(
                           existing == null
-                              ? 'Add product'
+                              ? l10n.webAddProduct
                               : isStockKeeper
-                                  ? 'Edit threshold'
-                                  : 'Edit product',
+                                  ? l10n.webEditThreshold
+                                  : l10n.webEditProduct,
                           style: theme.textTheme.titleLarge,
                         ),
                         const SizedBox(height: 16),
@@ -100,8 +101,8 @@ class _ProductsScreenState extends State<ProductsScreen> {
                               TextField(
                                 controller: nameCtrl,
                                 enabled: isAdmin,
-                                decoration: const InputDecoration(
-                                  labelText: 'Product name',
+                                decoration: InputDecoration(
+                                  labelText: l10n.webProductName,
                                 ),
                               ),
                               const SizedBox(height: 12),
@@ -111,8 +112,8 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                     child: TextField(
                                       controller: barcodeCtrl,
                                       enabled: isAdmin,
-                                      decoration: const InputDecoration(
-                                        labelText: 'Barcode',
+                                      decoration: InputDecoration(
+                                        labelText: l10n.webBarcode,
                                       ),
                                     ),
                                   ),
@@ -121,8 +122,8 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                     child: TextField(
                                       controller: skuCtrl,
                                       enabled: isAdmin,
-                                      decoration: const InputDecoration(
-                                        labelText: 'SKU',
+                                      decoration: InputDecoration(
+                                        labelText: l10n.webSku,
                                       ),
                                     ),
                                   ),
@@ -131,8 +132,8 @@ class _ProductsScreenState extends State<ProductsScreen> {
                               const SizedBox(height: 12),
                               DropdownButtonFormField<int>(
                                 initialValue: categoryId,
-                                decoration: const InputDecoration(
-                                  labelText: 'Category',
+                                decoration: InputDecoration(
+                                  labelText: l10n.webCategory,
                                 ),
                                 items: [
                                   for (final c
@@ -158,8 +159,8 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                       child: TextField(
                                         controller: costCtrl,
                                         keyboardType: TextInputType.number,
-                                        decoration: const InputDecoration(
-                                          labelText: 'Cost price (₹)',
+                                        decoration: InputDecoration(
+                                          labelText: l10n.webCostPriceInr,
                                           prefixText: '₹',
                                         ),
                                       ),
@@ -169,8 +170,8 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                       child: TextField(
                                         controller: sellCtrl,
                                         keyboardType: TextInputType.number,
-                                        decoration: const InputDecoration(
-                                          labelText: 'Sell price (₹)',
+                                        decoration: InputDecoration(
+                                          labelText: l10n.webSellPriceInr,
                                           prefixText: '₹',
                                         ),
                                       ),
@@ -184,8 +185,8 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                       child: TextField(
                                         controller: taxCtrl,
                                         keyboardType: TextInputType.number,
-                                        decoration: const InputDecoration(
-                                          labelText: 'Tax rate (%)',
+                                        decoration: InputDecoration(
+                                          labelText: l10n.webTaxRatePercent,
                                           suffixText: '%',
                                         ),
                                       ),
@@ -196,8 +197,8 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                         controller: stockCtrl,
                                         enabled: existing == null,
                                         keyboardType: TextInputType.number,
-                                        decoration: const InputDecoration(
-                                          labelText: 'Opening stock',
+                                        decoration: InputDecoration(
+                                          labelText: l10n.webOpeningStock,
                                         ),
                                       ),
                                     ),
@@ -208,8 +209,8 @@ class _ProductsScreenState extends State<ProductsScreen> {
                               TextField(
                                 controller: thresholdCtrl,
                                 keyboardType: TextInputType.number,
-                                decoration: const InputDecoration(
-                                  labelText: 'Low-stock threshold',
+                                decoration: InputDecoration(
+                                  labelText: l10n.webLowStockThreshold,
                                 ),
                               ),
                               const SizedBox(height: 12),
@@ -217,8 +218,8 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                 controller: descCtrl,
                                 enabled: isAdmin,
                                 maxLines: 2,
-                                decoration: const InputDecoration(
-                                  labelText: 'Description (optional)',
+                                decoration: InputDecoration(
+                                  labelText: l10n.webDescriptionOptional,
                                 ),
                               ),
                             ],
@@ -229,7 +230,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                           children: [
                             OutlinedButton(
                               onPressed: () => Navigator.of(ctx).pop(),
-                              child: const Text('Cancel'),
+                              child: Text(l10n.commonCancel),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
@@ -292,7 +293,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                   }
                                   if (ctx.mounted) Navigator.of(ctx).pop();
                                 },
-                                child: const Text('Save product'),
+                                child: Text(l10n.webSaveProduct),
                               ),
                             ),
                           ],
@@ -313,6 +314,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final ctrl = widget.controller;
     final isAdmin = ctrl.role == UserRole.admin;
     final isStockKeeper = ctrl.role == UserRole.stockKeeper;
@@ -339,10 +341,10 @@ class _ProductsScreenState extends State<ProductsScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Products', style: theme.textTheme.headlineMedium),
+                  Text(l10n.navProducts, style: theme.textTheme.headlineMedium),
                   const SizedBox(height: 2),
                   Text(
-                    '${ctrl.products.length} active products',
+                    l10n.webActiveProductsCount(ctrl.products.length),
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
@@ -354,7 +356,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                 FilledButton.icon(
                   onPressed: () => _openProductDrawer(),
                   icon: const Icon(Symbols.add, size: 18),
-                  label: const Text('Add product'),
+                  label: Text(l10n.webAddProduct),
                 ),
             ],
           ),
@@ -365,9 +367,9 @@ class _ProductsScreenState extends State<ProductsScreen> {
                 width: 340,
                 child: TextField(
                   controller: _searchController,
-                  decoration: const InputDecoration(
-                    hintText: 'Search by name, SKU or barcode',
-                    prefixIcon: Icon(Symbols.search, size: 20),
+                  decoration: InputDecoration(
+                    hintText: l10n.webSearchProductsHint,
+                    prefixIcon: const Icon(Symbols.search, size: 20),
                   ),
                   onChanged: (_) => setState(() {}),
                 ),
@@ -389,25 +391,25 @@ class _ProductsScreenState extends State<ProductsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('All products', style: theme.textTheme.titleMedium),
+                  Text(l10n.webAllProducts, style: theme.textTheme.titleMedium),
                   const SizedBox(height: 12),
                   if (filtered.isEmpty)
-                    const EmptyState(title: 'No matching products')
+                    EmptyState(title: l10n.webNoMatchingProducts)
                   else
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: DataTable(
                         columns: [
-                          const DataColumn(label: Text('Product')),
-                          const DataColumn(label: Text('SKU')),
-                          const DataColumn(label: Text('Category')),
+                          DataColumn(label: Text(l10n.webColProduct)),
+                          DataColumn(label: Text(l10n.webSku)),
+                          DataColumn(label: Text(l10n.webCategory)),
                           if (!hidePrices) ...[
-                            const DataColumn(label: Text('Cost')),
-                            const DataColumn(label: Text('Price')),
+                            DataColumn(label: Text(l10n.webColCost)),
+                            DataColumn(label: Text(l10n.webColPrice)),
                           ],
-                          const DataColumn(label: Text('Stock')),
-                          const DataColumn(label: Text('Status')),
-                          if (isAdmin) const DataColumn(label: Text('Actions')),
+                          DataColumn(label: Text(l10n.webColStock)),
+                          DataColumn(label: Text(l10n.webColStatus)),
+                          if (isAdmin) DataColumn(label: Text(l10n.webColActions)),
                         ],
                         rows: [
                           for (final p in filtered)
@@ -446,7 +448,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         IconButton(
-                                          tooltip: 'Edit',
+                                          tooltip: l10n.commonEdit,
                                           icon: const Icon(
                                             Symbols.edit,
                                             size: 20,
@@ -455,7 +457,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                               _openProductDrawer(existing: p),
                                         ),
                                         IconButton(
-                                          tooltip: 'Deactivate',
+                                          tooltip: l10n.webDeactivate,
                                           icon: const Icon(
                                             Symbols.delete,
                                             size: 20,
@@ -463,10 +465,13 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                           onPressed: () async {
                                             final ok = await ConfirmDialog.show(
                                               context,
-                                              title: 'Deactivate product?',
-                                              message:
-                                                  'Deactivate ${p.name}?',
-                                              confirmLabel: 'Deactivate',
+                                              title: l10n
+                                                  .webDeactivateProductTitle,
+                                              message: l10n
+                                                  .webDeactivateProductMessage(
+                                                p.name,
+                                              ),
+                                              confirmLabel: l10n.webDeactivate,
                                               isDestructive: true,
                                             );
                                             if (ok) {

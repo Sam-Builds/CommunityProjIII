@@ -101,17 +101,17 @@ public class SalesController(AppDbContext db) : ControllerBase
     {
         if (request.Lines is null || request.Lines.Count == 0)
         {
-            return BadRequest("At least one sale line is required.");
+            return BadRequest(new ApiError("SALE_LINES_REQUIRED", "At least one sale line is required."));
         }
 
         if (request.DiscountPaise < 0 || request.AmountTenderedPaise < 0)
         {
-            return BadRequest("Discount and amount tendered cannot be negative.");
+            return BadRequest(new ApiError("SALE_NEGATIVE_AMOUNTS", "Discount and amount tendered cannot be negative."));
         }
 
         if (request.Lines.Any(l => l.Quantity <= 0))
         {
-            return BadRequest("Line quantity must be greater than zero.");
+            return BadRequest(new ApiError("SALE_INVALID_QUANTITY", "Line quantity must be greater than zero."));
         }
 
         var groupedLines = request.Lines
@@ -128,12 +128,12 @@ public class SalesController(AppDbContext db) : ControllerBase
         {
             if (!products.TryGetValue(line.ProductId, out Product? product))
             {
-                return BadRequest($"Product {line.ProductId} does not exist or is inactive.");
+                return BadRequest(new ApiError("SALE_PRODUCT_INACTIVE", $"Product {line.ProductId} does not exist or is inactive."));
             }
 
             if (product.StockQuantity < line.Quantity)
             {
-                return BadRequest($"Insufficient stock for '{product.Name}'. Available: {product.StockQuantity}, requested: {line.Quantity}.");
+                return BadRequest(new ApiError("SALE_INSUFFICIENT_STOCK", $"Insufficient stock for '{product.Name}'. Available: {product.StockQuantity}, requested: {line.Quantity}."));
             }
         }
 
@@ -171,7 +171,7 @@ public class SalesController(AppDbContext db) : ControllerBase
         long totalPaise = Math.Max(0, subtotalPaise + taxTotalPaise - request.DiscountPaise);
         if (request.AmountTenderedPaise < totalPaise)
         {
-            return BadRequest($"Amount tendered ({request.AmountTenderedPaise} paise) is less than total ({totalPaise} paise).");
+            return BadRequest(new ApiError("SALE_UNDERPAYMENT", $"Amount tendered ({request.AmountTenderedPaise} paise) is less than total ({totalPaise} paise)."));
         }
 
         long changeDuePaise = request.AmountTenderedPaise - totalPaise;
@@ -240,7 +240,7 @@ public class SalesController(AppDbContext db) : ControllerBase
     {
         if (string.IsNullOrWhiteSpace(request.Reason))
         {
-            return BadRequest("Void reason is required.");
+            return BadRequest(new ApiError("SALE_VOID_REASON_REQUIRED", "Void reason is required."));
         }
 
         Sale? sale = await db.Sales
@@ -255,7 +255,7 @@ public class SalesController(AppDbContext db) : ControllerBase
 
         if (sale.Status == SaleStatus.Voided)
         {
-            return Conflict("Sale is already voided.");
+            return Conflict(new ApiError("SALE_ALREADY_VOIDED", "Sale is already voided."));
         }
 
         List<int> productIds = sale.Lines.Select(l => l.ProductId).Distinct().ToList();

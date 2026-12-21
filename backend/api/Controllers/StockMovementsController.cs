@@ -74,18 +74,18 @@ public class StockMovementsController(AppDbContext db) : ControllerBase
     {
         if (request.Quantity < 0)
         {
-            return BadRequest("Quantity cannot be negative.");
+            return BadRequest(new ApiError("STOCK_NEGATIVE_QUANTITY", "Quantity cannot be negative."));
         }
 
         if (request.Type is StockMovementType.In or StockMovementType.Out && request.Quantity == 0)
         {
-            return BadRequest("Quantity must be greater than zero for In/Out movements.");
+            return BadRequest(new ApiError("STOCK_ZERO_QUANTITY", "Quantity must be greater than zero for In/Out movements."));
         }
 
         Product? product = await db.Products.FirstOrDefaultAsync(p => p.Id == request.ProductId, cancellationToken);
         if (product is null)
         {
-            return NotFound($"Product {request.ProductId} not found.");
+            return NotFound(new ApiError("PRODUCT_NOT_FOUND", $"Product {request.ProductId} not found."));
         }
 
         int previousStock = product.StockQuantity;
@@ -99,7 +99,7 @@ public class StockMovementsController(AppDbContext db) : ControllerBase
 
         if (newStock < 0)
         {
-            return BadRequest($"Insufficient stock for '{product.Name}'. Available: {previousStock}.");
+            return BadRequest(new ApiError("STOCK_INSUFFICIENT", $"Insufficient stock for '{product.Name}'. Available: {previousStock}."));
         }
 
         StockMovementReason reason = request.Reason ?? request.Type switch

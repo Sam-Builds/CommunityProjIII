@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared/shared.dart';
@@ -22,6 +23,8 @@ Future<void> main() async {
   );
 
   late final MobileController controller;
+  final localeController = LocaleController();
+  unawaited(localeController.load());
   final apiClient = ApiClient(
     baseUrl: defaultBaseUrl,
     onUnauthorized: () => controller.logout(),
@@ -39,17 +42,24 @@ Future<void> main() async {
     // Keep default version when platform channel is unavailable in tests.
   }
 
-  runApp(ShopPosMobileApp(controller: controller));
+  runApp(
+    ShopPosMobileApp(
+      controller: controller,
+      localeController: localeController,
+    ),
+  );
 }
 
 class ShopPosMobileApp extends StatefulWidget {
   const ShopPosMobileApp({
     super.key,
     required this.controller,
+    this.localeController,
     this.initialRoute,
   });
 
   final MobileController controller;
+  final LocaleController? localeController;
   final String? initialRoute;
 
   @override
@@ -60,16 +70,25 @@ class _ShopPosMobileAppState extends State<ShopPosMobileApp> {
   late String _requestedRoute = widget.initialRoute ?? AppRoutes.home;
   Product? _selectedProduct;
   String _searchQuery = '';
+  late final LocaleController _localeController =
+      widget.localeController ?? LocaleController();
+  late final bool _ownsLocaleController = widget.localeController == null;
 
   @override
   void initState() {
     super.initState();
+    if (_ownsLocaleController) {
+      unawaited(_localeController.load());
+    }
     widget.controller.addListener(_onChanged);
   }
 
   @override
   void dispose() {
     widget.controller.removeListener(_onChanged);
+    if (_ownsLocaleController) {
+      _localeController.dispose();
+    }
     super.dispose();
   }
 
@@ -96,7 +115,10 @@ class _ShopPosMobileAppState extends State<ShopPosMobileApp> {
 
     Widget screen;
     if (resolvedRoute == AppRoutes.login) {
-      screen = MobileLoginScreen(controller: ctrl);
+      screen = MobileLoginScreen(
+        controller: ctrl,
+        localeController: _localeController,
+      );
     } else {
       switch (resolvedRoute) {
         case AppRoutes.scan:
@@ -183,13 +205,17 @@ class _ShopPosMobileAppState extends State<ShopPosMobileApp> {
           );
           break;
         case AppRoutes.settings:
-          screen = MobileSettingsScreen(controller: ctrl);
+          screen = MobileSettingsScreen(
+            controller: ctrl,
+            localeController: _localeController,
+          );
           break;
         case AppRoutes.priceCheck:
         case AppRoutes.home:
         default:
           screen = HomeScreen(
             controller: ctrl,
+            localeController: _localeController,
             onScan: () => _navigate(AppRoutes.scan),
             onSearch: () => _navigate(AppRoutes.search),
             onOpenLowStock: () => _navigate(AppRoutes.lowStock),
@@ -202,21 +228,29 @@ class _ShopPosMobileAppState extends State<ShopPosMobileApp> {
       }
     }
 
-    return MaterialApp(
-      title: 'Shop POS',
-      debugShowCheckedModeBanner: false,
-      theme: ShopPosTheme.light(),
-      darkTheme: ShopPosTheme.dark(),
-      home: showBottomBar
-          ? Scaffold(
-              body: screen,
-              bottomNavigationBar: MobileBottomBar(
-                currentRoute: resolvedRoute,
-                homeRoute: homeRoute,
-                onNavigate: _navigate,
-              ),
-            )
-          : screen,
+    return AnimatedBuilder(
+      animation: _localeController,
+      builder: (context, _) {
+        return MaterialApp(
+          title: 'Shop POS',
+          debugShowCheckedModeBanner: false,
+          locale: _localeController.locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: ShopPosTheme.light(),
+          darkTheme: ShopPosTheme.dark(),
+          home: showBottomBar
+              ? Scaffold(
+                  body: screen,
+                  bottomNavigationBar: MobileBottomBar(
+                    currentRoute: resolvedRoute,
+                    homeRoute: homeRoute,
+                    onNavigate: _navigate,
+                  ),
+                )
+              : screen,
+        );
+      },
     );
   }
 }

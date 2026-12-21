@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared/shared.dart';
 import '../state/kiosk_controller.dart';
 import '../widgets/kiosk_top_bar.dart';
 
@@ -6,22 +7,26 @@ class KioskSettingsScreen extends StatelessWidget {
   const KioskSettingsScreen({
     super.key,
     required this.controller,
+    this.localeController,
     required this.onBack,
   });
 
   final KioskController controller;
+  final LocaleController? localeController;
   final VoidCallback onBack;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
 
     return Scaffold(
       body: Column(
         children: [
           KioskTopBar(
             controller: controller,
-            breadcrumb: 'Settings',
+            localeController: localeController,
+            breadcrumb: l10n.commonSettings,
             onBack: onBack,
           ),
           Expanded(
@@ -35,10 +40,10 @@ class KioskSettingsScreen extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Kiosk settings', style: theme.textTheme.titleLarge),
+                        Text(l10n.kioskSettingsTitle, style: theme.textTheme.titleLarge),
                         const SizedBox(height: 16),
                         Text(
-                          'Idle PIN lock timeout',
+                          l10n.kioskIdleTimeoutTitle,
                           style: theme.textTheme.titleMedium,
                         ),
                         const SizedBox(height: 8),
@@ -47,7 +52,7 @@ class KioskSettingsScreen extends StatelessWidget {
                           children: [
                             for (final mins in [1, 5, 10, 15])
                               ChoiceChip(
-                                label: Text('$mins min'),
+                                label: Text(l10n.kioskMinutes(mins)),
                                 selected: controller.idleTimeoutMinutes == mins,
                                 onSelected: (_) =>
                                     controller.setIdleTimeoutMinutes(mins),
@@ -57,9 +62,11 @@ class KioskSettingsScreen extends StatelessWidget {
                         const SizedBox(height: 20),
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,
-                          title: const Text('Server connection'),
+                          title: Text(l10n.kioskServerConnection),
                           subtitle: Text(
-                            controller.isConnected ? 'Connected' : 'Offline',
+                            controller.isConnected
+                                ? l10n.commonConnected
+                                : l10n.commonOffline,
                           ),
                           value: controller.isConnected,
                           onChanged: controller.setConnected,

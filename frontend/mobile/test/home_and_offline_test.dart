@@ -116,6 +116,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ShopPosTheme.light(),
         home: ListenableBuilder(
           listenable: ctrl,
@@ -176,6 +178,8 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           theme: ShopPosTheme.light(),
           home: HomeScreen(
             controller: ctrl,

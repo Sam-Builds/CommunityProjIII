@@ -1,0 +1,718 @@
+{
+  "@@locale": "kn",
+  "appTitle": "ಶಾಪ್ ಪಿಒಎಸ್",
+  "languageSwitchLabel": "English / ಕನ್ನಡ",
+  "languageEnglish": "English",
+  "languageKannada": "ಕನ್ನಡ",
+
+  "commonSave": "ಉಳಿಸಿ",
+  "commonCancel": "ರದ್ದುಮಾಡಿ",
+  "commonConfirm": "ಖಚಿತಪಡಿಸಿ",
+  "commonRetry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+  "commonRetrying": "ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತಿದೆ...",
+  "commonBack": "ಹಿಂದೆ",
+  "commonClose": "ಮುಚ್ಚಿ",
+  "commonEdit": "ತಿದ್ದಿ",
+  "commonDelete": "ಅಳಿಸಿ",
+  "commonClear": "ತೆರವುಗೊಳಿಸಿ",
+  "commonSignIn": "ಲಾಗಿನ್ ಆಗಿ",
+  "commonSigningIn": "ಲಾಗಿನ್ ಆಗುತ್ತಿದೆ...",
+  "commonSignOut": "ಲಾಗ್ ಔಟ್",
+  "commonSaving": "ಉಳಿಸಲಾಗುತ್ತಿದೆ...",
+  "commonExportCsv": "CSV ರಫ್ತು",
+  "commonAll": "ಎಲ್ಲಾ",
+  "commonSearch": "ಹುಡುಕಿ",
+  "commonHome": "ಮುಖಪುಟ",
+  "commonScan": "ಸ್ಕ್ಯಾನ್",
+  "commonSettings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+  "commonActive": "ಸಕ್ರಿಯ",
+  "commonInactive": "ನಿಷ್ಕ್ರಿಯ",
+  "commonConnected": "ಸಂಪರ್ಕಗೊಂಡಿದೆ",
+  "commonOffline": "ಆಫ್‌ಲೈನ್",
+  "commonToday": "ಇಂದು",
+  "commonYesterday": "ನಿನ್ನೆ",
+  "commonDaysCount": "{days} ದಿನಗಳು",
+  "@commonDaysCount": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "commonItemCount": "{count, plural, =0{0 ವಸ್ತುಗಳು} =1{1 ವಸ್ತು} other{{count} ವಸ್ತುಗಳು}}",
+  "@commonItemCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "commonBillCount": "{count, plural, =0{0 ಬಿಲ್‌ಗಳು} =1{1 ಬಿಲ್} other{{count} ಬಿಲ್‌ಗಳು}}",
+  "@commonBillCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "commonInStockCount": "{count} ಸ್ಟಾಕ್‌ನಲ್ಲಿದೆ",
+  "@commonInStockCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "commonLeftCount": "{count} ಬಾಕಿ ಇದೆ",
+  "@commonLeftCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "commonMinThreshold": "ಕನಿಷ್ಠ {count}",
+  "@commonMinThreshold": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "statusInStock": "ಸ್ಟಾಕ್ ಇದೆ",
+  "statusLowStock": "ಕಡಿಮೆ ಸ್ಟಾಕ್",
+  "statusOutOfStock": "ಸ್ಟಾಕ್ ಇಲ್ಲ",
+
+  "paymentCash": "ನಗದು",
+  "paymentCard": "ಕಾರ್ಡ್",
+  "paymentUpi": "ಯುಪಿಐ",
+  "paymentOther": "ಇತರೆ",
+
+  "saleStatusCompleted": "ಪೂರ್ಣಗೊಂಡಿದೆ",
+  "saleStatusRefunded": "ಮರುಪಾವತಿ",
+  "saleStatusVoided": "ರದ್ದುಗೊಂಡಿದೆ",
+
+  "roleAdmin": "ನಿರ್ವಾಹಕ",
+  "roleCashier": "ಕ್ಯಾಷಿಯರ್",
+  "roleStockKeeper": "ಸ್ಟಾಕ್ ಕೀಪರ್",
+
+  "movementIn": "ಸ್ಟಾಕ್ ಒಳಬಂದಿದೆ",
+  "movementOut": "ಸ್ಟಾಕ್ ಹೊರಹೋಗಿದೆ",
+  "movementAdjust": "ಹೊಂದಾಣಿಕೆ",
+
+  "reasonOpeningStock": "ಆರಂಭಿಕ ಸ್ಟಾಕ್",
+  "reasonStockIn": "ಪೂರೈಕೆದಾರರಿಂದ ಸ್ವೀಕರಿಸಲಾಗಿದೆ",
+  "reasonSale": "ಮಾರಾಟ",
+  "reasonAdjustment": "ಸ್ಟಾಕ್ ಎಣಿಕೆ ಹೊಂದಾಣಿಕೆ",
+  "reasonVoidReturn": "ರದ್ದು ಮರಳಿಕೆ",
+  "reasonRefundReturn": "ಗ್ರಾಹಕ ಮರಳಿಕೆ",
+
+  "scanFieldHint": "ಬಾರ್‌ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ SKU / ಹೆಸರು ಟೈಪ್ ಮಾಡಿ",
+  "kioskScanFieldHint": "ಬಾರ್‌ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ SKU ಟೈಪ್ ಮಾಡಿ",
+  "tooltipDecreaseQty": "ಪ್ರಮಾಣ ಕಡಿಮೆ ಮಾಡಿ",
+  "tooltipIncreaseQty": "ಪ್ರಮಾಣ ಹೆಚ್ಚಿಸಿ",
+  "tooltipRemoveItem": "ವಸ್ತುವನ್ನು ತೆಗೆಯಿರಿ",
+  "tooltipEditProduct": "ವಸ್ತು ತಿದ್ದಿ",
+  "tooltipDeactivateProduct": "ವಸ್ತು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ",
+  "tooltipLockScreen": "ಪರದೆ ಲಾಕ್ ಮಾಡಿ",
+  "tooltipLightMode": "ಲೈಟ್ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ",
+  "tooltipDarkMode": "ಡಾರ್ಕ್ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ",
+  "tooltipLowStockAlerts": "ಕಡಿಮೆ ಸ್ಟಾಕ್ ಎಚ್ಚರಿಕೆಗಳು",
+
+  "authUsername": "ಬಳಕೆದಾರ ಹೆಸರು",
+  "authEnterUsername": "ಬಳಕೆದಾರ ಹೆಸರು ನಮೂದಿಸಿ",
+  "authPassword": "ಪಾಸ್‌ವರ್ಡ್",
+  "authEnterPassword": "ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ",
+  "authPin": "ಪಿನ್",
+  "authEnterPin": "••••",
+  "authKeepSignedIn": "ಈ ಸಾಧನದಲ್ಲಿ ಲಾಗಿನ್ ಆಗಿ ಇರಿ",
+  "authForgotPassword": "ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿದ್ದೀರಾ?",
+  "authForgotPasswordHint": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಲು ಅಂಗಡಿ ನಿರ್ವಾಹಕರನ್ನು ಕೇಳಿ.",
+  "authEnterCredentialsError": "ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.",
+  "authEnterPinCredentialsError": "ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಿನ್ ನಮೂದಿಸಿ.",
+  "authCounterSignIn": "ಕೌಂಟರ್ ಲಾಗಿನ್",
+  "authConnectedToServer": "ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕಗೊಂಡಿದೆ",
+  "authUseDifferentAccount": "ಬೇರೆ ಖಾತೆ ಬಳಸಿ",
+  "authSignInWithPin": "4-ಅಂಕಿಯ ಪಿನ್ ಮೂಲಕ ಲಾಗಿನ್ ಆಗಿ",
+  "authWelcomeBack": "ಮತ್ತೆ ಸ್ವಾಗತ",
+  "authMobileSubtitle": "ಸ್ಟಾಕ್ ಮತ್ತು ಬೆಲೆ ಪರಿಶೀಲಿಸಲು ಲಾಗಿನ್ ಆಗಿ",
+  "authPortalSubtitle": "ಸಣ್ಣ ಅಂಗಡಿಗಳಿಗಾಗಿ ಸ್ಟಾಕ್, ಬಿಲ್ಲಿಂಗ್ ಮತ್ತು ಮಾರಾಟ",
+  "authPortalFooter": "ಸ್ಟಾಕ್, ಬೆಲೆಗಳು ಮತ್ತು ಮಾರಾಟ ನಿರ್ವಹಿಸಲು ಲಾಗಿನ್ ಆಗಿ.",
+
+  "kioskEnterYourPin": "ನಿಮ್ಮ ಪಿನ್ ನಮೂದಿಸಿ",
+  "kioskIncorrectPin": "ತಪ್ಪು ಪಿನ್. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "kioskCounterPlatform": "{counter} · {platform} ಕಿಯೋಸ್ಕ್",
+  "@kioskCounterPlatform": {
+    "placeholders": {
+      "counter": { "type": "String" },
+      "platform": { "type": "String" }
+    }
+  },
+  "kioskHeldButton": "ತಡೆಹಿಡಿದವು",
+  "kioskHeldButtonCount": "ತಡೆಹಿಡಿದವು ({count})",
+  "@kioskHeldButtonCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "kioskShiftOpenBadge": "ಶಿಫ್ಟ್ ತೆರೆದಿದೆ",
+  "kioskOpenShift": "ಶಿಫ್ಟ್ ತೆರೆಯಿರಿ",
+  "kioskCloseShift": "ಶಿಫ್ಟ್ ಮುಚ್ಚಿ",
+  "kioskShiftAlreadyOpen": "ಶಿಫ್ಟ್ ಈಗಾಗಲೇ ತೆರೆದಿದೆ",
+  "kioskOpenShiftSubtitle": "ಮೊದಲ ಮಾರಾಟಕ್ಕೂ ಮುನ್ನ ಕ್ಯಾಶ್ ಡ್ರಾಯರ್ ಹಣವನ್ನು ಎಣಿಸಿ.",
+  "kioskStartingCash": "ಆರಂಭಿಕ ನಗದು",
+  "kioskOpenedBy": "{name} ಅವರಿಂದ ತೆರೆಯಲಾಗಿದೆ",
+  "@kioskOpenedBy": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "kioskNoShiftOpen": "ಪ್ರಸ್ತುತ ಯಾವುದೇ ಶಿಫ್ಟ್ ತೆರೆದಿಲ್ಲ",
+  "kioskExpectedCash": "ನಿರೀಕ್ಷಿತ ನಗದು",
+  "kioskCountedCash": "ಎಣಿಸಿದ ನಗದು",
+  "kioskDifference": "ವ್ಯತ್ಯಾಸ",
+  "kioskOfflineBanner": "ಆಫ್‌ಲೈನ್: ಸರ್ವರ್ ಸಂಪರ್ಕವಿಲ್ಲ. ಸಂಪರ್ಕ ಮರುಸ್ಥಾಪನೆಯಾಗುವವರೆಗೆ ಹೊಸ ಮಾರಾಟ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ.",
+  "kioskNoShiftBanner": "ಯಾವುದೇ ಶಿಫ್ಟ್ ತೆರೆದಿಲ್ಲ. ಮಾರಾಟ ಪೂರ್ಣಗೊಳಿಸುವ ಮೊದಲು ಶಿಫ್ಟ್ ತೆರೆಯಿರಿ.",
+  "kioskNoProductFound": "\"{code}\" ಗೆ ಯಾವುದೇ ವಸ್ತು ಕಂಡುಬಂದಿಲ್ಲ.",
+  "@kioskNoProductFound": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "kioskInsufficientStockTitle": "ಸಾಕಷ್ಟು ಸ್ಟಾಕ್ ಇಲ್ಲ",
+  "kioskInsufficientStockMessage": "{name} ಸ್ಟಾಕ್‌ನಲ್ಲಿ ಕೇವಲ {count} ಮಾತ್ರ ಇದೆ. ಆದರೂ ಸೇರಿಸಬೇಕೆ?",
+  "@kioskInsufficientStockMessage": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "kioskOverride": "ಆದರೂ ಸೇರಿಸಿ",
+  "kioskClearSaleTitle": "ಮಾರಾಟ ತೆರವುಗೊಳಿಸಬೇಕೆ?",
+  "kioskClearSaleMessage": "ಪ್ರಸ್ತುತ ಕಾರ್ಟ್‌ನಿಂದ ಎಲ್ಲಾ ವಸ್ತುಗಳನ್ನು ತೆಗೆದುಹಾಕಬೇಕೆ?",
+  "kioskClearSale": "ತೆರವುಗೊಳಿಸಿ",
+  "kioskHoldSale": "ತಡೆಹಿಡಿಯಿರಿ",
+  "kioskDiscount": "ರಿಯಾಯಿತಿ",
+  "kioskCartTitle": "ಕಾರ್ಟ್ · {items}",
+  "@kioskCartTitle": {
+    "placeholders": {
+      "items": { "type": "String" }
+    }
+  },
+  "kioskCartEmptyTitle": "ಕಾರ್ಟ್ ಖಾಲಿಯಾಗಿದೆ",
+  "kioskCartEmptySubtitle": "ಮೇಲೆ ಬಾರ್‌ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ ಹೆಸರು/SKU ಹುಡುಕಿ.",
+  "kioskSummary": "ಸಾರಾಂಶ",
+  "kioskItemsLabel": "ವಸ್ತುಗಳು",
+  "kioskSubtotal": "ಉಪ-ಮೊತ್ತ",
+  "kioskTax": "ತೆರಿಗೆ",
+  "kioskTotalDue": "ಪಾವತಿಸಬೇಕಾದ ಮೊತ್ತ",
+  "kioskCheckout": "ಪಾವತಿಗೆ ಮುಂದುವರಿಯಿರಿ",
+  "kioskApplyDiscount": "ರಿಯಾಯಿತಿ ಅನ್ವಯಿಸಿ",
+  "kioskDiscountPercent": "ಶೇಕಡಾ",
+  "kioskDiscountAmount": "ಮೊತ್ತ",
+  "kioskDiscountValue": "ರಿಯಾಯಿತಿ ಮೌಲ್ಯ",
+  "kioskDiscountReason": "ಕಾರಣ",
+  "kioskDiscountReasonHint": "ನಿಯಮಿತ ಗ್ರಾಹಕ",
+  "kioskDiscountReasonRequired": "ದಯವಿಟ್ಟು ರಿಯಾಯಿತಿ ಕಾರಣ ನಮೂದಿಸಿ.",
+  "kioskManagerPinNeededTitle": "10% ಕ್ಕಿಂತ ಹೆಚ್ಚು ರಿಯಾಯಿತಿಗೆ ಮ್ಯಾನೇಜರ್ ಪಿನ್ ಅಗತ್ಯ",
+  "kioskManagerPinNeededSubtitle": "ಮ್ಯಾನೇಜರ್ ಪಿನ್ ನಮೂದಿಸಲು ಕೇಳಿ",
+  "kioskManagerPinHint": "ಮ್ಯಾನೇಜರ್ 4-ಅಂಕಿಯ ಪಿನ್",
+  "kioskManagerPinRequired": "10% ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ರಿಯಾಯಿತಿಗೆ 4-ಅಂಕಿಯ ಮ್ಯಾನೇಜರ್ ಪಿನ್ ಅಗತ್ಯವಿದೆ.",
+  "kioskIncorrectManagerPin": "ತಪ್ಪು ಮ್ಯಾನೇಜರ್ ಪಿನ್.",
+  "kioskVerifying": "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
+
+  "kioskHeldSalesTitle": "ತಡೆಹಿಡಿದ ಮಾರಾಟಗಳು",
+  "kioskHeldSalesSubtitle": "ಈ ಕೌಂಟರ್‌ನಲ್ಲಿ ತಡೆಹಿಡಿದ ಬಿಲ್ ಮುಂದುವರಿಸಿ ಅಥವಾ ತೆಗೆದುಹಾಕಿ",
+  "kioskNoHeldSales": "ಯಾವುದೇ ತಡೆಹಿಡಿದ ಮಾರಾಟಗಳಿಲ್ಲ",
+  "kioskNoHeldSalesSubtitle": "ಬಿಲ್ ತಡೆಹಿಡಿಯಲು ಮುಖ್ಯ ಪರದೆಯಲ್ಲಿ \"ತಡೆಹಿಡಿಯಿರಿ\" ಬಳಸಿ.",
+  "kioskHeldAt": "ತಡೆಹಿಡಿದ ಸಮಯ {time} · {items}",
+  "@kioskHeldAt": {
+    "placeholders": {
+      "time": { "type": "String" },
+      "items": { "type": "String" }
+    }
+  },
+  "kioskResume": "ಮುಂದುವರಿಸಿ",
+  "kioskDiscard": "ತ್ಯಜಿಸಿ",
+  "kioskSelectHeldBill": "ತಡೆಹಿಡಿದ ಬಿಲ್ ಆಯ್ಕೆಮಾಡಿ",
+  "kioskPreview": "ಮುನ್ನೋಟ · {items}",
+  "@kioskPreview": {
+    "placeholders": {
+      "items": { "type": "String" }
+    }
+  },
+  "kioskResumeThisBill": "ಈ ಬಿಲ್ ಮುಂದುವರಿಸಿ",
+
+  "kioskPaymentTitle": "ಪಾವತಿ",
+  "kioskHowPaying": "ಗ್ರಾಹಕರು ಹೇಗೆ ಪಾವತಿಸುತ್ತಿದ್ದಾರೆ?",
+  "kioskAmountTendered": "ನೀಡಿದ ಮೊತ್ತ",
+  "kioskExact": "ಸರಿಯಾದ ಮೊತ್ತ",
+  "kioskAmountDue": "ಪಾವತಿಸಬೇಕಾದ ಮೊತ್ತ",
+  "kioskTendered": "ನೀಡಿದ ಹಣ",
+  "kioskChangeDue": "ಬಾಕಿ ಚಿಲ್ಲರೆ",
+  "kioskCompleteSale": "ಮಾರಾಟ ಪೂರ್ಣಗೊಳಿಸಿ",
+  "kioskCompleting": "ಪೂರ್ಣಗೊಳಿಸಲಾಗುತ್ತಿದೆ...",
+
+  "kioskSaleComplete": "ಮಾರಾಟ ಪೂರ್ಣಗೊಂಡಿದೆ",
+  "kioskBillSummaryLine": "ಬಿಲ್ {bill} · {time} · {method}",
+  "@kioskBillSummaryLine": {
+    "placeholders": {
+      "bill": { "type": "String" },
+      "time": { "type": "String" },
+      "method": { "type": "String" }
+    }
+  },
+  "kioskTotal": "ಒಟ್ಟು",
+  "kioskPaidMethod": "ಪಾವತಿ ({method})",
+  "@kioskPaidMethod": {
+    "placeholders": {
+      "method": { "type": "String" }
+    }
+  },
+  "kioskChange": "ಚಿಲ್ಲರೆ",
+  "kioskPrintReceipt": "ರಶೀದಿ ಮುದ್ರಿಸಿ",
+  "kioskPrintedMessage": "ಸಿಸ್ಟಮ್ ಮುದ್ರಣ ಸಂವಾದಕ್ಕೆ ರಶೀದಿ ಕಳುಹಿಸಲಾಗಿದೆ.",
+  "kioskNewSale": "ಹೊಸ ಮಾರಾಟ",
+  "kioskSettingsTitle": "ಕಿಯೋಸ್ಕ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+  "kioskIdleTimeoutTitle": "ನಿಷ್ಕ್ರಿಯ ಪಿನ್ ಲಾಕ್ ಸಮಯ",
+  "kioskMinutes": "{minutes} ನಿಮಿಷ",
+  "@kioskMinutes": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "kioskServerConnection": "ಸರ್ವರ್ ಸಂಪರ್ಕ",
+
+  "navDashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+  "navProducts": "ಉತ್ಪನ್ನಗಳು",
+  "navCategories": "ವರ್ಗಗಳು",
+  "navInventory": "ಸ್ಟಾಕ್",
+  "navSales": "ಮಾರಾಟಗಳು",
+  "navReports": "ವರದಿಗಳು",
+  "navUsers": "ಬಳಕೆದಾರರು",
+  "navAuditLog": "ಆಡಿಟ್ ಲಾಗ್",
+  "navSettings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+
+  "webGlobalSearchHint": "ಉತ್ಪನ್ನಗಳು, SKU, ಬಾರ್‌ಕೋಡ್ ಹುಡುಕಿ",
+  "webDashboardSubtitle": "ಮಾರಾಟ ಮತ್ತು ಸ್ಟಾಕ್ ಸಾರಾಂಶ",
+  "webTodaysSales": "ಇಂದಿನ ಮಾರಾಟ",
+  "webSalesRangeDays": "ಮಾರಾಟ ({days} ದಿನಗಳು)",
+  "@webSalesRangeDays": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "webItemsSold": "ಮಾರಾಟವಾದ ವಸ್ತುಗಳು",
+  "webAcrossBills": "{bills} ರಲ್ಲಿ",
+  "@webAcrossBills": {
+    "placeholders": {
+      "bills": { "type": "String" }
+    }
+  },
+  "webSalesTotal": "ಒಟ್ಟು ಮಾರಾಟ",
+  "webCompletedBills": "ಪೂರ್ಣಗೊಂಡ ಬಿಲ್‌ಗಳು",
+  "webLowStockItems": "ಕಡಿಮೆ ಸ್ಟಾಕ್ ವಸ್ತುಗಳು",
+  "webReorderSoon": "ಶೀಘ್ರದಲ್ಲೇ ಮರುಆರ್ಡರ್ ಮಾಡಿ",
+  "webSalesThisWeek": "ಈ ವಾರದ ಮಾರಾಟ",
+  "webDailyRevenue7Days": "ದೈನಂದಿನ ಆದಾಯ, ಕಳೆದ 7 ದಿನಗಳು",
+  "webTopProducts": "ಪ್ರಮುಖ ಉತ್ಪನ್ನಗಳು",
+  "webRevenueThisWeek": "ಈ ವಾರದ ಆದಾಯ",
+  "webLowStockTitle": "ಕಡಿಮೆ ಸ್ಟಾಕ್",
+  "webLowStockSubtitle": "ಕನಿಷ್ಠ ಮಟ್ಟದಲ್ಲಿದ್ದ ಅಥವಾ ಅದಕ್ಕಿಂತ ಕಡಿಮೆ ವಸ್ತುಗಳು",
+  "webAllStocked": "ಎಲ್ಲಾ ವಸ್ತುಗಳ ಸ್ಟಾಕ್ ಸಾಕಷ್ಟಿದೆ",
+  "webRecentSales": "ಇತ್ತೀಚಿನ ಮಾರಾಟಗಳು",
+  "webLatestBills": "ಹೊಸ ಬಿಲ್‌ಗಳು",
+  "webNoSalesYet": "ಇನ್ನೂ ಯಾವುದೇ ಮಾರಾಟ ದಾಖಲಾಗಿಲ್ಲ",
+  "webCsvPrepared": "CSV ಸಿದ್ಧವಾಗಿದೆ ({rows} ಸಾಲುಗಳು).",
+  "@webCsvPrepared": {
+    "placeholders": {
+      "rows": { "type": "int" }
+    }
+  },
+  "webCsvExported": "CSV ರಫ್ತು ಮಾಡಲಾಗಿದೆ ({rows} ಬಿಲ್‌ಗಳು).",
+  "@webCsvExported": {
+    "placeholders": {
+      "rows": { "type": "int" }
+    }
+  },
+  "webMyShift": "ನನ್ನ ಶಿಫ್ಟ್",
+  "webMySalesToday": "ಇಂದಿನ ನನ್ನ ಮಾರಾಟ",
+  "webAverageBill": "ಸರಾಸರಿ ಬಿಲ್",
+  "webYourAverage": "ನಿಮ್ಮ ಸರಾಸರಿ",
+  "webCashSales": "ನಗದು ಮಾರಾಟ",
+  "webCashPaymentsOnly": "ನಗದು ಪಾವತಿಗಳು ಮಾತ್ರ",
+  "webMyBills": "ನನ್ನ ಬಿಲ್‌ಗಳು",
+  "webNoBillsYet": "ಇನ್ನೂ ಯಾವುದೇ ಬಿಲ್‌ಗಳು ಪೂರ್ಣಗೊಂಡಿಲ್ಲ",
+  "webCashierReadOnlyNote": "ಕ್ಯಾಷಿಯರ್‌ಗಳಿಗೆ ಉತ್ಪನ್ನಗಳು ಓದಲು ಮಾತ್ರ. ಬೆಲೆ ಅಥವಾ ಸ್ಟಾಕ್ ಬದಲಾಯಿಸಲು ಸ್ಟಾಕ್ ಕೀಪರ್ ಅಥವಾ ಮಾಲೀಕರನ್ನು ಕೇಳಿ.",
+
+  "webActiveProductsCount": "{count} ಸಕ್ರಿಯ ಉತ್ಪನ್ನಗಳು",
+  "@webActiveProductsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "webAddProduct": "ಉತ್ಪನ್ನ ಸೇರಿಸಿ",
+  "webEditProduct": "ಉತ್ಪನ್ನ ತಿದ್ದಿ",
+  "webEditThreshold": "ಕನಿಷ್ಠ ಮಟ್ಟ ತಿದ್ದಿ",
+  "webSaveProduct": "ಉತ್ಪನ್ನ ಉಳಿಸಿ",
+  "webProductName": "ಉತ್ಪನ್ನದ ಹೆಸರು",
+  "webBarcode": "ಬಾರ್‌ಕೋಡ್",
+  "webSku": "SKU",
+  "webCategory": "ವರ್ಗ",
+  "webCostPriceInr": "ಖರೀದಿ ಬೆಲೆ (₹)",
+  "webSellPriceInr": "ಮಾರಾಟ ಬೆಲೆ (₹)",
+  "webTaxRatePercent": "ತೆರಿಗೆ ದರ (%)",
+  "webOpeningStock": "ಆರಂಭಿಕ ಸ್ಟಾಕ್",
+  "webLowStockThreshold": "ಕಡಿಮೆ ಸ್ಟಾಕ್ ಮಿತಿ",
+  "webDescriptionOptional": "ವಿವರಣೆ (ಐಚ್ಛಿಕ)",
+  "webSearchProductsHint": "ಹೆಸರು, SKU ಅಥವಾ ಬಾರ್‌ಕೋಡ್ ಮೂಲಕ ಹುಡುಕಿ",
+  "webAllProducts": "ಎಲ್ಲಾ ಉತ್ಪನ್ನಗಳು",
+  "webNoMatchingProducts": "ಹೊಂದಾಣಿಕೆಯ ಉತ್ಪನ್ನಗಳಿಲ್ಲ",
+  "webColProduct": "ಉತ್ಪನ್ನ",
+  "webColCost": "ಖರೀದಿ",
+  "webColPrice": "ಬೆಲೆ",
+  "webColStock": "ಸ್ಟಾಕ್",
+  "webColStatus": "ಸ್ಥಿತಿ",
+  "webColActions": "ಕ್ರಿಯೆಗಳು",
+  "webDeactivateProductTitle": "ಉತ್ಪನ್ನ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಬೇಕೆ?",
+  "webDeactivateProductMessage": "{name} ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಬೇಕೆ?",
+  "@webDeactivateProductMessage": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "webDeactivate": "ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ",
+
+  "webStock": "ಸ್ಟಾಕ್",
+  "webInventorySubtitle": "ಕೈಯಲ್ಲಿರುವ ಸ್ಟಾಕ್, ಮಿತಿಗಳು ಮತ್ತು ಚಲನೆಗಳು",
+  "webStockValue": "ಸ್ಟಾಕ್ ಮೌಲ್ಯ",
+  "webAcrossProductsCount": "{count} ಉತ್ಪನ್ನಗಳಲ್ಲಿ",
+  "@webAcrossProductsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "webNeedsReorder": "ಮರುಆರ್ಡರ್ ಅಗತ್ಯವಿದೆ",
+  "webAtOrBelowThreshold": "ಮಿತಿಯಲ್ಲಿ ಅಥವಾ ಕಡಿಮೆ",
+  "webTotalUnits": "ಒಟ್ಟು ಘಟಕಗಳು",
+  "webAcrossAllItems": "ಎಲ್ಲಾ ವಸ್ತುಗಳಲ್ಲಿ",
+  "webStockLevels": "ಸ್ಟಾಕ್ ಮಟ್ಟಗಳು",
+  "webAdjustStockTitle": "ಸ್ಟಾಕ್ ಹೊಂದಿಸಿ · {name}",
+  "@webAdjustStockTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "webMovementType": "ಚಲನೆ ಪ್ರಕಾರ",
+  "webNewStockCount": "ಹೊಸ ಸ್ಟಾಕ್ ಎಣಿಕೆ",
+  "webQuantity": "ಪ್ರಮಾಣ",
+  "webReasonOrNote": "ಕಾರಣ / ಟಿಪ್ಪಣಿ",
+  "webReasonOrNoteHint": "ಪೂರೈಕೆದಾರರ ವಿತರಣೆ ಅಥವಾ ಸ್ಟಾಕ್ ಎಣಿಕೆ",
+
+  "webSalesSubtitle": "ಕಿಯೋಸ್ಕ್ ಮತ್ತು ಪೋರ್ಟಲ್‌ನ ಪ್ರತಿಯೊಂದು ಬಿಲ್",
+  "webAllDates": "ಎಲ್ಲಾ ದಿನಾಂಕಗಳು",
+  "webAllPayments": "ಎಲ್ಲಾ ಪಾವತಿಗಳು",
+  "webAllCashiers": "ಎಲ್ಲಾ ಕ್ಯಾಷಿಯರ್‌ಗಳು",
+  "webTotalSales": "ಒಟ್ಟು ಮಾರಾಟ",
+  "webFromBills": "{bills} ನಿಂದ",
+  "@webFromBills": {
+    "placeholders": {
+      "bills": { "type": "String" }
+    }
+  },
+  "webCashShare": "ನಗದು ಪಾಲು",
+  "webCashShareDetail": "ನಗದು: {amount}",
+  "@webCashShareDetail": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "webVoidedRefunds": "ರದ್ದು / ಮರುಪಾವತಿ",
+  "webExcludedFromTotals": "ಒಟ್ಟು ಮೊತ್ತದಿಂದ ಹೊರತುಪಡಿಸಲಾಗಿದೆ",
+  "webBills": "ಬಿಲ್‌ಗಳು",
+  "webBillsHint": "ವಸ್ತುಗಳು ಮತ್ತು ಪಾವತಿ ನೋಡಲು ಬಿಲ್ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ",
+  "webNoBillsMatch": "ನಿಮ್ಮ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಯಾವುದೇ ಬಿಲ್‌ಗಳಿಲ್ಲ",
+  "webColBill": "ಬಿಲ್",
+  "webColCashier": "ಕ್ಯಾಷಿಯರ್",
+  "webColItems": "ವಸ್ತುಗಳು",
+  "webColPayment": "ಪಾವತಿ",
+  "webColTotal": "ಒಟ್ಟು",
+  "webBillDialogTitle": "ಬಿಲ್ {bill} · {method}",
+  "@webBillDialogTitle": {
+    "placeholders": {
+      "bill": { "type": "String" },
+      "method": { "type": "String" }
+    }
+  },
+  "webBillDialogSubtitle": "ಕ್ಯಾಷಿಯರ್: {cashier} · ಸ್ಥಿತಿ: {status}",
+  "@webBillDialogSubtitle": {
+    "placeholders": {
+      "cashier": { "type": "String" },
+      "status": { "type": "String" }
+    }
+  },
+
+  "webReportsSubtitleStock": "ಸ್ಟಾಕ್ ಮೌಲ್ಯಮಾಪನ ಮತ್ತು ಎಣಿಕೆಗಳು",
+  "webReportsSubtitleAdmin": "ಮಾರಾಟ, ಲಾಭ ಮತ್ತು ಸ್ಟಾಕ್ ವರದಿಗಳು",
+  "webTabSales": "ಮಾರಾಟ",
+  "webTabProfit": "ಲಾಭ",
+  "webTabProductPerformance": "ಉತ್ಪನ್ನ ಕಾರ್ಯಕ್ಷಮತೆ",
+  "webTabStockValuation": "ಸ್ಟಾಕ್ ಮೌಲ್ಯಮಾಪನ",
+  "webRevenue30Days": "ಆದಾಯ, 30 ದಿನಗಳು",
+  "webActiveDaysCount": "{count} ಸಕ್ರಿಯ ದಿನಗಳು",
+  "@webActiveDaysCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "webCashSalesOnly": "ನಗದು ಮಾರಾಟ ಮಾತ್ರ",
+  "webExcludesOtherMethods": "ಕಾರ್ಡ್, ಯುಪಿಐ ಮತ್ತು ಇತರೆ ಹೊರತುಪಡಿಸಿ",
+  "webUnitsSold": "ಮಾರಾಟವಾದ ಘಟಕಗಳು",
+  "webDailySales": "ದೈನಂದಿನ ಮಾರಾಟ",
+  "webLast14Days": "ಕಳೆದ 14 ದಿನಗಳು",
+  "webSalesByPaymentMethod": "ಪಾವತಿ ವಿಧಾನದ ಪ್ರಕಾರ ಮಾರಾಟ",
+  "webColPaymentMethod": "ಪಾವತಿ ವಿಧಾನ",
+  "webColBills": "ಬಿಲ್‌ಗಳು",
+  "webNoProductSalesYet": "ಇನ್ನೂ ಯಾವುದೇ ಉತ್ಪನ್ನ ಮಾರಾಟವಾಗಿಲ್ಲ",
+  "webColUnitsSold": "ಮಾರಾಟವಾದ ಘಟಕಗಳು",
+  "webColRevenue": "ಆದಾಯ",
+  "webNoStockValuation": "ಸ್ಟಾಕ್ ಮೌಲ್ಯಮಾಪನ ಲಭ್ಯವಿಲ್ಲ",
+  "webColCostValue": "ಖರೀದಿ ಮೌಲ್ಯ",
+  "webColRetailValue": "ಚಿಲ್ಲರೆ ಮೌಲ್ಯ",
+
+  "webUsersSubtitle": "ಯಾರು ಲಾಗಿನ್ ಆಗಬಹುದು ಮತ್ತು ಏನು ಮಾಡಬಹುದು",
+  "webAddUser": "ಬಳಕೆದಾರರನ್ನು ಸೇರಿಸಿ",
+  "webAllUsers": "ಎಲ್ಲಾ ಬಳಕೆದಾರರು",
+  "webColUser": "ಬಳಕೆದಾರ",
+  "webColRole": "ಪಾತ್ರ",
+  "webDisplayName": "ಪ್ರದರ್ಶನ ಹೆಸರು",
+  "webKioskPinOptional": "ಕಿಯೋಸ್ಕ್ ಪಿನ್ (ಐಚ್ಛಿಕ)",
+  "webCreateUser": "ಬಳಕೆದಾರರನ್ನು ರಚಿಸಿ",
+  "webChangeRoleTitle": "ಪಾತ್ರ ಬದಲಿಸಿ · {name}",
+  "@webChangeRoleTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "webDeactivateUserTitle": "ಬಳಕೆದಾರರನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಬೇಕೆ?",
+  "webRoles": "ಪಾತ್ರಗಳು",
+  "webRolesSubtitle": "ಪ್ರತಿ ಪಾತ್ರ ಏನು ಮಾಡಬಹುದು",
+  "webRoleDescAdmin": "ಬಳಕೆದಾರರು, ಬೆಲೆಗಳು ಮತ್ತು ವರದಿಗಳ ಸಹಿತ ಎಲ್ಲವೂ",
+  "webRoleDescCashier": "ಮಾರಾಟ, ಸ್ಕ್ಯಾನ್, ಪಾವತಿ ಮತ್ತು ರಶೀದಿ ಮುದ್ರಣ",
+  "webRoleDescStockKeeper": "ಸ್ಟಾಕ್ ಒಳಬರುವಿಕೆ, ಹೊಂದಾಣಿಕೆ ಮತ್ತು ಕಡಿಮೆ ಸ್ಟಾಕ್ ಎಚ್ಚರಿಕೆಗಳು",
+
+  "webCategoriesSubtitle": "ಸುಲಭವಾಗಿ ಹುಡುಕಲು ಉತ್ಪನ್ನಗಳನ್ನು ಗುಂಪು ಮಾಡಿ",
+  "webAddCategory": "ವರ್ಗ ಸೇರಿಸಿ",
+  "webRenameCategory": "ವರ್ಗ ಮರುಹೆಸರಿಸಿ",
+  "webCategoryName": "ವರ್ಗದ ಹೆಸರು",
+  "webAllCategories": "ಎಲ್ಲಾ ವರ್ಗಗಳು",
+  "webCategoriesDeleteRule": "ಉತ್ಪನ್ನಗಳಿರುವ ವರ್ಗವನ್ನು ಆ ಉತ್ಪನ್ನಗಳನ್ನು ಸ್ಥಳಾಂತರಿಸುವವರೆಗೆ ಅಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ",
+  "webColProducts": "ಉತ್ಪನ್ನಗಳು",
+  "webMoveProductsTooltip": "ಅಳಿಸುವ ಮೊದಲು ಉತ್ಪನ್ನಗಳನ್ನು ಸ್ಥಳಾಂತರಿಸಿ",
+  "webDeleteCategoryTitle": "ವರ್ಗವನ್ನು ಅಳಿಸಬೇಕೆ?",
+  "webDeleteCategoryMessage": "{name} ಅನ್ನು ಅಳಿಸಬೇಕೆ?",
+  "@webDeleteCategoryMessage": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "webSettingsSubtitle": "ಅಂಗಡಿ ವಿವರಗಳು, ರಶೀದಿಗಳು ಮತ್ತು ಡೀಫಾಲ್ಟ್‌ಗಳು",
+  "webSaveChanges": "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ",
+  "webSavingChanges": "ಉಳಿಸಲಾಗುತ್ತಿದೆ...",
+  "webSettingsSaved": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ.",
+  "webCouldNotSaveSettings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {error}",
+  "@webCouldNotSaveSettings": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "webShopProfile": "ಅಂಗಡಿ ವಿವರ",
+  "webShopName": "ಅಂಗಡಿ ಹೆಸರು",
+  "webAddress": "ವಿಳಾಸ",
+  "webAddressHint": "ಅಂಗಡಿ ವಿಳಾಸ ನಮೂದಿಸಿ",
+  "webCurrency": "ಕರೆನ್ಸಿ",
+  "webCurrencyValue": "₹ ಭಾರತೀಯ ರೂಪಾಯಿ ({code})",
+  "@webCurrencyValue": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "webReceipts": "ರಶೀದಿಗಳು",
+  "webReceiptFooter": "ರಶೀದಿ ಅಡಿಟಿಪ್ಪಣಿ",
+  "webInventoryKioskDefaults": "ಸ್ಟಾಕ್ ಮತ್ತು ಕಿಯೋಸ್ಕ್ ಡೀಫಾಲ್ಟ್‌ಗಳು",
+  "webKioskIdleLockMinutes": "ಕಿಯೋಸ್ಕ್ ನಿಷ್ಕ್ರಿಯ ಲಾಕ್ (ನಿಮಿಷಗಳು)",
+  "webDevices": "ಸಾಧನಗಳು",
+  "webCounter1Kiosk": "ಕೌಂಟರ್ 1 ಕಿಯೋಸ್ಕ್",
+  "webCounter1KioskDetail": "ವಿಂಡೋಸ್ · ಈಗ ತಾನೆ ಸಂಪರ್ಕಿತ",
+  "webUsbScanner": "USB ಬಾರ್‌ಕೋಡ್ ಸ್ಕ್ಯಾನರ್",
+  "webUsbScannerDetail": "ಕೀಬೋರ್ಡ್‌ನಂತೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ · ಸೆಟಪ್ ಅಗತ್ಯವಿಲ್ಲ",
+
+  "webAuditSubtitle": "ಪ್ರತಿ ಬೆಲೆ, ಸ್ಟಾಕ್ ಮತ್ತು ರದ್ದುಗೊಂಡ ಮಾರಾಟದ ಬದಲಾವಣೆ, ಯಾರು ಮಾಡಿದರು ಎಂಬುದರೊಂದಿಗೆ",
+  "webFilterPrices": "ಬೆಲೆಗಳು",
+  "webFilterStock": "ಸ್ಟಾಕ್",
+  "webFilterVoidedSales": "ರದ್ದುಗೊಂಡ ಮಾರಾಟ",
+  "webFilterUsers": "ಬಳಕೆದಾರರು",
+  "webActivity": "ಚಟುವಟಿಕೆ",
+  "webNoAuditEvents": "ಯಾವುದೇ ಆಡಿಟ್ ಘಟನೆಗಳಿಲ್ಲ",
+  "webColTime": "ಸಮಯ",
+  "webColAction": "ಕ್ರಿಯೆ",
+  "webColDetail": "ವಿವರ",
+
+  "mobilePriceCheck": "ಬೆಲೆ ಪರಿಶೀಲನೆ",
+  "mobileCounterStock": "ಕೌಂಟರ್ ಸ್ಟಾಕ್",
+  "mobileScanBarcode": "ಬಾರ್‌ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+  "mobileSearchProducts": "ಉತ್ಪನ್ನಗಳನ್ನು ಹುಡುಕಿ",
+  "mobileScannedToday": "ಇಂದು ಸ್ಕ್ಯಾನ್ ಮಾಡಿದ್ದು",
+  "mobileRecentlyScanned": "ಇತ್ತೀಚೆಗೆ ಸ್ಕ್ಯಾನ್ ಮಾಡಿದ್ದು",
+  "mobileNoCachedProducts": "ಇನ್ನೂ ಯಾವುದೇ ಉತ್ಪನ್ನಗಳಿಲ್ಲ",
+  "mobileNoCachedSubtitle": "ಬಾರ್‌ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ ರಿಫ್ರೆಶ್ ಮಾಡಲು ಕೆಳಗೆ ಎಳೆಯಿರಿ.",
+  "mobilePointCamera": "ಕ್ಯಾಮೆರಾವನ್ನು ಬಾರ್‌ಕೋಡ್ ಕಡೆಗೆ ಹಿಡಿಯಿರಿ",
+  "mobileTorchOn": "ಟಾರ್ಚ್ ಆನ್",
+  "mobileTorchOff": "ಟಾರ್ಚ್ ಆಫ್",
+  "mobileEnterSku": "SKU ನಮೂದಿಸಿ",
+  "mobileEnterSkuTitle": "SKU ಅಥವಾ ಬಾರ್‌ಕೋಡ್ ನಮೂದಿಸಿ",
+  "mobileEnterSkuHint": "ಉದಾ. 884021",
+  "mobileLookUp": "ಹುಡುಕಿ",
+  "mobileNotFound": "ಕಂಡುಬಂದಿಲ್ಲ",
+  "mobileNotFoundDetail": "\"{code}\" ಗೆ ಯಾವುದೇ ಉತ್ಪನ್ನ ಹೊಂದಾಣಿಕೆಯಾಗಿಲ್ಲ.",
+  "@mobileNotFoundDetail": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "mobileSearchBySkuOrName": "SKU ಅಥವಾ ಹೆಸರಿನಿಂದ ಹುಡುಕಿ",
+  "mobileLastScan": "ಕೊನೆಯ ಸ್ಕ್ಯಾನ್",
+  "mobileProductTitle": "ಉತ್ಪನ್ನ",
+  "mobileCostLabel": "ಖರೀದಿ {amount}",
+  "@mobileCostLabel": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "mobileOnHand": "ಕೈಯಲ್ಲಿರುವ ಸ್ಟಾಕ್",
+  "mobileThresholdLabel": "ಕಡಿಮೆ ಸ್ಟಾಕ್ ಮಿತಿ {count}",
+  "@mobileThresholdLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mobileRecentMovements": "ಇತ್ತೀಚಿನ ಚಲನೆಗಳು",
+  "mobileNoRecentMovements": "ಇತ್ತೀಚಿನ ಚಲನೆಗಳಿಲ್ಲ",
+  "mobileBalanceLabel": "ಬಾಕಿ {count}",
+  "@mobileBalanceLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mobileStockInTitle": "ಸ್ಟಾಕ್ ಒಳಬರುವಿಕೆ",
+  "mobileInStockNow": "ಈಗ {count} ಸ್ಟಾಕ್‌ನಲ್ಲಿದೆ",
+  "@mobileInStockNow": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mobileNoteOptional": "ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)",
+  "mobileAddNoteHint": "ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ",
+  "mobileStockInSaved": "ಉಳಿಸಲಾಗಿದೆ! ಹೊಸ ಸ್ಟಾಕ್ ಎಣಿಕೆ: {count}",
+  "@mobileStockInSaved": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mobileSaveStockIn": "ಸ್ಟಾಕ್ ಒಳಬರುವಿಕೆ ಉಳಿಸಿ",
+  "mobileLowStockThresholdCount": "{count} ಬಾಕಿ · ಮಿತಿ {threshold}",
+  "@mobileLowStockThresholdCount": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "threshold": { "type": "int" }
+    }
+  },
+  "mobileLowStockCountSummary": "ಮಿತಿಯಲ್ಲಿ ಅಥವಾ ಕಡಿಮೆ ಇರುವ {count} ವಸ್ತುಗಳು",
+  "@mobileLowStockCountSummary": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mobileFilterLow": "ಕಡಿಮೆ",
+  "mobileFilterOut": "ಖಾಲಿ",
+  "mobileServer": "ಸರ್ವರ್",
+  "mobileServerAddress": "ಸರ್ವರ್ ವಿಳಾಸ",
+  "mobileChangeServer": "ಸರ್ವರ್ ಬದಲಿಸಿ",
+  "mobileServerDisplay": "ಸರ್ವರ್: {url}",
+  "@mobileServerDisplay": {
+    "placeholders": {
+      "url": { "type": "String" }
+    }
+  },
+  "mobileScanner": "ಸ್ಕ್ಯಾನರ್",
+  "mobilePhoneCamera": "ಫೋನ್ ಕ್ಯಾಮೆರಾ",
+  "mobileDefault": "ಡೀಫಾಲ್ಟ್",
+  "mobileBluetoothScanner": "ಬ್ಲೂಟೂತ್ ಸ್ಕ್ಯಾನರ್",
+  "mobileNotPaired": "ಜೋಡಿಸಲಾಗಿಲ್ಲ",
+  "mobileDefaultThresholdUnits": "{count} ಘಟಕಗಳು",
+  "@mobileDefaultThresholdUnits": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mobileAccount": "ಖಾತೆ",
+  "mobileSignedInAs": "{name} ಆಗಿ ಲಾಗಿನ್ ಆಗಿದ್ದೀರಿ",
+  "@mobileSignedInAs": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "mobileRoleLabel": "ಪಾತ್ರ: {role}",
+  "@mobileRoleLabel": {
+    "placeholders": {
+      "role": { "type": "String" }
+    }
+  },
+  "mobileVersion": "ಆವೃತ್ತಿ {version}",
+  "@mobileVersion": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+  "mobileNoConnection": "ಸಂಪರ್ಕವಿಲ್ಲ",
+  "mobileOfflineSyncDetail": "{time} ರಿಂದ ಸ್ಟಾಕ್ ತೋರಿಸಲಾಗುತ್ತಿದೆ. ಆನ್‌ಲೈನ್‌ಗೆ ಬಂದಾಗ ಬದಲಾವಣೆಗಳು ಸಿಂಕ್ ಆಗುತ್ತವೆ.",
+  "@mobileOfflineSyncDetail": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "mobileOfflineEarlier": "ಹಿಂದಿನ",
+  "mobileOfflineStockBlocked": "ಸಂಪರ್ಕವಿಲ್ಲ. ಆನ್‌ಲೈನ್‌ಗೆ ಬಂದಾಗ ಮಾತ್ರ ಸ್ಟಾಕ್ ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಬಹುದು.",
+
+  "errNetwork": "ಸರ್ವರ್ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ನಿಮ್ಮ ನೆಟ್‌ವರ್ಕ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "errUnauthorized": "ನಿಮ್ಮ ಸೆಷನ್ ಅವಧಿ ಮುಗಿದಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಲಾಗಿನ್ ಆಗಿ.",
+  "errForbidden": "ಈ ಕ್ರಿಯೆಯನ್ನು ಮಾಡಲು ನಿಮಗೆ ಅನುಮತಿ ಇಲ್ಲ.",
+  "errInvalidCredentials": "ತಪ್ಪು ಬಳಕೆದಾರ ಹೆಸರು, ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ ಪಿನ್.",
+  "errRateLimited": "ಹಲವು ಬಾರಿ ತಪ್ಪು ಲಾಗಿನ್ ಪ್ರಯತ್ನಗಳಾಗಿವೆ. 15 ನಿಮಿಷಗಳ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "errStockInsufficient": "ಈ ಬದಲಾವಣೆಗೆ ಸಾಕಷ್ಟು ಸ್ಟಾಕ್ ಲಭ್ಯವಿಲ್ಲ.",
+  "errSaleUnderpayment": "ನೀಡಿದ ಮೊತ್ತ ಪಾವತಿಸಬೇಕಾದ ಮೊತ್ತಕ್ಕಿಂತ ಕಡಿಮೆಯಿದೆ.",
+  "errDuplicateSku": "ಈ SKU ಹೊಂದಿರುವ ಉತ್ಪನ್ನ ಈಗಾಗಲೇ ಇದೆ.",
+  "errDuplicateBarcode": "ಈ ಬಾರ್‌ಕೋಡ್ ಹೊಂದಿರುವ ಉತ್ಪನ್ನ ಈಗಾಗಲೇ ಇದೆ.",
+  "errCategoryNotEmpty": "ಅಳಿಸುವ ಮೊದಲು ಈ ವರ್ಗದಲ್ಲಿರುವ ಉತ್ಪನ್ನಗಳನ್ನು ಸ್ಥಳಾಂತರಿಸಿ ಅಥವಾ ತೆಗೆಯಿರಿ.",
+  "errDuplicateUsername": "ಈ ಬಳಕೆದಾರ ಹೆಸರು ಈಗಾಗಲೇ ಬಳಕೆಯಲ್ಲಿದೆ.",
+  "errCannotDeactivateSelf": "ನಿಮ್ಮ ಸ್ವಂತ ಖಾತೆಯನ್ನು ನೀವೇ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+  "errProductNotFound": "ಉತ್ಪನ್ನ ಕಂಡುಬಂದಿಲ್ಲ.",
+  "errCategoryNotFound": "ವರ್ಗ ಕಂಡುಬಂದಿಲ್ಲ.",
+  "errCategoryDuplicate": "ಈ ಹೆಸರಿನ ವರ್ಗ ಈಗಾಗಲೇ ಇದೆ.",
+  "errCategoryNameRequired": "ವರ್ಗದ ಹೆಸರು ಅಗತ್ಯವಿದೆ.",
+  "errProductRequiredFields": "ಉತ್ಪನ್ನದ ಹೆಸರು ಮತ್ತು SKU ಅಗತ್ಯವಿದೆ.",
+  "errProductNegativeValues": "ಬೆಲೆಗಳು ಮತ್ತು ಸ್ಟಾಕ್ ಪ್ರಮಾಣ ಋಣಾತ್ಮಕವಾಗಿರಬಾರದು.",
+  "errStockNegativeQuantity": "ಪ್ರಮಾಣ ಋಣಾತ್ಮಕವಾಗಿರಬಾರದು.",
+  "errStockZeroQuantity": "ಪ್ರಮಾಣ ಸೊನ್ನೆಗಿಂತ ಹೆಚ್ಚಿರಬೇಕು.",
+  "errSaleLinesRequired": "ಮಾರಾಟಕ್ಕೆ ಕನಿಷ್ಠ ಒಂದು ವಸ್ತುವನ್ನು ಸೇರಿಸಿ.",
+  "errSaleProductInactive": "ಆಯ್ಕೆಮಾಡಿದ ಒಂದು ಅಥವಾ ಹೆಚ್ಚಿನ ಉತ್ಪನ್ನಗಳು ನಿಷ್ಕ್ರಿಯವಾಗಿವೆ.",
+  "errSaleVoidReasonRequired": "ಈ ಮಾರಾಟವನ್ನು ರದ್ದುಗೊಳಿಸಲು ಕಾರಣವನ್ನು ನಮೂದಿಸಿ.",
+  "errSaleAlreadyVoided": "ಈ ಮಾರಾಟವನ್ನು ಈಗಾಗಲೇ ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ.",
+  "errSettingsRequired": "ಅಂಗಡಿ ಹೆಸರು ಮತ್ತು ಕರೆನ್ಸಿ ಕೋಡ್ ಅಗತ್ಯವಿದೆ.",
+  "errSettingsInvalid": "ತೆರಿಗೆ ದರ, ಮಿತಿ ಮತ್ತು ಐಡಲ್ ಲಾಕ್ ನಿಮಿಷಗಳು ಮಾನ್ಯವಾಗಿರಬೇಕು.",
+  "errUserFieldsRequired": "ಬಳಕೆದಾರ ಹೆಸರು, ಪ್ರದರ್ಶನ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಅಗತ್ಯವಿದೆ.",
+  "errUnknown": "ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "timeJustNow": "ಈಗಷ್ಟೇ",
+  "timeMinutesAgo": "{minutes} ನಿಮಿಷ ಹಿಂದೆ",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "timeHoursAgo": "{hours} ಗಂಟೆ ಹಿಂದೆ",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "hours": { "type": "int" }
+    }
+  }
+}

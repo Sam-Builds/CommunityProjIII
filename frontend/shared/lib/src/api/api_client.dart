@@ -291,16 +291,24 @@ class ApiClient {
     final status = error.response?.statusCode;
     final data = error.response?.data;
 
+    String? code;
     String message;
     if (data is String && data.trim().isNotEmpty) {
       message = data.trim();
     } else if (data is Map<String, dynamic>) {
+      code = data['code']?.toString();
       message = (data['detail'] ?? data['title'] ?? data['message'] ?? error.message ?? 'Request failed')
           .toString();
     } else {
+      if (error.type == DioExceptionType.connectionError ||
+          error.type == DioExceptionType.connectionTimeout ||
+          error.type == DioExceptionType.receiveTimeout ||
+          error.type == DioExceptionType.sendTimeout) {
+        code = 'NETWORK_ERROR';
+      }
       message = error.message ?? 'Network error';
     }
 
-    return ApiException(statusCode: status, message: message);
+    return ApiException(statusCode: status, code: code, message: message);
   }
 }

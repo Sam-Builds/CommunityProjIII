@@ -26,12 +26,12 @@ public class AuthController(
     {
         if (string.IsNullOrWhiteSpace(request.Username))
         {
-            return BadRequest("Username is required.");
+            return BadRequest(new ApiError("AUTH_USERNAME_REQUIRED", "Username is required."));
         }
 
         if (string.IsNullOrWhiteSpace(request.Password) && string.IsNullOrWhiteSpace(request.Pin))
         {
-            return BadRequest("Password or PIN is required.");
+            return BadRequest(new ApiError("AUTH_SECRET_REQUIRED", "Password or PIN is required."));
         }
 
         string username = request.Username.Trim();
@@ -39,7 +39,7 @@ public class AuthController(
         {
             return StatusCode(
                 StatusCodes.Status429TooManyRequests,
-                "Too many failed login attempts. Try again in 15 minutes.");
+                new ApiError("AUTH_RATE_LIMITED", "Too many failed login attempts. Try again in 15 minutes."));
         }
 
         User? user = await db.Users
@@ -49,7 +49,7 @@ public class AuthController(
         if (user is null || !user.IsActive)
         {
             rateLimiter.RecordFailure(username);
-            return Unauthorized("Invalid credentials.");
+            return Unauthorized(new ApiError("AUTH_INVALID_CREDENTIALS", "Invalid credentials."));
         }
 
         bool valid = !string.IsNullOrWhiteSpace(request.Password)
@@ -59,7 +59,7 @@ public class AuthController(
         if (!valid)
         {
             rateLimiter.RecordFailure(username);
-            return Unauthorized("Invalid credentials.");
+            return Unauthorized(new ApiError("AUTH_INVALID_CREDENTIALS", "Invalid credentials."));
         }
 
         rateLimiter.Reset(username);

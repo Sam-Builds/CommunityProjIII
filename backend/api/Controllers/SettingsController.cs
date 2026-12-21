@@ -46,12 +46,12 @@ public class SettingsController(AppDbContext db) : ControllerBase
     {
         if (string.IsNullOrWhiteSpace(request.ShopName) || string.IsNullOrWhiteSpace(request.CurrencyCode))
         {
-            return BadRequest("Shop name and currency code are required.");
+            return BadRequest(new ApiError("SETTINGS_REQUIRED_FIELDS", "Shop name and currency code are required."));
         }
 
         if (request.TaxRatePercent < 0 || request.DefaultLowStockThreshold < 0 || request.IdleLockMinutes < 1)
         {
-            return BadRequest("Tax rate, threshold, and idle lock minutes must be valid non-negative values.");
+            return BadRequest(new ApiError("SETTINGS_INVALID_VALUES", "Tax rate, threshold, and idle lock minutes must be valid non-negative values."));
         }
 
         ShopSettings settings = await db.ShopSettings.FirstAsync(cancellationToken);

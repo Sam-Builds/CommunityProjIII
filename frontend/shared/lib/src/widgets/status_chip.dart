@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../l10n/generated/app_localizations.dart';
+import '../l10n/l10n_extensions.dart';
 import '../models/enums.dart';
 import '../theme/shop_pos_theme.dart';
 
@@ -21,6 +23,7 @@ class StatusChip extends StatelessWidget {
       StockStatus.outOfStock => (scheme.errorContainer, scheme.error),
     };
 
+    final l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
@@ -28,7 +31,7 @@ class StatusChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Text(
-        status.label,
+        l10n != null ? status.localizedLabel(l10n) : status.label,
         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: fg,
               fontWeight: FontWeight.w500,

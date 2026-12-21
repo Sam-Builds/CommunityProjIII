@@ -18,10 +18,11 @@ class OfflineBanner extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final extra = context.shopColors;
+    final l10n = context.l10n;
     final sync = controller.lastSyncAt?.toLocal();
     final timeText = sync != null
         ? '${sync.hour.toString().padLeft(2, '0')}:${sync.minute.toString().padLeft(2, '0')}'
-        : 'earlier';
+        : l10n.mobileOfflineEarlier;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -42,14 +43,14 @@ class OfflineBanner extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'No connection',
+                      l10n.mobileNoConnection,
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: extra.warning,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Showing stock from $timeText. Changes will sync when you are back online.',
+                      l10n.mobileOfflineSyncDetail(timeText),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: extra.warning,
                       ),
@@ -67,7 +68,9 @@ class OfflineBanner extends StatelessWidget {
             backgroundColor: scheme.primaryContainer,
             foregroundColor: scheme.onPrimaryContainer,
           ),
-          child: Text(controller.isLoading ? 'Retrying...' : 'Retry'),
+          child: Text(
+            controller.isLoading ? l10n.commonRetrying : l10n.commonRetry,
+          ),
         ),
         const SizedBox(height: 16),
       ],

@@ -34,6 +34,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final extra = context.shopColors;
+    final l10n = context.l10n;
     final ctrl = widget.controller;
 
     final now = DateTime.now().toUtc();
@@ -65,10 +66,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Dashboard', style: theme.textTheme.headlineMedium),
+                  Text(l10n.navDashboard, style: theme.textTheme.headlineMedium),
                   const SizedBox(height: 2),
                   Text(
-                    'Sales and stock at a glance',
+                    l10n.webDashboardSubtitle,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
@@ -82,13 +83,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
-                        'Prepared CSV (${csv.split('\n').length - 2} rows).',
+                        l10n.webCsvPrepared(csv.split('\n').length - 2),
                       ),
                     ),
                   );
                 },
                 icon: const Icon(Symbols.download, size: 18),
-                label: const Text('Export CSV'),
+                label: Text(l10n.commonExportCsv),
               ),
             ],
           ),
@@ -96,19 +97,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
           Row(
             children: [
               CategoryChip(
-                label: 'Today',
+                label: l10n.commonToday,
                 selected: _rangeDays == 1,
                 onSelected: () => setState(() => _rangeDays = 1),
               ),
               const SizedBox(width: 8),
               CategoryChip(
-                label: '7 days',
+                label: l10n.commonDaysCount(7),
                 selected: _rangeDays == 7,
                 onSelected: () => setState(() => _rangeDays = 7),
               ),
               const SizedBox(width: 8),
               CategoryChip(
-                label: '30 days',
+                label: l10n.commonDaysCount(30),
                 selected: _rangeDays == 30,
                 onSelected: () => setState(() => _rangeDays = 30),
               ),
@@ -120,37 +121,39 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Expanded(
                 child: KpiCard(
                   title: _rangeDays == 1
-                      ? "Today's sales"
-                      : 'Sales ($_rangeDays days)',
+                      ? l10n.webTodaysSales
+                      : l10n.webSalesRangeDays(_rangeDays),
                   value: MoneyFormatter.formatPaise(rangeRevenue),
-                  subtitle: '${rangeSales.length} bills',
+                  subtitle: l10n.commonBillCount(rangeSales.length),
                   subtitleColor: extra.success,
                 ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: KpiCard(
-                  title: 'Items sold',
+                  title: l10n.webItemsSold,
                   value: '$itemsSold',
-                  subtitle: 'Across ${rangeSales.length} bills',
+                  subtitle: l10n.webAcrossBills(
+                    l10n.commonBillCount(rangeSales.length),
+                  ),
                   subtitleColor: extra.success,
                 ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: KpiCard(
-                  title: 'Sales total',
+                  title: l10n.webSalesTotal,
                   value: MoneyFormatter.formatPaise(monthRevenue),
-                  subtitle: 'Completed bills',
+                  subtitle: l10n.webCompletedBills,
                   subtitleColor: extra.success,
                 ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: KpiCard(
-                  title: 'Low-stock items',
+                  title: l10n.webLowStockItems,
                   value: '${lowStockProducts.length}',
-                  subtitle: 'Reorder soon',
+                  subtitle: l10n.webReorderSoon,
                   subtitleColor: extra.warning,
                 ),
               ),
@@ -169,12 +172,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Sales this week',
+                          l10n.webSalesThisWeek,
                           style: theme.textTheme.titleMedium,
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Daily revenue, last 7 days',
+                          l10n.webDailyRevenue7Days,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: scheme.onSurfaceVariant,
                           ),
@@ -201,10 +204,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Top products', style: theme.textTheme.titleMedium),
+                        Text(
+                          l10n.webTopProducts,
+                          style: theme.textTheme.titleMedium,
+                        ),
                         const SizedBox(height: 4),
                         Text(
-                          'Revenue this week',
+                          l10n.webRevenueThisWeek,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: scheme.onSurfaceVariant,
                           ),
@@ -234,19 +240,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Low stock', style: theme.textTheme.titleMedium),
+                        Text(
+                          l10n.webLowStockTitle,
+                          style: theme.textTheme.titleMedium,
+                        ),
                         const SizedBox(height: 4),
                         Text(
-                          'Items at or below their threshold',
+                          l10n.webLowStockSubtitle,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: scheme.onSurfaceVariant,
                           ),
                         ),
                         const SizedBox(height: 12),
                         if (lowStockProducts.isEmpty)
-                          const EmptyState(
-                            title: 'All items sufficiently stocked',
-                          )
+                          EmptyState(title: l10n.webAllStocked)
                         else
                           for (final p in lowStockProducts.take(6)) ...[
                             ProductRow(
@@ -268,18 +275,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Recent sales', style: theme.textTheme.titleMedium),
+                        Text(
+                          l10n.webRecentSales,
+                          style: theme.textTheme.titleMedium,
+                        ),
                         const SizedBox(height: 4),
                         Text(
-                          'Latest bills',
+                          l10n.webLatestBills,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: scheme.onSurfaceVariant,
                           ),
                         ),
                         const SizedBox(height: 12),
                         if (completedSales.isEmpty)
-                          const EmptyState(
-                            title: 'No sales recorded yet',
+                          EmptyState(
+                            title: l10n.webNoSalesYet,
                             icon: Symbols.receipt_long,
                           )
                         else
@@ -295,11 +305,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Bill ${s.billNumber}',
+                                        '${l10n.webColBill} ${s.billNumber}',
                                         style: theme.textTheme.titleMedium,
                                       ),
                                       Text(
-                                        s.paymentMethod.label,
+                                        s.paymentMethod.localizedLabel(l10n),
                                         style: theme.textTheme.bodyMedium
                                             ?.copyWith(
                                           color: scheme.onSurfaceVariant,
@@ -330,6 +340,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final extra = context.shopColors;
+    final l10n = context.l10n;
     final ctrl = widget.controller;
     final mySales =
         ctrl.sales.where((s) => s.status == SaleStatus.completed).toList();
@@ -342,10 +353,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('My shift', style: theme.textTheme.headlineMedium),
+          Text(l10n.webMyShift, style: theme.textTheme.headlineMedium),
           const SizedBox(height: 2),
           Text(
-            ctrl.session?.user.displayName ?? 'Cashier',
+            ctrl.session?.user.displayName ?? l10n.roleCashier,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: scheme.onSurfaceVariant,
             ),
@@ -355,27 +366,27 @@ class _DashboardScreenState extends State<DashboardScreen> {
             children: [
               Expanded(
                 child: KpiCard(
-                  title: 'My sales today',
+                  title: l10n.webMySalesToday,
                   value: MoneyFormatter.formatPaise(totalPaise),
-                  subtitle: '${mySales.length} bills',
+                  subtitle: l10n.commonBillCount(mySales.length),
                   subtitleColor: extra.success,
                 ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: KpiCard(
-                  title: 'Average bill',
+                  title: l10n.webAverageBill,
                   value: MoneyFormatter.formatPaise(avgPaise),
-                  subtitle: 'Your average',
+                  subtitle: l10n.webYourAverage,
                   subtitleColor: extra.success,
                 ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: KpiCard(
-                  title: 'Cash sales',
+                  title: l10n.webCashSales,
                   value: MoneyFormatter.formatPaise(cashOnlyPaise),
-                  subtitle: 'Cash payments only',
+                  subtitle: l10n.webCashPaymentsOnly,
                   subtitleColor: extra.success,
                 ),
               ),
@@ -388,11 +399,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('My bills', style: theme.textTheme.titleMedium),
+                  Text(l10n.webMyBills, style: theme.textTheme.titleMedium),
                   const SizedBox(height: 12),
                   if (mySales.isEmpty)
-                    const EmptyState(
-                      title: 'No bills completed yet',
+                    EmptyState(
+                      title: l10n.webNoBillsYet,
                       icon: Symbols.receipt_long,
                     )
                   else
@@ -403,19 +414,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           children: [
                             Expanded(
                               child: Text(
-                                'Bill ${s.billNumber}',
+                                '${l10n.webColBill} ${s.billNumber}',
                                 style: theme.textTheme.titleMedium,
                               ),
                             ),
                             Expanded(
                               child: Text(
-                                '${s.lines.fold<int>(0, (sum, l) => sum + l.quantity)} items',
+                                l10n.commonItemCount(
+                                  s.lines.fold<int>(
+                                    0,
+                                    (sum, l) => sum + l.quantity,
+                                  ),
+                                ),
                                 style: theme.textTheme.bodyMedium,
                               ),
                             ),
                             Expanded(
                               child: Text(
-                                s.paymentMethod.label,
+                                s.paymentMethod.localizedLabel(l10n),
                                 style: theme.textTheme.bodyMedium,
                               ),
                             ),
@@ -430,7 +446,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     ],
                   const SizedBox(height: 12),
                   Text(
-                    'Products are read-only for cashiers. Ask the stock keeper or owner to change prices or stock.',
+                    l10n.webCashierReadOnlyNote,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
@@ -456,10 +472,13 @@ class _WeeklySalesLineChart extends StatelessWidget {
   final ColorScheme scheme;
   final TextTheme textTheme;
 
-  static const _dayLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-
   @override
   Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context);
+    final dayLabels = List<String>.generate(
+      7,
+      (i) => DateTimeLocalizer.formatWeekdayShort(i + 1, locale),
+    );
     final valuesPaise = List<int>.filled(7, 0);
     for (final d in dailySales) {
       final weekdayIndex = (d.date.weekday - 1).clamp(0, 6);
@@ -509,7 +528,7 @@ class _WeeklySalesLineChart extends StatelessWidget {
                 return Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
-                    _dayLabels[idx],
+                    dayLabels[idx],
                     style: textTheme.bodyMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
@@ -524,7 +543,7 @@ class _WeeklySalesLineChart extends StatelessWidget {
             getTooltipItems: (touchedSpots) => touchedSpots
                 .map(
                   (spot) => LineTooltipItem(
-                    '${_dayLabels[spot.x.toInt()]}: ${MoneyFormatter.formatPaise(spot.y.round())}',
+                    '${dayLabels[spot.x.toInt()]}: ${MoneyFormatter.formatPaise(spot.y.round())}',
                     TextStyle(
                       color: scheme.onPrimary,
                       fontWeight: FontWeight.w500,
@@ -567,8 +586,8 @@ class _TopProductsBars extends StatelessWidget {
   Widget build(BuildContext context) {
     final top = products.take(5).toList();
     if (top.isEmpty) {
-      return const EmptyState(
-        title: 'No product sales yet',
+      return EmptyState(
+        title: context.l10n.webNoProductSalesYet,
         icon: Symbols.bar_chart,
       );
     }

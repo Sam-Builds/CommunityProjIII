@@ -20,6 +20,7 @@ class LowStockScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final items = controller.lowStockProducts.isNotEmpty
         ? controller.lowStockProducts
         : controller.products
@@ -30,24 +31,24 @@ class LowStockScreen extends StatelessWidget {
       appBar: AppBar(
         leading: IconButton(
           onPressed: onBack,
-          tooltip: 'Back',
+          tooltip: l10n.commonBack,
           icon: const Icon(Symbols.arrow_back, size: 24),
         ),
-        title: const Text('Low stock'),
+        title: Text(l10n.statusLowStock),
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
           OfflineBanner(controller: controller),
           Text(
-            '${items.length} items at or below their threshold',
+            l10n.mobileLowStockCountSummary(items.length),
             style: theme.textTheme.bodyMedium?.copyWith(
               color: scheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 12),
           if (items.isEmpty)
-            const EmptyState(title: 'All items sufficiently stocked')
+            EmptyState(title: l10n.webAllStocked)
           else
             for (final p in items) ...[
               Card(
@@ -65,7 +66,10 @@ class LowStockScreen extends StatelessWidget {
                               Text(p.name, style: theme.textTheme.titleMedium),
                               const SizedBox(height: 2),
                               Text(
-                                '${p.stockQuantity} left · threshold ${p.lowStockThreshold}',
+                                l10n.mobileLowStockThresholdCount(
+                                  p.stockQuantity,
+                                  p.lowStockThreshold,
+                                ),
                                 style: theme.textTheme.bodyMedium?.copyWith(
                                   color: scheme.onSurfaceVariant,
                                 ),

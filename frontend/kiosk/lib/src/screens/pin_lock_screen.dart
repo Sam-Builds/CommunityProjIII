@@ -7,9 +7,11 @@ class PinLockScreen extends StatefulWidget {
   const PinLockScreen({
     super.key,
     required this.controller,
+    this.localeController,
   });
 
   final KioskController controller;
+  final LocaleController? localeController;
 
   @override
   State<PinLockScreen> createState() => _PinLockScreenState();
@@ -35,7 +37,7 @@ class _PinLockScreenState extends State<PinLockScreen> {
         setState(() {
           _pin = '';
           _verifying = false;
-          _error = 'Incorrect PIN. Try again.';
+          _error = context.l10n.kioskIncorrectPin;
         });
       }
     }
@@ -54,31 +56,35 @@ class _PinLockScreenState extends State<PinLockScreen> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final extra = context.shopColors;
-    final userName = widget.controller.session?.user.displayName ?? 'Cashier';
+    final l10n = context.l10n;
+    final userName =
+        widget.controller.session?.user.displayName ?? l10n.roleCashier;
 
     return Scaffold(
       backgroundColor: extra.sidebar,
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: Card(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text('Shop POS', style: theme.textTheme.headlineMedium),
-                    const SizedBox(height: 6),
-                    Text('Enter your PIN', style: theme.textTheme.titleMedium),
-                    const SizedBox(height: 4),
-                    Text(
-                      '${widget.controller.counterLabel} · $userName',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                      ),
-                    ),
+      body: Stack(
+        children: [
+          Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 400),
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(l10n.appTitle, style: theme.textTheme.headlineMedium),
+                        const SizedBox(height: 6),
+                        Text(l10n.kioskEnterYourPin, style: theme.textTheme.titleMedium),
+                        const SizedBox(height: 4),
+                        Text(
+                          '${widget.controller.counterLabel} · $userName',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
                     const SizedBox(height: 20),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -143,7 +149,7 @@ class _PinLockScreenState extends State<PinLockScreen> {
                     const SizedBox(height: 20),
                     OutlinedButton(
                       onPressed: widget.controller.signOut,
-                      child: const Text('Sign out'),
+                      child: Text(l10n.commonSignOut),
                     ),
                   ],
                 ),
@@ -152,7 +158,20 @@ class _PinLockScreenState extends State<PinLockScreen> {
           ),
         ),
       ),
-    );
+      if (widget.localeController != null)
+        Positioned(
+          top: 20,
+          right: 24,
+          child: LanguageSwitchButton(
+            controller: widget.localeController!,
+            foregroundColor: extra.onSidebar,
+            borderColor: extra.onSidebar.withValues(alpha: 0.35),
+            backgroundColor: extra.sidebarActive,
+          ),
+        ),
+    ],
+  ),
+);
   }
 
   Widget _buildKeypadRow(

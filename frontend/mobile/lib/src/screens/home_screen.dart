@@ -8,6 +8,7 @@ class HomeScreen extends StatelessWidget {
   const HomeScreen({
     super.key,
     required this.controller,
+    this.localeController,
     required this.onScan,
     required this.onSearch,
     required this.onOpenLowStock,
@@ -15,6 +16,7 @@ class HomeScreen extends StatelessWidget {
   });
 
   final MobileController controller;
+  final LocaleController? localeController;
   final VoidCallback onScan;
   final VoidCallback onSearch;
   final VoidCallback onOpenLowStock;
@@ -25,6 +27,7 @@ class HomeScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final extra = context.shopColors;
+    final l10n = context.l10n;
     final isCashier = controller.role == UserRole.cashier;
 
     final lowCount = controller.products
@@ -39,12 +42,20 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Shop POS'),
+        title: Text(l10n.appTitle),
         actions: [
+          if (localeController != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 4),
+              child: LanguageSwitchButton(
+                controller: localeController!,
+                compact: true,
+              ),
+            ),
           if (!isCashier)
             IconButton(
               onPressed: onOpenLowStock,
-              tooltip: 'Low stock alerts',
+              tooltip: l10n.tooltipLowStockAlerts,
               icon: const Icon(Symbols.notifications, size: 24),
             ),
         ],
@@ -56,7 +67,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             OfflineBanner(controller: controller),
             Text(
-              isCashier ? 'Price check' : 'Counter stock',
+              isCashier ? l10n.mobilePriceCheck : l10n.mobileCounterStock,
               style: theme.textTheme.headlineMedium,
             ),
             const SizedBox(height: 16),
@@ -64,7 +75,7 @@ class HomeScreen extends StatelessWidget {
               width: double.infinity,
               child: FilledButton(
                 onPressed: onScan,
-                child: const Text('Scan barcode'),
+                child: Text(l10n.mobileScanBarcode),
               ),
             ),
             const SizedBox(height: 12),
@@ -74,7 +85,7 @@ class HomeScreen extends StatelessWidget {
               child: IgnorePointer(
                 child: TextField(
                   decoration: InputDecoration(
-                    hintText: 'Search products',
+                    hintText: l10n.mobileSearchProducts,
                     fillColor: scheme.surfaceContainer,
                   ),
                 ),
@@ -89,7 +100,7 @@ class HomeScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16),
                       onTap: onOpenLowStock,
                       child: KpiCard(
-                        title: 'Low stock',
+                        title: l10n.statusLowStock,
                         value: '$lowCount',
                         subtitleColor: extra.warning,
                       ),
@@ -101,7 +112,7 @@ class HomeScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16),
                       onTap: onOpenLowStock,
                       child: KpiCard(
-                        title: 'Out of stock',
+                        title: l10n.statusOutOfStock,
                         value: '$outCount',
                         subtitleColor: scheme.error,
                       ),
@@ -112,7 +123,7 @@ class HomeScreen extends StatelessWidget {
             ],
             const SizedBox(height: 20),
             Text(
-              isCashier ? 'Scanned today' : 'Recently scanned',
+              isCashier ? l10n.mobileScannedToday : l10n.mobileRecentlyScanned,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: scheme.onSurfaceVariant,
                 fontWeight: FontWeight.w500,
@@ -120,9 +131,9 @@ class HomeScreen extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             if (displayItems.isEmpty)
-              const EmptyState(
-                title: 'No products cached yet',
-                subtitle: 'Scan a barcode or pull to refresh.',
+              EmptyState(
+                title: l10n.mobileNoCachedProducts,
+                subtitle: l10n.mobileNoCachedSubtitle,
               )
             else
               for (final p in displayItems) ...[
@@ -145,10 +156,12 @@ class HomeScreen extends StatelessWidget {
                                 const SizedBox(height: 2),
                                 Text(
                                   p.sellPricePaise != null && isCashier
-                                      ? '${MoneyFormatter.formatPaise(p.sellPricePaise!)} · ${p.stockQuantity} in stock'
+                                      ? '${MoneyFormatter.formatPaise(p.sellPricePaise!)} · ${l10n.commonInStockCount(p.stockQuantity)}'
                                       : p.stockQuantity == 0
-                                          ? 'Out of stock'
-                                          : '${p.stockQuantity} in stock',
+                                          ? l10n.statusOutOfStock
+                                          : l10n.commonInStockCount(
+                                              p.stockQuantity,
+                                            ),
                                   style: theme.textTheme.bodyMedium?.copyWith(
                                     color: scheme.onSurfaceVariant,
                                   ),

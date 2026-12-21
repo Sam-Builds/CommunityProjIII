@@ -44,13 +44,13 @@ public class CategoriesController(AppDbContext db) : ControllerBase
     {
         if (string.IsNullOrWhiteSpace(request.Name))
         {
-            return BadRequest("Category name is required.");
+            return BadRequest(new ApiError("CATEGORY_NAME_REQUIRED", "Category name is required."));
         }
 
         string name = request.Name.Trim();
         if (await db.Categories.AnyAsync(c => c.Name == name, cancellationToken))
         {
-            return Conflict($"Category '{name}' already exists.");
+            return Conflict(new ApiError("CATEGORY_DUPLICATE", $"Category '{name}' already exists."));
         }
 
         var category = new Category
@@ -82,19 +82,19 @@ public class CategoriesController(AppDbContext db) : ControllerBase
     {
         if (string.IsNullOrWhiteSpace(request.Name))
         {
-            return BadRequest("Category name is required.");
+            return BadRequest(new ApiError("CATEGORY_NAME_REQUIRED", "Category name is required."));
         }
 
         Category? category = await db.Categories.FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
         if (category is null)
         {
-            return NotFound();
+            return NotFound(new ApiError("CATEGORY_NOT_FOUND", $"Category {id} not found."));
         }
 
         string newName = request.Name.Trim();
         if (await db.Categories.AnyAsync(c => c.Name == newName && c.Id != id, cancellationToken))
         {
-            return Conflict($"Category '{newName}' already exists.");
+            return Conflict(new ApiError("CATEGORY_DUPLICATE", $"Category '{newName}' already exists."));
         }
 
         string oldName = category.Name;
@@ -131,7 +131,7 @@ public class CategoriesController(AppDbContext db) : ControllerBase
         bool hasProducts = await db.Products.AnyAsync(p => p.CategoryId == id, cancellationToken);
         if (hasProducts)
         {
-            return Conflict("Cannot delete a category that still has products.");
+            return Conflict(new ApiError("CATEGORY_NOT_EMPTY", "Cannot delete a category that still has products."));
         }
 
         db.Categories.Remove(category);

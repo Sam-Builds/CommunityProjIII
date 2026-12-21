@@ -41,6 +41,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final canStockIn = widget.controller.canAdjustStock;
 
     // Pick freshest product instance from controller if synced after stock-in.
@@ -53,10 +54,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       appBar: AppBar(
         leading: IconButton(
           onPressed: widget.onBack,
-          tooltip: 'Back',
+          tooltip: l10n.commonBack,
           icon: const Icon(Symbols.arrow_back, size: 24),
         ),
-        title: const Text('Product'),
+        title: Text(l10n.mobileProductTitle),
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -97,7 +98,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 if (product.costPricePaise != null) ...[
                   const SizedBox(width: 12),
                   Text(
-                    'Cost ${MoneyFormatter.formatPaise(product.costPricePaise!)}',
+                    l10n.mobileCostLabel(
+                      MoneyFormatter.formatPaise(product.costPricePaise!),
+                    ),
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
@@ -114,7 +117,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'On hand',
+                    l10n.mobileOnHand,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
@@ -126,7 +129,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Low-stock threshold ${product.lowStockThreshold}',
+                    l10n.mobileThresholdLabel(product.lowStockThreshold),
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
@@ -143,12 +146,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               width: double.infinity,
               child: FilledButton(
                 onPressed: () => widget.onStockIn(product),
-                child: const Text('Stock in'),
+                child: Text(l10n.mobileStockInTitle),
               ),
             ),
             const SizedBox(height: 20),
             Text(
-              'Recent movements',
+              l10n.mobileRecentMovements,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: scheme.onSurfaceVariant,
                 fontWeight: FontWeight.w500,
@@ -156,8 +159,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             ),
             const SizedBox(height: 8),
             if (_movements.isEmpty)
-              const EmptyState(
-                title: 'No recent movements',
+              EmptyState(
+                title: l10n.mobileNoRecentMovements,
                 icon: Symbols.history,
               )
             else
@@ -172,11 +175,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '${m.type.label} ${m.quantity}',
+                              '${m.type.localizedLabel(l10n)} ${m.quantity}',
                               style: theme.textTheme.titleMedium,
                             ),
                             Text(
-                              m.note ?? m.reason.apiValue,
+                              m.note ?? m.reason.localizedLabel(l10n),
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: scheme.onSurfaceVariant,
                               ),
@@ -184,7 +187,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           ],
                         ),
                         Text(
-                          'Bal ${m.balanceAfter}',
+                          l10n.mobileBalanceLabel(m.balanceAfter),
                           style: theme.textTheme.bodyMedium,
                         ),
                       ],

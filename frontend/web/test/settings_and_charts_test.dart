@@ -88,6 +88,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ShopPosTheme.light(),
         home: Scaffold(
           body: DashboardScreen(controller: ctrl, onNavigate: (_) {}),
@@ -137,6 +139,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ShopPosTheme.light(),
         home: Scaffold(body: ReportsScreen(controller: ctrl)),
       ),
@@ -190,6 +194,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ShopPosTheme.light(),
         home: Scaffold(body: SettingsScreen(controller: ctrl)),
       ),

@@ -8,6 +8,7 @@ class PortalShell extends StatelessWidget {
   const PortalShell({
     super.key,
     required this.controller,
+    this.localeController,
     required this.currentRoute,
     required this.breadcrumb,
     required this.onNavigate,
@@ -16,6 +17,7 @@ class PortalShell extends StatelessWidget {
   });
 
   final WebPortalController controller;
+  final LocaleController? localeController;
   final String currentRoute;
   final String breadcrumb;
   final ValueChanged<String> onNavigate;
@@ -27,28 +29,29 @@ class PortalShell extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final extra = context.shopColors;
+    final l10n = context.l10n;
     final role = controller.role;
     final allowed = WebRouter.allowedRoutes(role);
-    final displayName = controller.session?.user.displayName ?? 'Owner';
+    final displayName = controller.session?.user.displayName ?? l10n.roleAdmin;
     final isDark = controller.themeMode == ThemeMode.dark;
 
     final primaryNav = <_NavItem>[
       if (allowed.contains(AppRoutes.dashboard))
-        const _NavItem(AppRoutes.dashboard, 'Dashboard', Symbols.dashboard),
+        _NavItem(AppRoutes.dashboard, l10n.navDashboard, Symbols.dashboard),
       if (allowed.contains(AppRoutes.products))
-        const _NavItem(AppRoutes.products, 'Products', Symbols.inventory_2),
+        _NavItem(AppRoutes.products, l10n.navProducts, Symbols.inventory_2),
       if (allowed.contains(AppRoutes.categories))
-        const _NavItem(AppRoutes.categories, 'Categories', Symbols.category),
+        _NavItem(AppRoutes.categories, l10n.navCategories, Symbols.category),
       if (allowed.contains(AppRoutes.inventory))
-        const _NavItem(AppRoutes.inventory, 'Inventory', Symbols.warehouse),
+        _NavItem(AppRoutes.inventory, l10n.navInventory, Symbols.warehouse),
       if (allowed.contains(AppRoutes.sales))
-        const _NavItem(AppRoutes.sales, 'Sales', Symbols.receipt_long),
+        _NavItem(AppRoutes.sales, l10n.navSales, Symbols.receipt_long),
       if (allowed.contains(AppRoutes.reports))
-        const _NavItem(AppRoutes.reports, 'Reports', Symbols.bar_chart),
+        _NavItem(AppRoutes.reports, l10n.navReports, Symbols.bar_chart),
       if (allowed.contains(AppRoutes.users))
-        const _NavItem(AppRoutes.users, 'Users', Symbols.group),
+        _NavItem(AppRoutes.users, l10n.navUsers, Symbols.group),
       if (allowed.contains(AppRoutes.auditLog))
-        const _NavItem(AppRoutes.auditLog, 'Audit log', Symbols.history),
+        _NavItem(AppRoutes.auditLog, l10n.navAuditLog, Symbols.history),
     ];
 
     return Scaffold(
@@ -97,9 +100,9 @@ class PortalShell extends StatelessWidget {
                 ),
                 if (allowed.contains(AppRoutes.settings))
                   _SidebarTile(
-                    item: const _NavItem(
+                    item: _NavItem(
                       AppRoutes.settings,
-                      'Settings',
+                      l10n.navSettings,
                       Symbols.settings,
                     ),
                     selected: currentRoute == AppRoutes.settings,
@@ -107,7 +110,7 @@ class PortalShell extends StatelessWidget {
                   ),
                 const SizedBox(height: 4),
                 _SidebarTile(
-                  item: const _NavItem('logout', 'Sign out', Symbols.logout),
+                  item: _NavItem('logout', l10n.commonSignOut, Symbols.logout),
                   selected: false,
                   onTap: controller.logout,
                 ),
@@ -134,21 +137,28 @@ class PortalShell extends StatelessWidget {
                       ),
                       const Spacer(),
                       SizedBox(
-                        width: 320,
+                        width: 280,
                         child: TextField(
-                          decoration: const InputDecoration(
-                            hintText: 'Search products, SKUs, barcodes',
-                            prefixIcon: Icon(Symbols.search, size: 20),
+                          decoration: InputDecoration(
+                            hintText: l10n.webGlobalSearchHint,
+                            prefixIcon: const Icon(Symbols.search, size: 20),
                           ),
                           onSubmitted: onGlobalSearch,
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      if (localeController != null) ...[
+                        const SizedBox(width: 10),
+                        LanguageSwitchButton(
+                          controller: localeController!,
+                          compact: true,
+                        ),
+                      ],
+                      const SizedBox(width: 8),
                       IconButton(
                         onPressed: controller.toggleThemeMode,
                         tooltip: isDark
-                            ? 'Switch to light mode'
-                            : 'Switch to dark mode',
+                            ? l10n.tooltipLightMode
+                            : l10n.tooltipDarkMode,
                         icon: Icon(
                           isDark ? Symbols.light_mode : Symbols.dark_mode,
                           size: 24,

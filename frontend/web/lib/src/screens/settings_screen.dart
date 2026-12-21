@@ -68,12 +68,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
       );
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Settings saved.')),
+          SnackBar(content: Text(context.l10n.webSettingsSaved)),
         );
       }
     } on ApiException catch (e) {
       if (mounted) {
-        setState(() => _error = e.message);
+        setState(() => _error = ApiErrorLocalizer.localize(context.l10n, e));
       }
     } finally {
       if (mounted) {
@@ -87,6 +87,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final extra = context.shopColors;
+    final l10n = context.l10n;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(28),
@@ -98,10 +99,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Settings', style: theme.textTheme.headlineMedium),
+                  Text(l10n.navSettings, style: theme.textTheme.headlineMedium),
                   const SizedBox(height: 2),
                   Text(
-                    'Shop details, receipts and defaults',
+                    l10n.webSettingsSubtitle,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
@@ -111,7 +112,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const Spacer(),
               FilledButton(
                 onPressed: _saving ? null : _save,
-                child: Text(_saving ? 'Saving...' : 'Save changes'),
+                child: Text(
+                  _saving ? l10n.webSavingChanges : l10n.webSaveChanges,
+                ),
               ),
             ],
           ),
@@ -125,7 +128,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
-                'Could not save settings: $_error',
+                l10n.webCouldNotSaveSettings(_error!),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: scheme.error,
                   fontWeight: FontWeight.w500,
@@ -147,39 +150,40 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Shop profile',
+                              l10n.webShopProfile,
                               style: theme.textTheme.titleMedium,
                             ),
                             const SizedBox(height: 12),
                             TextField(
                               controller: _shopNameCtrl,
-                              decoration: const InputDecoration(
-                                labelText: 'Shop name',
+                              decoration: InputDecoration(
+                                labelText: l10n.webShopName,
                               ),
                             ),
                             const SizedBox(height: 12),
                             TextField(
                               controller: _addressCtrl,
-                              decoration: const InputDecoration(
-                                labelText: 'Address',
-                                hintText: 'Enter the shop address',
+                              decoration: InputDecoration(
+                                labelText: l10n.webAddress,
+                                hintText: l10n.webAddressHint,
                               ),
                             ),
                             const SizedBox(height: 12),
                             TextField(
                               enabled: false,
                               decoration: InputDecoration(
-                                labelText: 'Currency',
-                                hintText:
-                                    '₹ Indian rupee (${widget.controller.settings.currencyCode})',
+                                labelText: l10n.webCurrency,
+                                hintText: l10n.webCurrencyValue(
+                                  widget.controller.settings.currencyCode,
+                                ),
                               ),
                             ),
                             const SizedBox(height: 12),
                             TextField(
                               controller: _taxCtrl,
                               keyboardType: TextInputType.number,
-                              decoration: const InputDecoration(
-                                labelText: 'Tax rate (%)',
+                              decoration: InputDecoration(
+                                labelText: l10n.webTaxRatePercent,
                                 suffixText: '%',
                               ),
                             ),
@@ -195,14 +199,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Receipts',
+                              l10n.webReceipts,
                               style: theme.textTheme.titleMedium,
                             ),
                             const SizedBox(height: 12),
                             TextField(
                               controller: _footerCtrl,
-                              decoration: const InputDecoration(
-                                labelText: 'Receipt footer',
+                              decoration: InputDecoration(
+                                labelText: l10n.webReceiptFooter,
                               ),
                             ),
                           ],
@@ -223,23 +227,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Inventory & kiosk defaults',
+                              l10n.webInventoryKioskDefaults,
                               style: theme.textTheme.titleMedium,
                             ),
                             const SizedBox(height: 12),
                             TextField(
                               controller: _thresholdCtrl,
                               keyboardType: TextInputType.number,
-                              decoration: const InputDecoration(
-                                labelText: 'Default low-stock threshold',
+                              decoration: InputDecoration(
+                                labelText: l10n.webLowStockThreshold,
                               ),
                             ),
                             const SizedBox(height: 12),
                             TextField(
                               controller: _idleLockCtrl,
                               keyboardType: TextInputType.number,
-                              decoration: const InputDecoration(
-                                labelText: 'Kiosk idle lock (minutes)',
+                              decoration: InputDecoration(
+                                labelText: l10n.webKioskIdleLockMinutes,
                               ),
                             ),
                           ],
@@ -254,20 +258,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Devices',
+                              l10n.webDevices,
                               style: theme.textTheme.titleMedium,
                             ),
                             const SizedBox(height: 12),
                             _DeviceRow(
-                              name: 'Counter 1 kiosk',
-                              detail: 'Windows · last seen now',
+                              name: l10n.webCounter1Kiosk,
+                              detail: l10n.webCounter1KioskDetail,
+                              statusLabel: l10n.commonConnected,
                               badgeColor: extra.successContainer,
                               badgeTextColor: extra.success,
                             ),
                             const Divider(),
                             _DeviceRow(
-                              name: 'USB barcode scanner',
-                              detail: 'Works as a keyboard · no setup',
+                              name: l10n.webUsbScanner,
+                              detail: l10n.webUsbScannerDetail,
+                              statusLabel: l10n.commonConnected,
                               badgeColor: extra.successContainer,
                               badgeTextColor: extra.success,
                             ),
@@ -290,12 +296,14 @@ class _DeviceRow extends StatelessWidget {
   const _DeviceRow({
     required this.name,
     required this.detail,
+    required this.statusLabel,
     required this.badgeColor,
     required this.badgeTextColor,
   });
 
   final String name;
   final String detail;
+  final String statusLabel;
   final Color badgeColor;
   final Color badgeTextColor;
 
@@ -327,7 +335,7 @@ class _DeviceRow extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(
-              'Connected',
+              statusLabel,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: badgeTextColor,
                 fontWeight: FontWeight.w500,

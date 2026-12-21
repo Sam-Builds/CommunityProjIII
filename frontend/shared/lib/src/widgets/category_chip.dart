@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/generated/app_localizations.dart';
 import '../models/category.dart';
 
 class CategoryChip extends StatelessWidget {
@@ -54,7 +55,7 @@ class CategoryFilterRow extends StatelessWidget {
       child: Row(
         children: [
           CategoryChip(
-            label: 'All',
+            label: AppLocalizations.of(context)?.commonAll ?? 'All',
             selected: selectedCategoryId == null,
             onSelected: () => onSelected(null),
           ),

@@ -21,12 +21,18 @@ class _SalesScreenState extends State<SalesScreen> {
   String? _cashierFilter;
 
   void _showBillDetails(Sale sale) {
+    final l10n = context.l10n;
     showDialog<void>(
       context: context,
       builder: (ctx) {
         final theme = Theme.of(ctx);
         return AlertDialog(
-          title: Text('Bill ${sale.billNumber} · ${sale.paymentMethod.label}'),
+          title: Text(
+            l10n.webBillDialogTitle(
+              sale.billNumber,
+              sale.paymentMethod.localizedLabel(l10n),
+            ),
+          ),
           content: SizedBox(
             width: 460,
             child: Column(
@@ -34,7 +40,10 @@ class _SalesScreenState extends State<SalesScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Cashier: ${sale.cashierName} · Status: ${sale.status.label}',
+                  l10n.webBillDialogSubtitle(
+                    sale.cashierName,
+                    sale.status.localizedLabel(l10n),
+                  ),
                   style: theme.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 12),
@@ -64,7 +73,7 @@ class _SalesScreenState extends State<SalesScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Total', style: theme.textTheme.titleMedium),
+                    Text(l10n.kioskTotal, style: theme.textTheme.titleMedium),
                     Text(
                       MoneyFormatter.formatPaise(sale.totalPaise),
                       style: theme.textTheme.titleMedium,
@@ -77,7 +86,7 @@ class _SalesScreenState extends State<SalesScreen> {
           actions: [
             FilledButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: const Text('Close'),
+              child: Text(l10n.commonClose),
             ),
           ],
         );
@@ -90,6 +99,7 @@ class _SalesScreenState extends State<SalesScreen> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final extra = context.shopColors;
+    final l10n = context.l10n;
     final allSales = widget.controller.sales;
 
     final cashiers = allSales.map((s) => s.cashierName).toSet().toList()..sort();
@@ -132,10 +142,10 @@ class _SalesScreenState extends State<SalesScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Sales', style: theme.textTheme.headlineMedium),
+                  Text(l10n.navSales, style: theme.textTheme.headlineMedium),
                   const SizedBox(height: 2),
                   Text(
-                    'Every bill from the kiosk and portal',
+                    l10n.webSalesSubtitle,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
@@ -149,13 +159,13 @@ class _SalesScreenState extends State<SalesScreen> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
-                        'Exported CSV (${csv.split('\n').length - 2} bills).',
+                        l10n.webCsvExported(csv.split('\n').length - 2),
                       ),
                     ),
                   );
                 },
                 icon: const Icon(Symbols.download, size: 18),
-                label: const Text('Export CSV'),
+                label: Text(l10n.commonExportCsv),
               ),
             ],
           ),
@@ -166,29 +176,29 @@ class _SalesScreenState extends State<SalesScreen> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               CategoryChip(
-                label: 'All dates',
+                label: l10n.webAllDates,
                 selected: _daysFilter == 0,
                 onSelected: () => setState(() => _daysFilter = 0),
               ),
               CategoryChip(
-                label: 'Today',
+                label: l10n.commonToday,
                 selected: _daysFilter == 1,
                 onSelected: () => setState(() => _daysFilter = 1),
               ),
               CategoryChip(
-                label: '7 days',
+                label: l10n.commonDaysCount(7),
                 selected: _daysFilter == 7,
                 onSelected: () => setState(() => _daysFilter = 7),
               ),
               const SizedBox(width: 12),
               CategoryChip(
-                label: 'All payments',
+                label: l10n.webAllPayments,
                 selected: _paymentFilter == null,
                 onSelected: () => setState(() => _paymentFilter = null),
               ),
               for (final method in PaymentMethod.values)
                 CategoryChip(
-                  label: method.label,
+                  label: method.localizedLabel(l10n),
                   selected: _paymentFilter == method,
                   onSelected: () => setState(() => _paymentFilter = method),
                 ),
@@ -198,11 +208,11 @@ class _SalesScreenState extends State<SalesScreen> {
                   width: 180,
                   child: DropdownButtonFormField<String?>(
                     initialValue: _cashierFilter,
-                    decoration: const InputDecoration(labelText: 'Cashier'),
+                    decoration: InputDecoration(labelText: l10n.webColCashier),
                     items: [
-                      const DropdownMenuItem<String?>(
+                      DropdownMenuItem<String?>(
                         value: null,
-                        child: Text('All cashiers'),
+                        child: Text(l10n.webAllCashiers),
                       ),
                       for (final c in cashiers)
                         DropdownMenuItem<String?>(value: c, child: Text(c)),
@@ -218,37 +228,40 @@ class _SalesScreenState extends State<SalesScreen> {
             children: [
               Expanded(
                 child: KpiCard(
-                  title: 'Total sales',
+                  title: l10n.webTotalSales,
                   value: MoneyFormatter.formatPaise(totalPaise),
-                  subtitle: 'From ${completed.length} bills',
+                  subtitle: l10n.webFromBills(
+                    l10n.commonBillCount(completed.length),
+                  ),
                   subtitleColor: extra.success,
                 ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: KpiCard(
-                  title: 'Average bill',
+                  title: l10n.webAverageBill,
                   value: MoneyFormatter.formatPaise(avgPaise),
-                  subtitle: 'Completed bills',
+                  subtitle: l10n.webCompletedBills,
                   subtitleColor: extra.success,
                 ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: KpiCard(
-                  title: 'Cash share',
+                  title: l10n.webCashShare,
                   value: '$cashSharePct%',
-                  subtitle:
-                      'Cash: ${MoneyFormatter.formatPaise(cashOnlyPaise)}',
+                  subtitle: l10n.webCashShareDetail(
+                    MoneyFormatter.formatPaise(cashOnlyPaise),
+                  ),
                   subtitleColor: extra.success,
                 ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: KpiCard(
-                  title: 'Voided / refunds',
+                  title: l10n.webVoidedRefunds,
                   value: MoneyFormatter.formatPaise(refundedPaise),
-                  subtitle: 'Excluded from totals',
+                  subtitle: l10n.webExcludedFromTotals,
                   subtitleColor: scheme.onSurfaceVariant,
                 ),
               ),
@@ -261,31 +274,31 @@ class _SalesScreenState extends State<SalesScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Bills', style: theme.textTheme.titleMedium),
+                  Text(l10n.webBills, style: theme.textTheme.titleMedium),
                   const SizedBox(height: 4),
                   Text(
-                    'Click a bill to see its items and payment',
+                    l10n.webBillsHint,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(height: 12),
                   if (filtered.isEmpty)
-                    const EmptyState(
-                      title: 'No bills match your filters',
+                    EmptyState(
+                      title: l10n.webNoBillsMatch,
                       icon: Symbols.receipt_long,
                     )
                   else
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: DataTable(
-                        columns: const [
-                          DataColumn(label: Text('Bill')),
-                          DataColumn(label: Text('Cashier')),
-                          DataColumn(label: Text('Items')),
-                          DataColumn(label: Text('Payment')),
-                          DataColumn(label: Text('Status')),
-                          DataColumn(label: Text('Total')),
+                        columns: [
+                          DataColumn(label: Text(l10n.webColBill)),
+                          DataColumn(label: Text(l10n.webColCashier)),
+                          DataColumn(label: Text(l10n.webColItems)),
+                          DataColumn(label: Text(l10n.webColPayment)),
+                          DataColumn(label: Text(l10n.webColStatus)),
+                          DataColumn(label: Text(l10n.webColTotal)),
                         ],
                         rows: [
                           for (final s in filtered)
@@ -299,8 +312,12 @@ class _SalesScreenState extends State<SalesScreen> {
                                     '${s.lines.fold<int>(0, (sum, l) => sum + l.quantity)}',
                                   ),
                                 ),
-                                DataCell(Text(s.paymentMethod.label)),
-                                DataCell(Text(s.status.label)),
+                                DataCell(
+                                  Text(s.paymentMethod.localizedLabel(l10n)),
+                                ),
+                                DataCell(
+                                  Text(s.status.localizedLabel(l10n)),
+                                ),
                                 DataCell(
                                   Text(MoneyFormatter.formatPaise(s.totalPaise)),
                                 ),

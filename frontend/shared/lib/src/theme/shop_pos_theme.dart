@@ -88,6 +88,7 @@ abstract final class ShopPosButtonStyles {
       foregroundColor: scheme.onPrimary,
       textStyle: const TextStyle(
         fontFamily: 'Roboto',
+        fontFamilyFallback: ['NotoSansKannada'],
         fontSize: 20,
         fontWeight: FontWeight.w500,
       ),
@@ -157,6 +158,7 @@ abstract final class ShopPosTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: scheme.surface,
       fontFamily: 'Roboto',
+      fontFamilyFallback: const ['NotoSansKannada'],
       textTheme: textTheme,
       extensions: [extraColors],
       iconTheme: IconThemeData(
@@ -225,39 +227,46 @@ abstract final class ShopPosTheme {
   }
 
   static TextTheme _textTheme(ColorScheme scheme) {
+    const fallback = ['NotoSansKannada'];
     return TextTheme(
       headlineMedium: TextStyle(
         fontFamily: 'Roboto',
+        fontFamilyFallback: fallback,
         fontSize: 28,
         fontWeight: FontWeight.w500,
         color: scheme.onSurface,
       ),
       titleLarge: TextStyle(
         fontFamily: 'Roboto',
+        fontFamilyFallback: fallback,
         fontSize: 22,
         fontWeight: FontWeight.w500,
         color: scheme.onSurface,
       ),
       titleMedium: TextStyle(
         fontFamily: 'Roboto',
+        fontFamilyFallback: fallback,
         fontSize: 16,
         fontWeight: FontWeight.w500,
         color: scheme.onSurface,
       ),
       bodyLarge: TextStyle(
         fontFamily: 'Roboto',
+        fontFamilyFallback: fallback,
         fontSize: 16,
         fontWeight: FontWeight.w400,
         color: scheme.onSurface,
       ),
       bodyMedium: TextStyle(
         fontFamily: 'Roboto',
+        fontFamilyFallback: fallback,
         fontSize: 14,
         fontWeight: FontWeight.w400,
         color: scheme.onSurface,
       ),
       labelLarge: TextStyle(
         fontFamily: 'Roboto',
+        fontFamilyFallback: fallback,
         fontSize: 14,
         fontWeight: FontWeight.w500,
         color: scheme.onSurface,

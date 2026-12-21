@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import '../l10n/generated/app_localizations.dart';
 import '../models/sale.dart';
 import '../utils/money_formatter.dart';
 
@@ -48,14 +49,18 @@ class SaleLineRow extends StatelessWidget {
                 if (onDecrement != null)
                   IconButton(
                     onPressed: onDecrement,
-                    tooltip: 'Decrease quantity',
+                    tooltip:
+                        AppLocalizations.of(context)?.tooltipDecreaseQty ??
+                        'Decrease quantity',
                     icon: const Icon(Symbols.remove, size: 24),
                   ),
                 Text('${line.quantity}', style: theme.textTheme.titleMedium),
                 if (onIncrement != null)
                   IconButton(
                     onPressed: onIncrement,
-                    tooltip: 'Increase quantity',
+                    tooltip:
+                        AppLocalizations.of(context)?.tooltipIncreaseQty ??
+                        'Increase quantity',
                     icon: const Icon(Symbols.add, size: 24),
                   ),
               ],
@@ -69,7 +74,9 @@ class SaleLineRow extends StatelessWidget {
             const SizedBox(width: 4),
             IconButton(
               onPressed: onRemove,
-              tooltip: 'Remove item',
+              tooltip:
+                  AppLocalizations.of(context)?.tooltipRemoveItem ??
+                  'Remove item',
               icon: const Icon(Symbols.delete, size: 24),
             ),
           ],

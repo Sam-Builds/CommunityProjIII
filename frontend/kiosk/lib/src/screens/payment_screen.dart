@@ -8,11 +8,13 @@ class PaymentScreen extends StatefulWidget {
   const PaymentScreen({
     super.key,
     required this.controller,
+    this.localeController,
     required this.onBackToSale,
     required this.onSaleCompleted,
   });
 
   final KioskController controller;
+  final LocaleController? localeController;
   final VoidCallback onBackToSale;
   final ValueChanged<Sale> onSaleCompleted;
 
@@ -59,7 +61,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       }
     } on ApiException catch (e) {
       if (mounted) {
-        setState(() => _error = e.message);
+        setState(() => _error = ApiErrorLocalizer.localize(context.l10n, e));
       }
     } finally {
       if (mounted) {
@@ -72,6 +74,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final ctrl = widget.controller;
     final totalDue = ctrl.totalDuePaise;
     final changeDue =
@@ -86,7 +89,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
         children: [
           KioskTopBar(
             controller: ctrl,
-            breadcrumb: 'Payment',
+            localeController: widget.localeController,
+            breadcrumb: l10n.kioskPaymentTitle,
             onBack: widget.onBackToSale,
           ),
           Expanded(
@@ -101,7 +105,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'How is the customer paying?',
+                          l10n.kioskHowPaying,
                           style: theme.textTheme.titleLarge,
                         ),
                         const SizedBox(height: 16),
@@ -113,7 +117,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           childAspectRatio: 3.4,
                           children: [
                             _PaymentTile(
-                              label: 'Cash',
+                              label: l10n.paymentCash,
                               icon: Symbols.payments,
                               selected: _selected == KioskPaymentOption.cash,
                               onTap: () => setState(
@@ -121,7 +125,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                               ),
                             ),
                             _PaymentTile(
-                              label: 'Card',
+                              label: l10n.paymentCard,
                               icon: Symbols.credit_card,
                               selected: _selected == KioskPaymentOption.card,
                               onTap: () => setState(
@@ -129,7 +133,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                               ),
                             ),
                             _PaymentTile(
-                              label: 'UPI',
+                              label: l10n.paymentUpi,
                               icon: Symbols.qr_code_2,
                               selected: _selected == KioskPaymentOption.upi,
                               onTap: () => setState(
@@ -137,7 +141,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                               ),
                             ),
                             _PaymentTile(
-                              label: 'Other',
+                              label: l10n.paymentOther,
                               icon: Symbols.more_horiz,
                               selected: _selected == KioskPaymentOption.other,
                               onTap: () => setState(
@@ -149,7 +153,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                         if (_selected == KioskPaymentOption.cash) ...[
                           const SizedBox(height: 20),
                           Text(
-                            'Amount tendered',
+                            l10n.kioskAmountTendered,
                             style: theme.textTheme.bodyMedium,
                           ),
                           const SizedBox(height: 8),
@@ -158,7 +162,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                             runSpacing: 8,
                             children: [
                               ActionChip(
-                                label: const Text('Exact'),
+                                label: Text(l10n.kioskExact),
                                 backgroundColor: scheme.primaryContainer,
                                 labelStyle: theme.textTheme.labelLarge
                                     ?.copyWith(color: scheme.onPrimaryContainer),
@@ -206,7 +210,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Amount due',
+                              l10n.kioskAmountDue,
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: scheme.onSurfaceVariant,
                               ),
@@ -222,7 +226,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                             ),
                             if (_selected == KioskPaymentOption.cash) ...[
                               Text(
-                                'Tendered',
+                                l10n.kioskTendered,
                                 style: theme.textTheme.bodyMedium,
                               ),
                               const SizedBox(height: 6),
@@ -236,7 +240,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                               ),
                               const SizedBox(height: 16),
                               Text(
-                                'Change due',
+                                l10n.kioskChangeDue,
                                 style: theme.textTheme.bodyMedium?.copyWith(
                                   color: scheme.onSurfaceVariant,
                                 ),
@@ -266,8 +270,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                 onPressed: canComplete ? _completeSale : null,
                                 child: Text(
                                   _submitting
-                                      ? 'Completing...'
-                                      : 'Complete sale',
+                                      ? l10n.kioskCompleting
+                                      : l10n.kioskCompleteSale,
                                 ),
                               ),
                             ),

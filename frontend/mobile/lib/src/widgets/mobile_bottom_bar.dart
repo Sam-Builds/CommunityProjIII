@@ -26,25 +26,26 @@ class MobileBottomBar extends StatelessWidget {
     int selectedIndex = destinations.indexOf(currentRoute);
     if (selectedIndex < 0) selectedIndex = 0;
 
+    final l10n = context.l10n;
     return NavigationBar(
       selectedIndex: selectedIndex,
       onDestinationSelected: (i) => onNavigate(destinations[i]),
-      destinations: const [
+      destinations: [
         NavigationDestination(
-          icon: Icon(Symbols.home, size: 24),
-          label: 'Home',
+          icon: const Icon(Symbols.home, size: 24),
+          label: l10n.commonHome,
         ),
         NavigationDestination(
-          icon: Icon(Symbols.barcode_scanner, size: 24),
-          label: 'Scan',
+          icon: const Icon(Symbols.barcode_scanner, size: 24),
+          label: l10n.commonScan,
         ),
         NavigationDestination(
-          icon: Icon(Symbols.search, size: 24),
-          label: 'Search',
+          icon: const Icon(Symbols.search, size: 24),
+          label: l10n.commonSearch,
         ),
         NavigationDestination(
-          icon: Icon(Symbols.settings, size: 24),
-          label: 'Settings',
+          icon: const Icon(Symbols.settings, size: 24),
+          label: l10n.commonSettings,
         ),
       ],
     );

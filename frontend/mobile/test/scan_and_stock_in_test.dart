@@ -123,6 +123,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ShopPosTheme.light(),
         home: ScanScreen(
           controller: ctrl,
@@ -165,6 +167,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ShopPosTheme.light(),
         home: StockInScreen(
           controller: ctrl,

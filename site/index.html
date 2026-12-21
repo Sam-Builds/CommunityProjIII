@@ -11,11 +11,14 @@
     <div class="topbar-inner">
       <div class="brand">Shop POS</div>
       <nav class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#demo">Live Demo</a>
-        <a href="#impact">Field Survey</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#demo" data-i18n="navDemo">Live Demo</a>
+        <a href="#impact" data-i18n="navImpact">Field Survey</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+        <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language">
+          <strong>English</strong> / ಕನ್ನಡ
+        </button>
       </nav>
     </div>
   </header>
@@ -23,15 +26,15 @@
   <main>
     <section class="container hero">
       <div>
-        <span class="pill">Course Societal Project</span>
-        <h1>Fast counter billing, stock tracking, and audit trails for small shops.</h1>
-        <p class="muted">
+        <span class="pill" data-i18n="heroPill">Course Societal Project</span>
+        <h1 data-i18n="heroTitle">Fast counter billing, stock tracking, and audit trails for small shops.</h1>
+        <p class="muted" data-i18n="heroSubtitle">
           Shop POS pairs a local ASP.NET Core &amp; SQLite server with a full-screen counter kiosk,
           a role-aware web portal, and a mobile stock &amp; price-check app.
         </p>
         <div class="actions">
-          <a class="btn btn-primary" href="#demo">Try Read-Only Demo</a>
-          <a class="btn btn-outlined" href="#features">Explore Screens</a>
+          <a class="btn btn-primary" href="#demo" data-i18n="heroTryDemo">Try Read-Only Demo</a>
+          <a class="btn btn-outlined" href="#features" data-i18n="heroExplore">Explore Screens</a>
         </div>
       </div>
       <div class="card">
@@ -40,41 +43,41 @@
     </section>
 
     <section id="features" class="container">
-      <h2>Built for every role in the shop</h2>
-      <p class="muted">One shared Material 3 design system across counter kiosk, web portal, and mobile.</p>
+      <h2 data-i18n="featuresTitle">Built for every role in the shop</h2>
+      <p class="muted" data-i18n="featuresSubtitle">One shared Material 3 design system across counter kiosk, web portal, and mobile.</p>
       <div class="grid-4" style="margin-top: 20px;">
         <div class="card">
-          <h3>Counter Kiosk</h3>
-          <p class="muted">USB barcode scanning, hold/resume bills, manager-PIN discount guard, shift cash drawer reconciliation, and Cash/Card/UPI/Other payments.</p>
+          <h3 data-i18n="cardKioskTitle">Counter Kiosk</h3>
+          <p class="muted" data-i18n="cardKioskBody">USB barcode scanning, hold/resume bills, manager-PIN discount guard, shift cash drawer reconciliation, and Cash/Card/UPI/Other payments.</p>
           <img class="screenshot" src="assets/kiosk-sale.png" alt="Kiosk Sale Screen">
         </div>
         <div class="card">
-          <h3>Mobile Inventory</h3>
-          <p class="muted">Camera barcode scanning, instant stock-in with offline caching, low-stock alerts, and cashier price check.</p>
+          <h3 data-i18n="cardMobileTitle">Mobile Inventory</h3>
+          <p class="muted" data-i18n="cardMobileBody">Camera barcode scanning, instant stock-in with offline caching, low-stock alerts, and cashier price check.</p>
           <img class="screenshot" src="assets/mobile-home.png" alt="Mobile Inventory Home">
         </div>
         <div class="card">
-          <h3>Web Portal</h3>
-          <p class="muted">Manage products, categories, stock adjustments, user roles, shop settings, and full audit logs.</p>
+          <h3 data-i18n="cardWebTitle">Web Portal</h3>
+          <p class="muted" data-i18n="cardWebBody">Manage products, categories, stock adjustments, user roles, shop settings, and full audit logs.</p>
           <img class="screenshot" src="assets/web-products.png" alt="Web Portal Products">
         </div>
         <div class="card">
-          <h3>Sales &amp; Reports</h3>
-          <p class="muted">Daily revenue charts, top products, stock valuation, and Cash vs Card/UPI/Other breakdowns.</p>
+          <h3 data-i18n="cardReportsTitle">Sales &amp; Reports</h3>
+          <p class="muted" data-i18n="cardReportsBody">Daily revenue charts, top products, stock valuation, and Cash vs Card/UPI/Other breakdowns.</p>
           <img class="screenshot" src="assets/web-sales.png" alt="Web Portal Sales">
         </div>
       </div>
     </section>
 
     <section id="demo" class="container">
-      <h2>Interactive Web Portal Demo</h2>
-      <div class="demo-banner">
+      <h2 data-i18n="demoTitle">Interactive Web Portal Demo</h2>
+      <div class="demo-banner" data-i18n="demoBanner">
         Read-Only Demo (Mock Data) — This preview runs entirely in your browser and is not connected to a live Shop POS server.
       </div>
       <div class="card">
         <div class="demo-controls">
-          <input id="demo-search" class="input" type="search" placeholder="Search by product name or SKU">
-          <button class="chip active" data-category="All">All</button>
+          <input id="demo-search" class="input" type="search" data-i18n-placeholder="demoSearchPlaceholder" placeholder="Search by product name or SKU">
+          <button class="chip active" data-category="All" data-i18n="catAll">All</button>
           <button class="chip" data-category="Grocery">Grocery</button>
           <button class="chip" data-category="Beverages">Beverages</button>
           <button class="chip" data-category="Dairy">Dairy</button>
@@ -84,13 +87,13 @@
           <table>
             <thead>
               <tr>
-                <th>Product</th>
-                <th>SKU</th>
-                <th>Category</th>
-                <th>Cost</th>
-                <th>Price</th>
-                <th>Stock</th>
-                <th>Status</th>
+                <th data-i18n="colProduct">Product</th>
+                <th data-i18n="colSku">SKU</th>
+                <th data-i18n="colCategory">Category</th>
+                <th data-i18n="colCost">Cost</th>
+                <th data-i18n="colPrice">Price</th>
+                <th data-i18n="colStock">Stock</th>
+                <th data-i18n="colStatus">Status</th>
               </tr>
             </thead>
             <tbody id="demo-tbody"></tbody>
@@ -100,15 +103,15 @@
     </section>
 
     <section id="impact" class="container">
-      <h2>How it helps small shops</h2>
+      <h2 data-i18n="impactTitle">How it helps small shops</h2>
       <div class="grid-2" style="margin-top: 16px;">
         <div class="card">
-          <h3>Who it is for</h3>
-          <p class="muted">Neighborhood kirana stores, mini-marts, and small electronics/general shops that need fast counter billing on affordable Linux/Windows hardware without monthly SaaS lock-in.</p>
+          <h3 data-i18n="impactWhoTitle">Who it is for</h3>
+          <p class="muted" data-i18n="impactWhoBody">Neighborhood kirana stores, mini-marts, and small electronics/general shops that need fast counter billing on affordable Linux/Windows hardware without monthly SaaS lock-in.</p>
         </div>
         <div class="card">
-          <h3>Field Survey Results</h3>
-          <p class="muted">
+          <h3 data-i18n="impactSurveyTitle">Field Survey Results</h3>
+          <p class="muted" data-i18n="impactSurveyBody">
             [PLACEHOLDER: Insert number of shops surveyed, key pain points observed (e.g. manual stock counts, billing delays, price lookup errors), and post-demo feedback from shopkeepers.]
           </p>
         </div>
@@ -116,32 +119,32 @@
     </section>
 
     <section id="about" class="container">
-      <h2>About the Project</h2>
+      <h2 data-i18n="aboutTitle">About the Project</h2>
       <div class="card">
-        <p><strong>Course:</strong> [PLACEHOLDER: Course Name — 3rd Semester Community / Societal Project]</p>
-        <p><strong>Team Members:</strong> [PLACEHOLDER: Add team member names and roles]</p>
-        <p><strong>Repository:</strong> <a href="https://github.com/OWNER/communityproj3rdsem">https://github.com/OWNER/communityproj3rdsem</a></p>
+        <p><strong data-i18n="aboutCourseLabel">Course:</strong> <span data-i18n="aboutCourseValue">[PLACEHOLDER: Course Name — 3rd Semester Community / Societal Project]</span></p>
+        <p><strong data-i18n="aboutTeamLabel">Team Members:</strong> <span data-i18n="aboutTeamValue">[PLACEHOLDER: Add team member names and roles]</span></p>
+        <p><strong data-i18n="aboutRepoLabel">Repository:</strong> <a href="https://github.com/OWNER/communityproj3rdsem">https://github.com/OWNER/communityproj3rdsem</a></p>
       </div>
     </section>
 
     <section id="contact" class="container">
-      <h2>Contact &amp; Feedback</h2>
+      <h2 data-i18n="contactTitle">Contact &amp; Feedback</h2>
       <div class="card">
-        <p class="muted" style="margin-top: 0;">
-          To activate this form on GitHub Pages, create a free form at <a href="https://formspree.io">formspree.io</a>
-          and replace <code>[PLACEHOLDER: FORMSPREE_FORM_ID]</code> in the form <code>action</code> URL below with your Formspree ID.
+        <p class="muted" style="margin-top: 0;" data-i18n="contactNote">
+          To activate this form on GitHub Pages, create a free form at formspree.io
+          and replace [PLACEHOLDER: FORMSPREE_FORM_ID] in the form action URL below with your Formspree ID.
         </p>
         <form class="form-grid" action="https://formspree.io/f/[PLACEHOLDER: FORMSPREE_FORM_ID]" method="POST">
-          <input class="input" type="text" name="name" placeholder="Your name" required>
-          <input class="input" type="email" name="email" placeholder="Your email" required>
-          <textarea class="input" name="message" placeholder="Feedback or shop inquiry" required></textarea>
-          <button class="btn btn-primary" type="submit">Send feedback</button>
+          <input class="input" type="text" name="name" data-i18n-placeholder="contactNamePlaceholder" placeholder="Your name" required>
+          <input class="input" type="email" name="email" data-i18n-placeholder="contactEmailPlaceholder" placeholder="Your email" required>
+          <textarea class="input" name="message" data-i18n-placeholder="contactMsgPlaceholder" placeholder="Feedback or shop inquiry" required></textarea>
+          <button class="btn btn-primary" type="submit" data-i18n="contactSubmit">Send feedback</button>
         </form>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer data-i18n="footerText">
     Shop POS · Built with ASP.NET Core, SQLite, and Flutter
   </footer>
   <script src="demo.js"></script>

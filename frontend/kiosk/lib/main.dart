@@ -29,6 +29,8 @@ void main(List<String> args) {
   );
 
   late final KioskController controller;
+  final localeController = LocaleController();
+  unawaited(localeController.load());
   final apiClient = ApiClient(
     baseUrl: baseUrl,
     onUnauthorized: () => controller.signOut(),
@@ -38,16 +40,23 @@ void main(List<String> args) {
     capabilities: capabilities,
   );
 
-  runApp(ShopPosKioskApp(controller: controller));
+  runApp(
+    ShopPosKioskApp(
+      controller: controller,
+      localeController: localeController,
+    ),
+  );
 }
 
 class ShopPosKioskApp extends StatefulWidget {
   const ShopPosKioskApp({
     super.key,
     required this.controller,
+    this.localeController,
   });
 
   final KioskController controller;
+  final LocaleController? localeController;
 
   @override
   State<ShopPosKioskApp> createState() => _ShopPosKioskAppState();
@@ -57,10 +66,16 @@ class _ShopPosKioskAppState extends State<ShopPosKioskApp> {
   String _currentRoute = AppRoutes.kioskSale;
   Sale? _completedSale;
   Timer? _idleTimer;
+  late final LocaleController _localeController =
+      widget.localeController ?? LocaleController();
+  late final bool _ownsLocaleController = widget.localeController == null;
 
   @override
   void initState() {
     super.initState();
+    if (_ownsLocaleController) {
+      unawaited(_localeController.load());
+    }
     widget.controller.addListener(_onControllerChanged);
     _resetIdleTimer();
   }
@@ -69,6 +84,9 @@ class _ShopPosKioskAppState extends State<ShopPosKioskApp> {
   void dispose() {
     _idleTimer?.cancel();
     widget.controller.removeListener(_onControllerChanged);
+    if (_ownsLocaleController) {
+      _localeController.dispose();
+    }
     super.dispose();
   }
 
@@ -103,26 +121,35 @@ class _ShopPosKioskAppState extends State<ShopPosKioskApp> {
 
     Widget home;
     if (ctrl.session == null) {
-      home = KioskLoginScreen(controller: ctrl);
+      home = KioskLoginScreen(
+        controller: ctrl,
+        localeController: _localeController,
+      );
     } else if (ctrl.isPinLocked) {
-      home = PinLockScreen(controller: ctrl);
+      home = PinLockScreen(
+        controller: ctrl,
+        localeController: _localeController,
+      );
     } else {
       switch (_currentRoute) {
         case AppRoutes.shift:
           home = ShiftScreen(
             controller: ctrl,
+            localeController: _localeController,
             onBackToSale: () => _navigate(AppRoutes.kioskSale),
           );
           break;
         case AppRoutes.heldSales:
           home = HeldSalesScreen(
             controller: ctrl,
+            localeController: _localeController,
             onBackToSale: () => _navigate(AppRoutes.kioskSale),
           );
           break;
         case AppRoutes.payment:
           home = PaymentScreen(
             controller: ctrl,
+            localeController: _localeController,
             onBackToSale: () => _navigate(AppRoutes.kioskSale),
             onSaleCompleted: (sale) {
               _completedSale = sale;
@@ -135,6 +162,7 @@ class _ShopPosKioskAppState extends State<ShopPosKioskApp> {
           if (sale == null) {
             home = SaleScreen(
               controller: ctrl,
+              localeController: _localeController,
               onCheckout: () => _navigate(AppRoutes.payment),
               onOpenHeldSales: () => _navigate(AppRoutes.heldSales),
               onOpenShift: () => _navigate(AppRoutes.shift),
@@ -143,6 +171,7 @@ class _ShopPosKioskAppState extends State<ShopPosKioskApp> {
           } else {
             home = ReceiptScreen(
               sale: sale,
+              localeController: _localeController,
               onNewSale: () {
                 _completedSale = null;
                 _navigate(AppRoutes.kioskSale);
@@ -153,6 +182,7 @@ class _ShopPosKioskAppState extends State<ShopPosKioskApp> {
         case AppRoutes.settings:
           home = KioskSettingsScreen(
             controller: ctrl,
+            localeController: _localeController,
             onBack: () => _navigate(AppRoutes.kioskSale),
           );
           break;
@@ -160,6 +190,7 @@ class _ShopPosKioskAppState extends State<ShopPosKioskApp> {
         default:
           home = SaleScreen(
             controller: ctrl,
+            localeController: _localeController,
             onCheckout: () => _navigate(AppRoutes.payment),
             onOpenHeldSales: () => _navigate(AppRoutes.heldSales),
             onOpenShift: () => _navigate(AppRoutes.shift),
@@ -171,12 +202,20 @@ class _ShopPosKioskAppState extends State<ShopPosKioskApp> {
 
     return Listener(
       onPointerDown: (_) => _resetIdleTimer(),
-      child: MaterialApp(
-        title: 'Shop POS Kiosk',
-        debugShowCheckedModeBanner: !ctrl.capabilities.isKiosk,
-        theme: ShopPosTheme.light(),
-        darkTheme: ShopPosTheme.dark(),
-        home: home,
+      child: AnimatedBuilder(
+        animation: _localeController,
+        builder: (context, _) {
+          return MaterialApp(
+            title: 'Shop POS',
+            debugShowCheckedModeBanner: !ctrl.capabilities.isKiosk,
+            locale: _localeController.locale,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            theme: ShopPosTheme.light(),
+            darkTheme: ShopPosTheme.dark(),
+            home: home,
+          );
+        },
       ),
     );
   }

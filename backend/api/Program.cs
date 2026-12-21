@@ -139,7 +139,7 @@ app.UseAuthorization();
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
 app.MapControllers();
-app.MapFallback("/api/{**catchall}", () => Results.NotFound(new { error = "API endpoint not found." }));
+app.MapFallback("/api/{**catchall}", () => Results.NotFound(new ApiError("ENDPOINT_NOT_FOUND", "API endpoint not found.")));
 
 app.Run();
 

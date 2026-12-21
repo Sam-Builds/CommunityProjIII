@@ -37,6 +37,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final q = _queryCtrl.text.trim().toLowerCase();
 
     final filtered = widget.controller.products.where((p) {
@@ -53,10 +54,10 @@ class _SearchScreenState extends State<SearchScreen> {
       appBar: AppBar(
         leading: IconButton(
           onPressed: widget.onBack,
-          tooltip: 'Back',
+          tooltip: l10n.commonBack,
           icon: const Icon(Symbols.arrow_back, size: 24),
         ),
-        title: const Text('Search'),
+        title: Text(l10n.commonSearch),
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -64,9 +65,9 @@ class _SearchScreenState extends State<SearchScreen> {
           OfflineBanner(controller: widget.controller),
           TextField(
             controller: _queryCtrl,
-            decoration: const InputDecoration(
-              hintText: 'Search by name, SKU or barcode',
-              prefixIcon: Icon(Symbols.search, size: 22),
+            decoration: InputDecoration(
+              hintText: l10n.webSearchProductsHint,
+              prefixIcon: const Icon(Symbols.search, size: 22),
             ),
             onChanged: (_) => setState(() {}),
           ),
@@ -76,27 +77,27 @@ class _SearchScreenState extends State<SearchScreen> {
             child: Row(
               children: [
                 CategoryChip(
-                  label: 'All',
+                  label: l10n.commonAll,
                   selected: _statusFilter == null,
                   onSelected: () => setState(() => _statusFilter = null),
                 ),
                 const SizedBox(width: 8),
                 CategoryChip(
-                  label: 'In stock',
+                  label: l10n.statusInStock,
                   selected: _statusFilter == StockStatus.inStock,
                   onSelected: () =>
                       setState(() => _statusFilter = StockStatus.inStock),
                 ),
                 const SizedBox(width: 8),
                 CategoryChip(
-                  label: 'Low',
+                  label: l10n.mobileFilterLow,
                   selected: _statusFilter == StockStatus.lowStock,
                   onSelected: () =>
                       setState(() => _statusFilter = StockStatus.lowStock),
                 ),
                 const SizedBox(width: 8),
                 CategoryChip(
-                  label: 'Out',
+                  label: l10n.mobileFilterOut,
                   selected: _statusFilter == StockStatus.outOfStock,
                   onSelected: () =>
                       setState(() => _statusFilter = StockStatus.outOfStock),
@@ -106,7 +107,7 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
           const SizedBox(height: 16),
           if (filtered.isEmpty)
-            const EmptyState(title: 'No matching products')
+            EmptyState(title: l10n.webNoMatchingProducts)
           else
             for (final p in filtered) ...[
               Card(
@@ -125,8 +126,8 @@ class _SearchScreenState extends State<SearchScreen> {
                               const SizedBox(height: 2),
                               Text(
                                 p.sellPricePaise != null
-                                    ? '${MoneyFormatter.formatPaise(p.sellPricePaise!)} · ${p.stockQuantity} in stock'
-                                    : '${p.stockQuantity} in stock',
+                                    ? '${MoneyFormatter.formatPaise(p.sellPricePaise!)} · ${l10n.commonInStockCount(p.stockQuantity)}'
+                                    : l10n.commonInStockCount(p.stockQuantity),
                                 style: theme.textTheme.bodyMedium?.copyWith(
                                   color: scheme.onSurfaceVariant,
                                 ),

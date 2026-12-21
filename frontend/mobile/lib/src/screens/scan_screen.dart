@@ -64,25 +64,26 @@ class _ScanScreenState extends State<ScanScreen> {
   }
 
   Future<void> _enterSkuManually() async {
+    final l10n = context.l10n;
     final skuCtrl = TextEditingController();
     final entered = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Enter SKU or barcode'),
+        title: Text(l10n.mobileEnterSkuTitle),
         content: TextField(
           controller: skuCtrl,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'e.g. 884021'),
+          decoration: InputDecoration(hintText: l10n.mobileEnterSkuHint),
           onSubmitted: (v) => Navigator.of(ctx).pop(v.trim()),
         ),
         actions: [
           OutlinedButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(skuCtrl.text.trim()),
-            child: const Text('Look up'),
+            child: Text(l10n.mobileLookUp),
           ),
         ],
       ),
@@ -97,6 +98,7 @@ class _ScanScreenState extends State<ScanScreen> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final extra = context.shopColors;
+    final l10n = context.l10n;
     final lastScan = widget.controller.recentScans.isNotEmpty
         ? widget.controller.recentScans.first
         : null;
@@ -105,10 +107,10 @@ class _ScanScreenState extends State<ScanScreen> {
       appBar: AppBar(
         leading: IconButton(
           onPressed: widget.onClose,
-          tooltip: 'Back',
+          tooltip: l10n.commonBack,
           icon: const Icon(Symbols.close, size: 24),
         ),
-        title: const Text('Scan'),
+        title: Text(l10n.commonScan),
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -144,9 +146,9 @@ class _ScanScreenState extends State<ScanScreen> {
                             color: Colors.black.withValues(alpha: 0.45),
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: const Text(
-                            'Point the camera at a barcode',
-                            style: TextStyle(color: Colors.white),
+                          child: Text(
+                            l10n.mobilePointCamera,
+                            style: const TextStyle(color: Colors.white),
                           ),
                         ),
                       ],
@@ -167,12 +169,12 @@ class _ScanScreenState extends State<ScanScreen> {
                   _torchOn ? Symbols.flashlight_off : Symbols.flashlight_on,
                   size: 20,
                 ),
-                label: Text(_torchOn ? 'Torch off' : 'Torch on'),
+                label: Text(_torchOn ? l10n.mobileTorchOff : l10n.mobileTorchOn),
               ),
               const SizedBox(width: 12),
               TextButton(
                 onPressed: _enterSkuManually,
-                child: const Text('Enter SKU'),
+                child: Text(l10n.mobileEnterSku),
               ),
             ],
           ),
@@ -186,14 +188,14 @@ class _ScanScreenState extends State<ScanScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Not found',
+                      l10n.mobileNotFound,
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: scheme.error,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'No product matched "$_lastQuery".',
+                      l10n.mobileNotFoundDetail(_lastQuery),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: scheme.error,
                       ),
@@ -201,7 +203,7 @@ class _ScanScreenState extends State<ScanScreen> {
                     const SizedBox(height: 10),
                     FilledButton(
                       onPressed: () => widget.onSearchFallback(_lastQuery),
-                      child: const Text('Search by SKU or name'),
+                      child: Text(l10n.mobileSearchBySkuOrName),
                     ),
                   ],
                 ),
@@ -211,7 +213,7 @@ class _ScanScreenState extends State<ScanScreen> {
           if (lastScan != null) ...[
             const SizedBox(height: 20),
             Text(
-              'Last scan',
+              l10n.mobileLastScan,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),

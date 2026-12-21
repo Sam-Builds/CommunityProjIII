@@ -7,9 +7,11 @@ class MobileLoginScreen extends StatefulWidget {
   const MobileLoginScreen({
     super.key,
     required this.controller,
+    this.localeController,
   });
 
   final MobileController controller;
+  final LocaleController? localeController;
 
   @override
   State<MobileLoginScreen> createState() => _MobileLoginScreenState();
@@ -32,7 +34,7 @@ class _MobileLoginScreenState extends State<MobileLoginScreen> {
     final username = _usernameCtrl.text.trim();
     final password = _passwordCtrl.text;
     if (username.isEmpty || password.isEmpty) {
-      setState(() => _error = 'Enter username and password.');
+      setState(() => _error = context.l10n.authEnterCredentialsError);
       return;
     }
 
@@ -45,7 +47,7 @@ class _MobileLoginScreenState extends State<MobileLoginScreen> {
       await widget.controller.login(username, password);
     } on ApiException catch (e) {
       if (mounted) {
-        setState(() => _error = e.message);
+        setState(() => _error = ApiErrorLocalizer.localize(context.l10n, e));
       }
     } finally {
       if (mounted) {
@@ -55,11 +57,12 @@ class _MobileLoginScreenState extends State<MobileLoginScreen> {
   }
 
   Future<void> _changeServer() async {
+    final l10n = context.l10n;
     final urlCtrl = TextEditingController(text: widget.controller.serverUrl);
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Server address'),
+        title: Text(l10n.mobileServerAddress),
         content: TextField(
           controller: urlCtrl,
           decoration: const InputDecoration(
@@ -69,14 +72,14 @@ class _MobileLoginScreenState extends State<MobileLoginScreen> {
         actions: [
           OutlinedButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
           FilledButton(
             onPressed: () async {
               await widget.controller.setServerUrl(urlCtrl.text);
               if (ctx.mounted) Navigator.of(ctx).pop();
             },
-            child: const Text('Save'),
+            child: Text(l10n.commonSave),
           ),
         ],
       ),
@@ -87,6 +90,7 @@ class _MobileLoginScreenState extends State<MobileLoginScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
 
     return Scaffold(
       body: SafeArea(
@@ -95,7 +99,17 @@ class _MobileLoginScreenState extends State<MobileLoginScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  if (widget.localeController != null)
+                    LanguageSwitchButton(
+                      controller: widget.localeController!,
+                      compact: true,
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
               Container(
                 width: 56,
                 height: 56,
@@ -110,29 +124,29 @@ class _MobileLoginScreenState extends State<MobileLoginScreen> {
                 ),
               ),
               const SizedBox(height: 20),
-              Text('Welcome back', style: theme.textTheme.headlineMedium),
+              Text(l10n.authWelcomeBack, style: theme.textTheme.headlineMedium),
               const SizedBox(height: 4),
               Text(
-                'Sign in to check stock and prices',
+                l10n.authMobileSubtitle,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: scheme.onSurfaceVariant,
                 ),
               ),
               const SizedBox(height: 24),
-              Text('Username', style: theme.textTheme.bodyMedium),
+              Text(l10n.authUsername, style: theme.textTheme.bodyMedium),
               const SizedBox(height: 6),
               TextField(
                 controller: _usernameCtrl,
-                decoration: const InputDecoration(hintText: 'Enter username'),
+                decoration: InputDecoration(hintText: l10n.authEnterUsername),
                 textInputAction: TextInputAction.next,
               ),
               const SizedBox(height: 16),
-              Text('Password', style: theme.textTheme.bodyMedium),
+              Text(l10n.authPassword, style: theme.textTheme.bodyMedium),
               const SizedBox(height: 6),
               TextField(
                 controller: _passwordCtrl,
                 obscureText: true,
-                decoration: const InputDecoration(hintText: 'Enter password'),
+                decoration: InputDecoration(hintText: l10n.authEnterPassword),
                 onSubmitted: (_) => _submit(),
               ),
               if (_error != null) ...[
@@ -149,7 +163,9 @@ class _MobileLoginScreenState extends State<MobileLoginScreen> {
                 width: double.infinity,
                 child: FilledButton(
                   onPressed: _submitting ? null : _submit,
-                  child: Text(_submitting ? 'Signing in...' : 'Sign in'),
+                  child: Text(
+                    _submitting ? l10n.commonSigningIn : l10n.commonSignIn,
+                  ),
                 ),
               ),
               const Spacer(),
@@ -157,14 +173,14 @@ class _MobileLoginScreenState extends State<MobileLoginScreen> {
                 child: Column(
                   children: [
                     Text(
-                      'Server: ${widget.controller.serverUrl}',
+                      l10n.mobileServerDisplay(widget.controller.serverUrl),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
                     ),
                     TextButton(
                       onPressed: _changeServer,
-                      child: const Text('Change server'),
+                      child: Text(l10n.mobileChangeServer),
                     ),
                   ],
                 ),

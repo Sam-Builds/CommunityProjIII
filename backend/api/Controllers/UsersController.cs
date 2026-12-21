@@ -50,13 +50,13 @@ public class UsersController(AppDbContext db) : ControllerBase
             string.IsNullOrWhiteSpace(request.DisplayName) ||
             string.IsNullOrWhiteSpace(request.Password))
         {
-            return BadRequest("Username, display name, and password are required.");
+            return BadRequest(new ApiError("USER_FIELDS_REQUIRED", "Username, display name, and password are required."));
         }
 
         string username = request.Username.Trim();
         if (await db.Users.AnyAsync(u => u.Username == username, cancellationToken))
         {
-            return Conflict($"Username '{username}' is already taken.");
+            return Conflict(new ApiError("USER_DUPLICATE_USERNAME", $"Username '{username}' is already taken."));
         }
 
         var user = new User
@@ -124,7 +124,7 @@ public class UsersController(AppDbContext db) : ControllerBase
 
         if (id == User.GetUserId())
         {
-            return BadRequest("You cannot deactivate your own account.");
+            return BadRequest(new ApiError("USER_CANNOT_DEACTIVATE_SELF", "You cannot deactivate your own account."));
         }
 
         user.IsActive = false;

@@ -1,0 +1,718 @@
+{
+  "@@locale": "en",
+  "appTitle": "Shop POS",
+  "languageSwitchLabel": "English / ಕನ್ನಡ",
+  "languageEnglish": "English",
+  "languageKannada": "ಕನ್ನಡ",
+
+  "commonSave": "Save",
+  "commonCancel": "Cancel",
+  "commonConfirm": "Confirm",
+  "commonRetry": "Retry",
+  "commonRetrying": "Retrying...",
+  "commonBack": "Back",
+  "commonClose": "Close",
+  "commonEdit": "Edit",
+  "commonDelete": "Delete",
+  "commonClear": "Clear",
+  "commonSignIn": "Sign in",
+  "commonSigningIn": "Signing in...",
+  "commonSignOut": "Sign out",
+  "commonSaving": "Saving...",
+  "commonExportCsv": "Export CSV",
+  "commonAll": "All",
+  "commonSearch": "Search",
+  "commonHome": "Home",
+  "commonScan": "Scan",
+  "commonSettings": "Settings",
+  "commonActive": "Active",
+  "commonInactive": "Inactive",
+  "commonConnected": "Connected",
+  "commonOffline": "Offline",
+  "commonToday": "Today",
+  "commonYesterday": "Yesterday",
+  "commonDaysCount": "{days} days",
+  "@commonDaysCount": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "commonItemCount": "{count, plural, =0{0 items} =1{1 item} other{{count} items}}",
+  "@commonItemCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "commonBillCount": "{count, plural, =0{0 bills} =1{1 bill} other{{count} bills}}",
+  "@commonBillCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "commonInStockCount": "{count} in stock",
+  "@commonInStockCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "commonLeftCount": "{count} left",
+  "@commonLeftCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "commonMinThreshold": "Min {count}",
+  "@commonMinThreshold": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "statusInStock": "In stock",
+  "statusLowStock": "Low stock",
+  "statusOutOfStock": "Out of stock",
+
+  "paymentCash": "Cash",
+  "paymentCard": "Card",
+  "paymentUpi": "UPI",
+  "paymentOther": "Other",
+
+  "saleStatusCompleted": "Completed",
+  "saleStatusRefunded": "Refunded",
+  "saleStatusVoided": "Voided",
+
+  "roleAdmin": "Admin",
+  "roleCashier": "Cashier",
+  "roleStockKeeper": "Stock keeper",
+
+  "movementIn": "Stock in",
+  "movementOut": "Stock out",
+  "movementAdjust": "Adjust",
+
+  "reasonOpeningStock": "Opening stock",
+  "reasonStockIn": "Received from supplier",
+  "reasonSale": "Sale",
+  "reasonAdjustment": "Stock count adjustment",
+  "reasonVoidReturn": "Void return",
+  "reasonRefundReturn": "Customer return",
+
+  "scanFieldHint": "Scan barcode or type SKU / product name",
+  "kioskScanFieldHint": "Scan barcode or type SKU",
+  "tooltipDecreaseQty": "Decrease quantity",
+  "tooltipIncreaseQty": "Increase quantity",
+  "tooltipRemoveItem": "Remove item",
+  "tooltipEditProduct": "Edit product",
+  "tooltipDeactivateProduct": "Deactivate product",
+  "tooltipLockScreen": "Lock screen",
+  "tooltipLightMode": "Switch to light mode",
+  "tooltipDarkMode": "Switch to dark mode",
+  "tooltipLowStockAlerts": "Low stock alerts",
+
+  "authUsername": "Username",
+  "authEnterUsername": "Enter username",
+  "authPassword": "Password",
+  "authEnterPassword": "Enter password",
+  "authPin": "PIN",
+  "authEnterPin": "••••",
+  "authKeepSignedIn": "Keep me signed in on this device",
+  "authForgotPassword": "Forgot password?",
+  "authForgotPasswordHint": "Ask your store admin to reset your password.",
+  "authEnterCredentialsError": "Enter username and password.",
+  "authEnterPinCredentialsError": "Enter username and PIN.",
+  "authCounterSignIn": "Counter sign-in",
+  "authConnectedToServer": "Connected to server",
+  "authUseDifferentAccount": "Use a different account",
+  "authSignInWithPin": "Sign in with 4-digit PIN",
+  "authWelcomeBack": "Welcome back",
+  "authMobileSubtitle": "Sign in to check stock and prices",
+  "authPortalSubtitle": "Inventory, billing and sales for small shops",
+  "authPortalFooter": "Sign in to manage stock, prices, and sales.",
+
+  "kioskEnterYourPin": "Enter your PIN",
+  "kioskIncorrectPin": "Incorrect PIN. Try again.",
+  "kioskCounterPlatform": "{counter} · {platform} kiosk",
+  "@kioskCounterPlatform": {
+    "placeholders": {
+      "counter": { "type": "String" },
+      "platform": { "type": "String" }
+    }
+  },
+  "kioskHeldButton": "Held",
+  "kioskHeldButtonCount": "Held ({count})",
+  "@kioskHeldButtonCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "kioskShiftOpenBadge": "Shift open",
+  "kioskOpenShift": "Open shift",
+  "kioskCloseShift": "Close shift",
+  "kioskShiftAlreadyOpen": "Shift already open",
+  "kioskOpenShiftSubtitle": "Count the cash in the drawer before the first sale.",
+  "kioskStartingCash": "Starting cash",
+  "kioskOpenedBy": "Opened by {name}",
+  "@kioskOpenedBy": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "kioskNoShiftOpen": "No shift currently open",
+  "kioskExpectedCash": "Expected cash",
+  "kioskCountedCash": "Counted cash",
+  "kioskDifference": "Difference",
+  "kioskOfflineBanner": "Offline: server unreachable. New sales are blocked until connection is restored.",
+  "kioskNoShiftBanner": "No shift is open. Open a shift before completing sales.",
+  "kioskNoProductFound": "No product found for \"{code}\".",
+  "@kioskNoProductFound": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "kioskInsufficientStockTitle": "Insufficient stock",
+  "kioskInsufficientStockMessage": "{name} only has {count} in stock. Add anyway?",
+  "@kioskInsufficientStockMessage": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "kioskOverride": "Override",
+  "kioskClearSaleTitle": "Clear sale?",
+  "kioskClearSaleMessage": "Remove all items from the current cart?",
+  "kioskClearSale": "Clear sale",
+  "kioskHoldSale": "Hold sale",
+  "kioskDiscount": "Discount",
+  "kioskCartTitle": "Cart · {items}",
+  "@kioskCartTitle": {
+    "placeholders": {
+      "items": { "type": "String" }
+    }
+  },
+  "kioskCartEmptyTitle": "Cart is empty",
+  "kioskCartEmptySubtitle": "Scan a barcode or search by name/SKU above.",
+  "kioskSummary": "Summary",
+  "kioskItemsLabel": "Items",
+  "kioskSubtotal": "Subtotal",
+  "kioskTax": "Tax",
+  "kioskTotalDue": "Total due",
+  "kioskCheckout": "Checkout",
+  "kioskApplyDiscount": "Apply discount",
+  "kioskDiscountPercent": "Percent",
+  "kioskDiscountAmount": "Amount",
+  "kioskDiscountValue": "Discount value",
+  "kioskDiscountReason": "Reason",
+  "kioskDiscountReasonHint": "Loyalty customer",
+  "kioskDiscountReasonRequired": "Please enter a discount reason.",
+  "kioskManagerPinNeededTitle": "Manager PIN needed above 10%",
+  "kioskManagerPinNeededSubtitle": "Ask a manager to enter their PIN",
+  "kioskManagerPinHint": "Manager 4-digit PIN",
+  "kioskManagerPinRequired": "Manager PIN (4 digits) is required above 10%.",
+  "kioskIncorrectManagerPin": "Incorrect manager PIN.",
+  "kioskVerifying": "Verifying...",
+
+  "kioskHeldSalesTitle": "Held sales",
+  "kioskHeldSalesSubtitle": "Resume a held bill on this counter, or discard it",
+  "kioskNoHeldSales": "No held sales",
+  "kioskNoHeldSalesSubtitle": "Use \"Hold sale\" on the main screen to park a bill.",
+  "kioskHeldAt": "Held {time} · {items}",
+  "@kioskHeldAt": {
+    "placeholders": {
+      "time": { "type": "String" },
+      "items": { "type": "String" }
+    }
+  },
+  "kioskResume": "Resume",
+  "kioskDiscard": "Discard",
+  "kioskSelectHeldBill": "Select a held bill",
+  "kioskPreview": "Preview · {items}",
+  "@kioskPreview": {
+    "placeholders": {
+      "items": { "type": "String" }
+    }
+  },
+  "kioskResumeThisBill": "Resume this bill",
+
+  "kioskPaymentTitle": "Payment",
+  "kioskHowPaying": "How is the customer paying?",
+  "kioskAmountTendered": "Amount tendered",
+  "kioskExact": "Exact",
+  "kioskAmountDue": "Amount due",
+  "kioskTendered": "Tendered",
+  "kioskChangeDue": "Change due",
+  "kioskCompleteSale": "Complete sale",
+  "kioskCompleting": "Completing...",
+
+  "kioskSaleComplete": "Sale complete",
+  "kioskBillSummaryLine": "Bill {bill} · {time} · {method}",
+  "@kioskBillSummaryLine": {
+    "placeholders": {
+      "bill": { "type": "String" },
+      "time": { "type": "String" },
+      "method": { "type": "String" }
+    }
+  },
+  "kioskTotal": "Total",
+  "kioskPaidMethod": "Paid ({method})",
+  "@kioskPaidMethod": {
+    "placeholders": {
+      "method": { "type": "String" }
+    }
+  },
+  "kioskChange": "Change",
+  "kioskPrintReceipt": "Print receipt",
+  "kioskPrintedMessage": "Sent receipt to system print dialog.",
+  "kioskNewSale": "New sale",
+  "kioskSettingsTitle": "Kiosk settings",
+  "kioskIdleTimeoutTitle": "Idle PIN lock timeout",
+  "kioskMinutes": "{minutes} min",
+  "@kioskMinutes": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "kioskServerConnection": "Server connection",
+
+  "navDashboard": "Dashboard",
+  "navProducts": "Products",
+  "navCategories": "Categories",
+  "navInventory": "Inventory",
+  "navSales": "Sales",
+  "navReports": "Reports",
+  "navUsers": "Users",
+  "navAuditLog": "Audit log",
+  "navSettings": "Settings",
+
+  "webGlobalSearchHint": "Search products, SKUs, barcodes",
+  "webDashboardSubtitle": "Sales and stock at a glance",
+  "webTodaysSales": "Today's sales",
+  "webSalesRangeDays": "Sales ({days} days)",
+  "@webSalesRangeDays": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "webItemsSold": "Items sold",
+  "webAcrossBills": "Across {bills}",
+  "@webAcrossBills": {
+    "placeholders": {
+      "bills": { "type": "String" }
+    }
+  },
+  "webSalesTotal": "Sales total",
+  "webCompletedBills": "Completed bills",
+  "webLowStockItems": "Low-stock items",
+  "webReorderSoon": "Reorder soon",
+  "webSalesThisWeek": "Sales this week",
+  "webDailyRevenue7Days": "Daily revenue, last 7 days",
+  "webTopProducts": "Top products",
+  "webRevenueThisWeek": "Revenue this week",
+  "webLowStockTitle": "Low stock",
+  "webLowStockSubtitle": "Items at or below their threshold",
+  "webAllStocked": "All items sufficiently stocked",
+  "webRecentSales": "Recent sales",
+  "webLatestBills": "Latest bills",
+  "webNoSalesYet": "No sales recorded yet",
+  "webCsvPrepared": "Prepared CSV ({rows} rows).",
+  "@webCsvPrepared": {
+    "placeholders": {
+      "rows": { "type": "int" }
+    }
+  },
+  "webCsvExported": "Exported CSV ({rows} bills).",
+  "@webCsvExported": {
+    "placeholders": {
+      "rows": { "type": "int" }
+    }
+  },
+  "webMyShift": "My shift",
+  "webMySalesToday": "My sales today",
+  "webAverageBill": "Average bill",
+  "webYourAverage": "Your average",
+  "webCashSales": "Cash sales",
+  "webCashPaymentsOnly": "Cash payments only",
+  "webMyBills": "My bills",
+  "webNoBillsYet": "No bills completed yet",
+  "webCashierReadOnlyNote": "Products are read-only for cashiers. Ask the stock keeper or owner to change prices or stock.",
+
+  "webActiveProductsCount": "{count} active products",
+  "@webActiveProductsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "webAddProduct": "Add product",
+  "webEditProduct": "Edit product",
+  "webEditThreshold": "Edit threshold",
+  "webSaveProduct": "Save product",
+  "webProductName": "Product name",
+  "webBarcode": "Barcode",
+  "webSku": "SKU",
+  "webCategory": "Category",
+  "webCostPriceInr": "Cost price (₹)",
+  "webSellPriceInr": "Sell price (₹)",
+  "webTaxRatePercent": "Tax rate (%)",
+  "webOpeningStock": "Opening stock",
+  "webLowStockThreshold": "Low-stock threshold",
+  "webDescriptionOptional": "Description (optional)",
+  "webSearchProductsHint": "Search by name, SKU or barcode",
+  "webAllProducts": "All products",
+  "webNoMatchingProducts": "No matching products",
+  "webColProduct": "Product",
+  "webColCost": "Cost",
+  "webColPrice": "Price",
+  "webColStock": "Stock",
+  "webColStatus": "Status",
+  "webColActions": "Actions",
+  "webDeactivateProductTitle": "Deactivate product?",
+  "webDeactivateProductMessage": "Deactivate {name}?",
+  "@webDeactivateProductMessage": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "webDeactivate": "Deactivate",
+
+  "webStock": "Stock",
+  "webInventorySubtitle": "Stock on hand, thresholds and movements",
+  "webStockValue": "Stock value",
+  "webAcrossProductsCount": "Across {count} products",
+  "@webAcrossProductsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "webNeedsReorder": "Needs reorder",
+  "webAtOrBelowThreshold": "At or below threshold",
+  "webTotalUnits": "Total units",
+  "webAcrossAllItems": "Across all items",
+  "webStockLevels": "Stock levels",
+  "webAdjustStockTitle": "Adjust stock · {name}",
+  "@webAdjustStockTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "webMovementType": "Movement type",
+  "webNewStockCount": "New stock count",
+  "webQuantity": "Quantity",
+  "webReasonOrNote": "Reason / note",
+  "webReasonOrNoteHint": "Supplier delivery or stock count",
+
+  "webSalesSubtitle": "Every bill from the kiosk and portal",
+  "webAllDates": "All dates",
+  "webAllPayments": "All payments",
+  "webAllCashiers": "All cashiers",
+  "webTotalSales": "Total sales",
+  "webFromBills": "From {bills}",
+  "@webFromBills": {
+    "placeholders": {
+      "bills": { "type": "String" }
+    }
+  },
+  "webCashShare": "Cash share",
+  "webCashShareDetail": "Cash: {amount}",
+  "@webCashShareDetail": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "webVoidedRefunds": "Voided / refunds",
+  "webExcludedFromTotals": "Excluded from totals",
+  "webBills": "Bills",
+  "webBillsHint": "Click a bill to see its items and payment",
+  "webNoBillsMatch": "No bills match your filters",
+  "webColBill": "Bill",
+  "webColCashier": "Cashier",
+  "webColItems": "Items",
+  "webColPayment": "Payment",
+  "webColTotal": "Total",
+  "webBillDialogTitle": "Bill {bill} · {method}",
+  "@webBillDialogTitle": {
+    "placeholders": {
+      "bill": { "type": "String" },
+      "method": { "type": "String" }
+    }
+  },
+  "webBillDialogSubtitle": "Cashier: {cashier} · Status: {status}",
+  "@webBillDialogSubtitle": {
+    "placeholders": {
+      "cashier": { "type": "String" },
+      "status": { "type": "String" }
+    }
+  },
+
+  "webReportsSubtitleStock": "Stock valuation and unit counts",
+  "webReportsSubtitleAdmin": "Sales, profit and stock reports",
+  "webTabSales": "Sales",
+  "webTabProfit": "Profit",
+  "webTabProductPerformance": "Product performance",
+  "webTabStockValuation": "Stock valuation",
+  "webRevenue30Days": "Revenue, 30 days",
+  "webActiveDaysCount": "{count} active days",
+  "@webActiveDaysCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "webCashSalesOnly": "Cash sales only",
+  "webExcludesOtherMethods": "Excludes Card, UPI & Other",
+  "webUnitsSold": "Units sold",
+  "webDailySales": "Daily sales",
+  "webLast14Days": "Last 14 days",
+  "webSalesByPaymentMethod": "Sales by payment method",
+  "webColPaymentMethod": "Payment method",
+  "webColBills": "Bills",
+  "webNoProductSalesYet": "No product sales yet",
+  "webColUnitsSold": "Units sold",
+  "webColRevenue": "Revenue",
+  "webNoStockValuation": "No stock valuation available",
+  "webColCostValue": "Cost value",
+  "webColRetailValue": "Retail value",
+
+  "webUsersSubtitle": "Who can sign in and what they can do",
+  "webAddUser": "Add user",
+  "webAllUsers": "All users",
+  "webColUser": "User",
+  "webColRole": "Role",
+  "webDisplayName": "Display name",
+  "webKioskPinOptional": "Kiosk PIN (optional)",
+  "webCreateUser": "Create user",
+  "webChangeRoleTitle": "Change role · {name}",
+  "@webChangeRoleTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "webDeactivateUserTitle": "Deactivate user?",
+  "webRoles": "Roles",
+  "webRolesSubtitle": "What each role can do",
+  "webRoleDescAdmin": "Everything, including users, prices and reports",
+  "webRoleDescCashier": "Sell, scan, take payment and print receipts",
+  "webRoleDescStockKeeper": "Stock in, stock adjustments and low-stock alerts",
+
+  "webCategoriesSubtitle": "Group products so they are easy to find",
+  "webAddCategory": "Add category",
+  "webRenameCategory": "Rename category",
+  "webCategoryName": "Category name",
+  "webAllCategories": "All categories",
+  "webCategoriesDeleteRule": "A category with products cannot be deleted until those products move",
+  "webColProducts": "Products",
+  "webMoveProductsTooltip": "Move products before deleting",
+  "webDeleteCategoryTitle": "Delete category?",
+  "webDeleteCategoryMessage": "Delete {name}?",
+  "@webDeleteCategoryMessage": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "webSettingsSubtitle": "Shop details, receipts and defaults",
+  "webSaveChanges": "Save changes",
+  "webSavingChanges": "Saving...",
+  "webSettingsSaved": "Settings saved.",
+  "webCouldNotSaveSettings": "Could not save settings: {error}",
+  "@webCouldNotSaveSettings": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "webShopProfile": "Shop profile",
+  "webShopName": "Shop name",
+  "webAddress": "Address",
+  "webAddressHint": "Enter the shop address",
+  "webCurrency": "Currency",
+  "webCurrencyValue": "₹ Indian rupee ({code})",
+  "@webCurrencyValue": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "webReceipts": "Receipts",
+  "webReceiptFooter": "Receipt footer",
+  "webInventoryKioskDefaults": "Inventory & kiosk defaults",
+  "webKioskIdleLockMinutes": "Kiosk idle lock (minutes)",
+  "webDevices": "Devices",
+  "webCounter1Kiosk": "Counter 1 kiosk",
+  "webCounter1KioskDetail": "Windows · last seen now",
+  "webUsbScanner": "USB barcode scanner",
+  "webUsbScannerDetail": "Works as a keyboard · no setup",
+
+  "webAuditSubtitle": "Every price, stock and voided-sale change, with who made it",
+  "webFilterPrices": "Prices",
+  "webFilterStock": "Stock",
+  "webFilterVoidedSales": "Voided sales",
+  "webFilterUsers": "Users",
+  "webActivity": "Activity",
+  "webNoAuditEvents": "No audit events",
+  "webColTime": "Time",
+  "webColAction": "Action",
+  "webColDetail": "Detail",
+
+  "mobilePriceCheck": "Price check",
+  "mobileCounterStock": "Counter stock",
+  "mobileScanBarcode": "Scan barcode",
+  "mobileSearchProducts": "Search products",
+  "mobileScannedToday": "Scanned today",
+  "mobileRecentlyScanned": "Recently scanned",
+  "mobileNoCachedProducts": "No products cached yet",
+  "mobileNoCachedSubtitle": "Scan a barcode or pull to refresh.",
+  "mobilePointCamera": "Point the camera at a barcode",
+  "mobileTorchOn": "Torch on",
+  "mobileTorchOff": "Torch off",
+  "mobileEnterSku": "Enter SKU",
+  "mobileEnterSkuTitle": "Enter SKU or barcode",
+  "mobileEnterSkuHint": "e.g. 884021",
+  "mobileLookUp": "Look up",
+  "mobileNotFound": "Not found",
+  "mobileNotFoundDetail": "No product matched \"{code}\".",
+  "@mobileNotFoundDetail": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "mobileSearchBySkuOrName": "Search by SKU or name",
+  "mobileLastScan": "Last scan",
+  "mobileProductTitle": "Product",
+  "mobileCostLabel": "Cost {amount}",
+  "@mobileCostLabel": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "mobileOnHand": "On hand",
+  "mobileThresholdLabel": "Low-stock threshold {count}",
+  "@mobileThresholdLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mobileRecentMovements": "Recent movements",
+  "mobileNoRecentMovements": "No recent movements",
+  "mobileBalanceLabel": "Bal {count}",
+  "@mobileBalanceLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mobileStockInTitle": "Stock in",
+  "mobileInStockNow": "{count} in stock now",
+  "@mobileInStockNow": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mobileNoteOptional": "Note (optional)",
+  "mobileAddNoteHint": "Add a note",
+  "mobileStockInSaved": "Saved! New stock count: {count}",
+  "@mobileStockInSaved": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mobileSaveStockIn": "Save stock in",
+  "mobileLowStockThresholdCount": "{count} left · threshold {threshold}",
+  "@mobileLowStockThresholdCount": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "threshold": { "type": "int" }
+    }
+  },
+  "mobileLowStockCountSummary": "{count} items at or below their threshold",
+  "@mobileLowStockCountSummary": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mobileFilterLow": "Low",
+  "mobileFilterOut": "Out",
+  "mobileServer": "Server",
+  "mobileServerAddress": "Server address",
+  "mobileChangeServer": "Change server",
+  "mobileServerDisplay": "Server: {url}",
+  "@mobileServerDisplay": {
+    "placeholders": {
+      "url": { "type": "String" }
+    }
+  },
+  "mobileScanner": "Scanner",
+  "mobilePhoneCamera": "Phone camera",
+  "mobileDefault": "Default",
+  "mobileBluetoothScanner": "Bluetooth scanner",
+  "mobileNotPaired": "Not paired",
+  "mobileDefaultThresholdUnits": "{count} units",
+  "@mobileDefaultThresholdUnits": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mobileAccount": "Account",
+  "mobileSignedInAs": "Signed in as {name}",
+  "@mobileSignedInAs": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "mobileRoleLabel": "Role: {role}",
+  "@mobileRoleLabel": {
+    "placeholders": {
+      "role": { "type": "String" }
+    }
+  },
+  "mobileVersion": "Version {version}",
+  "@mobileVersion": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+  "mobileNoConnection": "No connection",
+  "mobileOfflineSyncDetail": "Showing stock from {time}. Changes will sync when you are back online.",
+  "@mobileOfflineSyncDetail": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "mobileOfflineEarlier": "earlier",
+  "mobileOfflineStockBlocked": "No connection. Stock changes need to be saved when you are back online.",
+
+  "errNetwork": "Cannot reach the server. Check your connection and try again.",
+  "errUnauthorized": "Your session expired. Please sign in again.",
+  "errForbidden": "You do not have permission to perform this action.",
+  "errInvalidCredentials": "Invalid username, password, or PIN.",
+  "errRateLimited": "Too many failed login attempts. Please wait 15 minutes and try again.",
+  "errStockInsufficient": "Not enough stock available for this change.",
+  "errSaleUnderpayment": "Amount tendered is less than the total due.",
+  "errDuplicateSku": "A product with this SKU already exists.",
+  "errDuplicateBarcode": "A product with this barcode already exists.",
+  "errCategoryNotEmpty": "Move or remove products in this category before deleting it.",
+  "errDuplicateUsername": "This username is already taken.",
+  "errCannotDeactivateSelf": "You cannot deactivate your own account.",
+  "errProductNotFound": "Product not found.",
+  "errCategoryNotFound": "Category not found.",
+  "errCategoryDuplicate": "A category with this name already exists.",
+  "errCategoryNameRequired": "Category name is required.",
+  "errProductRequiredFields": "Product name and SKU are required.",
+  "errProductNegativeValues": "Prices and stock quantities cannot be negative.",
+  "errStockNegativeQuantity": "Quantity cannot be negative.",
+  "errStockZeroQuantity": "Quantity must be greater than zero.",
+  "errSaleLinesRequired": "Add at least one item to the sale.",
+  "errSaleProductInactive": "One or more selected products are inactive.",
+  "errSaleVoidReasonRequired": "Please enter a reason to void this sale.",
+  "errSaleAlreadyVoided": "This sale has already been voided.",
+  "errSettingsRequired": "Shop name and currency code are required.",
+  "errSettingsInvalid": "Tax rate, threshold, and idle lock minutes must be valid.",
+  "errUserFieldsRequired": "Username, display name, and password are required.",
+  "errUnknown": "Something went wrong. Please try again.",
+  "timeJustNow": "Just now",
+  "timeMinutesAgo": "{minutes} min ago",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "timeHoursAgo": "{hours} hr ago",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "hours": { "type": "int" }
+    }
+  }
+}

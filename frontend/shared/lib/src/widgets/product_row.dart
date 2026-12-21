@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import '../l10n/generated/app_localizations.dart';
 import '../models/product.dart';
 import '../utils/money_formatter.dart';
 import 'status_chip.dart';
@@ -69,13 +70,17 @@ class ProductRow extends StatelessWidget {
               if (onEdit != null)
                 IconButton(
                   onPressed: onEdit,
-                  tooltip: 'Edit product',
+                  tooltip:
+                      AppLocalizations.of(context)?.tooltipEditProduct ??
+                      'Edit product',
                   icon: const Icon(Symbols.edit, size: 24),
                 ),
               if (onDelete != null)
                 IconButton(
                   onPressed: onDelete,
-                  tooltip: 'Deactivate product',
+                  tooltip:
+                      AppLocalizations.of(context)?.tooltipDeactivateProduct ??
+                      'Deactivate product',
                   icon: const Icon(Symbols.delete, size: 24),
                 ),
             ],

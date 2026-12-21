@@ -67,6 +67,8 @@ KioskController _makeLoadedController() {
 
 Widget _wrapScreen(Widget child) {
   return MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
     theme: ShopPosTheme.light(),
     home: child,
   );

@@ -7,10 +7,12 @@ class ShiftScreen extends StatefulWidget {
   const ShiftScreen({
     super.key,
     required this.controller,
+    this.localeController,
     required this.onBackToSale,
   });
 
   final KioskController controller;
+  final LocaleController? localeController;
   final VoidCallback onBackToSale;
 
   @override
@@ -49,6 +51,7 @@ class _ShiftScreenState extends State<ShiftScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final shift = widget.controller.shift;
     final countedPaise = _parseRupeesToPaise(_countedCashController.text);
     final diffPaise = shift.differencePaise(countedPaise);
@@ -58,7 +61,8 @@ class _ShiftScreenState extends State<ShiftScreen> {
         children: [
           KioskTopBar(
             controller: widget.controller,
-            breadcrumb: 'Shift',
+            localeController: widget.localeController,
+            breadcrumb: l10n.kioskShiftOpenBadge,
             onBack: shift.isOpen ? widget.onBackToSale : null,
           ),
           Expanded(
@@ -82,19 +86,19 @@ class _ShiftScreenState extends State<ShiftScreen> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(
-                                  'Open shift',
+                                  l10n.kioskOpenShift,
                                   style: theme.textTheme.titleLarge,
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  'Count the cash in the drawer before the first sale.',
+                                  l10n.kioskOpenShiftSubtitle,
                                   style: theme.textTheme.bodyMedium?.copyWith(
                                     color: scheme.onSurfaceVariant,
                                   ),
                                 ),
                                 const SizedBox(height: 16),
                                 Text(
-                                  'Starting cash',
+                                  l10n.kioskStartingCash,
                                   style: theme.textTheme.bodyMedium,
                                 ),
                                 const SizedBox(height: 6),
@@ -146,8 +150,8 @@ class _ShiftScreenState extends State<ShiftScreen> {
                                           },
                                     child: Text(
                                       shift.isOpen
-                                          ? 'Shift already open'
-                                          : 'Open shift',
+                                          ? l10n.kioskShiftAlreadyOpen
+                                          : l10n.kioskOpenShift,
                                     ),
                                   ),
                                 ),
@@ -166,14 +170,16 @@ class _ShiftScreenState extends State<ShiftScreen> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(
-                                  'Close shift',
+                                  l10n.kioskCloseShift,
                                   style: theme.textTheme.titleLarge,
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
                                   shift.isOpen
-                                      ? 'Opened by ${shift.openedBy ?? 'Cashier'}'
-                                      : 'No shift currently open',
+                                      ? l10n.kioskOpenedBy(
+                                          shift.openedBy ?? l10n.roleCashier,
+                                        )
+                                      : l10n.kioskNoShiftOpen,
                                   style: theme.textTheme.bodyMedium?.copyWith(
                                     color: scheme.onSurfaceVariant,
                                   ),
@@ -184,7 +190,7 @@ class _ShiftScreenState extends State<ShiftScreen> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      'Expected cash',
+                                      l10n.kioskExpectedCash,
                                       style: theme.textTheme.bodyLarge,
                                     ),
                                     Text(
@@ -197,7 +203,7 @@ class _ShiftScreenState extends State<ShiftScreen> {
                                 ),
                                 const SizedBox(height: 12),
                                 Text(
-                                  'Counted cash',
+                                  l10n.kioskCountedCash,
                                   style: theme.textTheme.bodyMedium,
                                 ),
                                 const SizedBox(height: 6),
@@ -229,7 +235,7 @@ class _ShiftScreenState extends State<ShiftScreen> {
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
-                                        'Difference',
+                                        l10n.kioskDifference,
                                         style:
                                             theme.textTheme.bodyMedium?.copyWith(
                                           color: diffPaise != 0 && shift.isOpen
@@ -262,7 +268,7 @@ class _ShiftScreenState extends State<ShiftScreen> {
                                         : () {
                                             widget.controller.closeShift();
                                           },
-                                    child: const Text('Close shift'),
+                                    child: Text(l10n.kioskCloseShift),
                                   ),
                                 ),
                               ],

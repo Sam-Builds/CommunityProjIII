@@ -216,6 +216,7 @@ class KioskController extends ChangeNotifier {
       await apiClient.logout();
       throw const ApiException(
         statusCode: 403,
+        code: 'KIOSK_STOCK_KEEPER_FORBIDDEN',
         message: 'Stock keepers cannot sign in to the kiosk.',
       );
     }
@@ -232,6 +233,7 @@ class KioskController extends ChangeNotifier {
       await apiClient.logout();
       throw const ApiException(
         statusCode: 403,
+        code: 'KIOSK_STOCK_KEEPER_FORBIDDEN',
         message: 'Stock keepers cannot sign in to the kiosk.',
       );
     }
@@ -455,20 +457,26 @@ class KioskController extends ChangeNotifier {
   }) async {
     if (!_shift.isOpen) {
       throw const ApiException(
+        code: 'SHIFT_NOT_OPEN',
         message: 'Open a shift before completing a sale.',
       );
     }
     if (!_isConnected) {
       throw const ApiException(
+        code: 'NETWORK_ERROR',
         message: 'Offline: cannot complete sale without server connection.',
       );
     }
     if (_cart.isEmpty) {
-      throw const ApiException(message: 'Cart is empty.');
+      throw const ApiException(
+        code: 'SALE_LINES_REQUIRED',
+        message: 'Cart is empty.',
+      );
     }
     if (paymentOption == KioskPaymentOption.cash &&
         amountTenderedPaise < totalDuePaise) {
       throw const ApiException(
+        code: 'SALE_UNDERPAYMENT',
         message: 'Amount tendered is less than total due.',
       );
     }

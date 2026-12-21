@@ -150,30 +150,30 @@ public class ProductsController(AppDbContext db) : ControllerBase
     {
         if (string.IsNullOrWhiteSpace(request.Name) || string.IsNullOrWhiteSpace(request.Sku))
         {
-            return BadRequest("Product name and SKU are required.");
+            return BadRequest(new ApiError("PRODUCT_NAME_SKU_REQUIRED", "Product name and SKU are required."));
         }
 
         if (request.CostPricePaise < 0 || request.SellPricePaise < 0 || request.OpeningStock < 0)
         {
-            return BadRequest("Prices and opening stock cannot be negative.");
+            return BadRequest(new ApiError("PRODUCT_NEGATIVE_VALUES", "Prices and opening stock cannot be negative."));
         }
 
         bool categoryExists = await db.Categories.AnyAsync(c => c.Id == request.CategoryId, cancellationToken);
         if (!categoryExists)
         {
-            return BadRequest($"Category {request.CategoryId} does not exist.");
+            return BadRequest(new ApiError("CATEGORY_NOT_FOUND", $"Category {request.CategoryId} does not exist."));
         }
 
         string sku = request.Sku.Trim();
         if (await db.Products.AnyAsync(p => p.Sku == sku, cancellationToken))
         {
-            return Conflict($"A product with SKU '{sku}' already exists.");
+            return Conflict(new ApiError("PRODUCT_DUPLICATE_SKU", $"A product with SKU '{sku}' already exists."));
         }
 
         string? barcode = string.IsNullOrWhiteSpace(request.Barcode) ? null : request.Barcode.Trim();
         if (barcode is not null && await db.Products.AnyAsync(p => p.Barcode == barcode, cancellationToken))
         {
-            return Conflict($"A product with barcode '{barcode}' already exists.");
+            return Conflict(new ApiError("PRODUCT_DUPLICATE_BARCODE", $"A product with barcode '{barcode}' already exists."));
         }
 
         var product = new Product
@@ -234,36 +234,36 @@ public class ProductsController(AppDbContext db) : ControllerBase
     {
         if (string.IsNullOrWhiteSpace(request.Name) || string.IsNullOrWhiteSpace(request.Sku))
         {
-            return BadRequest("Product name and SKU are required.");
+            return BadRequest(new ApiError("PRODUCT_NAME_SKU_REQUIRED", "Product name and SKU are required."));
         }
 
         if (request.CostPricePaise < 0 || request.SellPricePaise < 0 || request.LowStockThreshold < 0)
         {
-            return BadRequest("Prices and low-stock threshold cannot be negative.");
+            return BadRequest(new ApiError("PRODUCT_NEGATIVE_VALUES", "Prices and low-stock threshold cannot be negative."));
         }
 
         Product? product = await db.Products.FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
         if (product is null)
         {
-            return NotFound();
+            return NotFound(new ApiError("PRODUCT_NOT_FOUND", $"Product {id} not found."));
         }
 
         bool categoryExists = await db.Categories.AnyAsync(c => c.Id == request.CategoryId, cancellationToken);
         if (!categoryExists)
         {
-            return BadRequest($"Category {request.CategoryId} does not exist.");
+            return BadRequest(new ApiError("CATEGORY_NOT_FOUND", $"Category {request.CategoryId} does not exist."));
         }
 
         string sku = request.Sku.Trim();
         if (await db.Products.AnyAsync(p => p.Sku == sku && p.Id != id, cancellationToken))
         {
-            return Conflict($"A product with SKU '{sku}' already exists.");
+            return Conflict(new ApiError("PRODUCT_DUPLICATE_SKU", $"A product with SKU '{sku}' already exists."));
         }
 
         string? barcode = string.IsNullOrWhiteSpace(request.Barcode) ? null : request.Barcode.Trim();
         if (barcode is not null && await db.Products.AnyAsync(p => p.Barcode == barcode && p.Id != id, cancellationToken))
         {
-            return Conflict($"A product with barcode '{barcode}' already exists.");
+            return Conflict(new ApiError("PRODUCT_DUPLICATE_BARCODE", $"A product with barcode '{barcode}' already exists."));
         }
 
         long oldCost = product.CostPricePaise;
